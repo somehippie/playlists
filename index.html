@@ -535,7 +535,8 @@ function init(d) {
 
 // ---------- the turntable: one record per year, the tonearm picks the month ----------
 // geometry in the arm's drawing units: the disc is 100 wide (centre 50,50, radius 50), the plinth 116 x 100
-const R_OUT = 95.5, R_IN = 40.5, R_LBL = 33.5, BAND = (R_OUT - R_IN) / 12;   // percent of the disc's radius
+const R_OUT = 95.5, R_IN = 40.5, R_LBL = 33.5;
+let BAND = (R_OUT - R_IN) / 12, slots = []; // grooves share the whole playing surface: the months pressed so far, plus next month's dashed groove   // percent of the disc's radius
 const PX = 106, PY = 10, CX = 50, CY = 50, ARM = 72, AD = Math.hypot(PX - CX, PY - CY), ABASE = Math.atan2(PY - CY, PX - CX), REST = 86;
 const armDeg = r => (ABASE + Math.acos(Math.max(-1, Math.min(1, (r * r - AD * AD - ARM * ARM) / (2 * ARM * AD))))) * 180 / Math.PI; // r in drawing units
 const bandMid = i => (R_OUT - (i + .5) * BAND) / 2;
@@ -546,11 +547,12 @@ const onRecord = () => yearKeys(shownYear).filter(k => byKey.has(k));
 function renderDeck(y, keep) {
   shownYear = y;
   const keys = yearKeys(y), c = comps.find(c => yearOf(c.from) === y), cv = c && coverOf(c), next = addMonths(months.at(-1).key, 1);
-  const bands = keys.map((k, i) => { const m = byKey.get(k); return m ? `<i class="band-m" style="--a:${(R_OUT - (i + 1) * BAND + .45).toFixed(2)}%;--b:${(R_OUT - i * BAND - .45).toFixed(2)}%;background:${groove(m)}"></i>` : ''; }).join('');
+  slots = keys.filter(k => byKey.has(k) || k === next); BAND = (R_OUT - R_IN) / Math.max(1, slots.length);
+  const bands = slots.map((k, i) => { const m = byKey.get(k); return m ? `<i class="band-m" style="--a:${(R_OUT - (i + 1) * BAND + .45).toFixed(2)}%;--b:${(R_OUT - i * BAND - .45).toFixed(2)}%;background:${groove(m)}"></i>` : ''; }).join('');
   $('#spin').innerHTML = bands + '<span class="grooves"></span>' +
     (cv ? `<span class="lbl"><img src="${esc(cv)}" alt="" decoding="async"></span>` : `<span class="lbl"><b>${yearLabel(y)}</b><small>${c ? esc(c.label) : 'so far'}</small></span>`);
-  const ni = keys.indexOf(next), rn = $('#ring-next');
-  rn.setAttribute('r', ni >= 0 ? bandMid(ni).toFixed(2) : 0); rn.setAttribute('stroke-width', (BAND / 2 * .8).toFixed(2)); rn.style.display = ni >= 0 ? '' : 'none';
+  const ni = slots.indexOf(next), rn = $('#ring-next');
+  rn.setAttribute('r', ni >= 0 ? bandMid(ni).toFixed(2) : 0); rn.setAttribute('stroke-width', Math.min(1.8, BAND / 2 * .5).toFixed(2)); rn.style.display = ni >= 0 ? '' : 'none';
   $('#ring-hov').setAttribute('stroke-width', (BAND / 2 * .86).toFixed(2));
   const ys = [...new Set(months.map(m => yearOf(m.key)))].sort((a, b) => b - a);
   $('#crate').innerHTML = ys.length > 1 ? 'Records' + ys.map(v => `<button class="chip${v === y ? ' on' : ''}" type="button" data-act="year" data-y="${v}" aria-pressed="${v === y}">${yearLabel(v)}</button>`).join('') : '';
@@ -571,7 +573,7 @@ function caption(k) {
 }
 function cue(k) {
   if (!k) return;
-  cueKey = k; const i = yearKeys(shownYear).indexOf(k), list = onRecord(), m = byKey.get(k);
+  cueKey = k; const i = slots.indexOf(k), list = onRecord(), m = byKey.get(k);
   if (deck.classList.contains('ready') || reduce) setArm(armDeg(bandMid(i))); else setArm(REST);
   caption(k);
   knob.setAttribute('aria-valuenow', list.indexOf(k) + 1);
@@ -582,17 +584,17 @@ function spotAt(x, y) { // which part of the record sits under a point: a month 
   const r = Math.hypot(x - CX, y - CY) * 2;
   if (r <= R_LBL) return 'label';
   if (r > R_OUT + 1 || r < R_IN - 1) return null;
-  return Math.max(0, Math.min(11, Math.floor((R_OUT - r) / BAND)));
+  return Math.max(0, Math.min(slots.length - 1, Math.floor((R_OUT - r) / BAND)));
 }
 function hover(i) {
-  const ring = $('#ring-hov'), ok = typeof i === 'number' && byKey.has(yearKeys(shownYear)[i]);
+  const ring = $('#ring-hov'), ok = typeof i === 'number' && byKey.has(slots[i]);
   ring.classList.toggle('on', ok);
   if (ok) ring.setAttribute('r', bandMid(i).toFixed(2));
-  caption(ok ? yearKeys(shownYear)[i] : cueKey);
+  caption(ok ? slots[i] : cueKey);
 }
 function nearest(r) { // the month on this record whose groove is closest to a radius in drawing units
-  const keys = yearKeys(shownYear); let best = null, bd = 1e9;
-  keys.forEach((k, i) => { if (!byKey.has(k)) return; const dd = Math.abs(bandMid(i) - r); if (dd < bd) { bd = dd; best = k; } });
+  let best = null, bd = 1e9;
+  slots.forEach((k, i) => { if (!byKey.has(k)) return; const dd = Math.abs(bandMid(i) - r); if (dd < bd) { bd = dd; best = k; } });
   return best;
 }
 const tipR = deg => { const t = deg * Math.PI / 180; return Math.hypot(PX + ARM * Math.cos(t) - CX, PY + ARM * Math.sin(t) - CY); };
@@ -608,7 +610,7 @@ plat.addEventListener('pointerdown', e => { if (e.target !== knob) { fromKnob = 
 plat.addEventListener('pointermove', e => {
   if (dragging) {
     moved = true;
-    const deg = aimAt(e); setArm(deg); hover(Math.max(0, Math.min(11, Math.floor((R_OUT - tipR(deg) * 2) / BAND))));
+    const deg = aimAt(e); setArm(deg); hover(Math.max(0, Math.min(slots.length - 1, Math.floor((R_OUT - tipR(deg) * 2) / BAND))));
     return;
   }
   if (e.pointerType === 'mouse') { const [x, y] = unitsAt(e), s = spotAt(x, y); hover(typeof s === 'number' ? s : null); plat.style.cursor = s === null ? '' : 'pointer'; }
@@ -627,7 +629,7 @@ plat.addEventListener('click', e => {
   if (fromKnob) { const tap = !moved; fromKnob = moved = false; if (tap && cueKey) openFromUI(cueKey); return; }
   const [x, y] = unitsAt(e), s = spotAt(x, y);
   if (s === 'label') { const c = comps.find(c => yearOf(c.from) === shownYear); if (c) openFromUI(c.key); return; }
-  if (typeof s === 'number') { const k = yearKeys(shownYear)[s]; if (byKey.has(k)) { cue(k); openFromUI(k); } }
+  if (typeof s === 'number') { const k = slots[s]; if (byKey.has(k)) { cue(k); openFromUI(k); } }
 });
 knob.addEventListener('keydown', e => {
   const list = onRecord(); let i = list.indexOf(cueKey);

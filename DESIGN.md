@@ -6,7 +6,7 @@ The current design went live in November 2026. It was designed and built with Cl
 
 ## The idea
 
-Each year is pressed as one record. It has twelve grooves, one per month, with June at the rim and May by the label, the way a record plays from the edge inward. Each groove is coloured from that month's playlist cover: `tools/refresh.py` keeps an 8 by 8 grid of colours for every cover, and the page reads that grid around a circle to colour the groove. The record shows the year's music before you read a single title.
+Each year is pressed as one record. It has twelve grooves, one per month, with June at the rim and May by the label, the way a record plays from the edge inward. Each groove is coloured from that month's playlist cover: `tools/refresh.py` keeps an 8 by 8 grid of colours for every cover, and the page reads that grid around a circle to colour the groove. The record shows the year's music before you read a single title. While a year is still going, its months share the whole record, so each groove is wide and easy to tap; the grooves narrow as months are added, until all twelve are there.
 
 The year-end playlist is the record's centre label. A year that's still going gets a plain label with the year and "so far" until its year-end playlist exists. The month that's coming next is a dashed ring, the same dashed line the calendar uses for "Up next".
 
