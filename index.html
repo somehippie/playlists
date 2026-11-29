@@ -871,7 +871,9 @@ function paintLine() {
   // the record turns only while it's the one playing
   deck.classList.toggle('spinning', playState === 'playing' && !!playing && yearOfKey(playing.k) === shownYear);
   dock.classList.toggle('spinning', playState === 'playing');
-  pointer.classList.toggle('off', !pointerReady || active || !!hint || dragging);
+  const showArrow = pointerReady && !active && !hint && !dragging;
+  if (showArrow && pointer.classList.contains('off')) drawPointer(false);
+  pointer.classList.toggle('off', !showArrow);
   // the Play button becomes Pause while the month under the needle is the one playing
   const go = document.querySelector('.go'), pause = toggleable(cueKey) && playState === 'playing';
   if (go.dataset.mode !== (pause ? 'pause' : 'play')) { go.dataset.mode = pause ? 'pause' : 'play'; go.innerHTML = `${icon(pause ? 'pause' : 'play')}${pause ? 'Pause' : 'Play'}`; }
@@ -906,7 +908,8 @@ function drawPointer(intro) {
   line.animate([{strokeDashoffset: len}, {strokeDashoffset: 0}], {duration: 850, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'backwards'}).finished.then(() => { line.style.strokeDasharray = ''; }, () => {});
   head.animate([{opacity: 0}, {opacity: 1}], {duration: 180, delay: 760, fill: 'backwards'});
 }
-new ResizeObserver(() => drawPointer(false)).observe(pointer.parentElement);
+const redraw = new ResizeObserver(() => drawPointer(false)); redraw.observe(pointer.parentElement); redraw.observe($('#hint-t')); // the words can change width (font loading, hover text), so the arrow always starts where they end
+document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => drawPointer(false));
 const ytEmbeds = id => { if (!ytOK.has(id)) ytOK.set(id, fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(ytList(id))}`, {credentials: 'omit'}).then(r => r.ok, () => true)); return ytOK.get(id); };
 
 // ---------- month and year pages ----------
