@@ -205,8 +205,6 @@ h1{font:850 clamp(46px,6.4vw,94px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 .mx .yr{box-shadow:inset 1.5px 0 0 var(--line)}
 .dot{display:block;border-radius:50%;background:var(--ink)}
 .d1{width:7px;height:7px}.d2{width:11px;height:11px}.d3{width:15px;height:15px}
-.reps{list-style:none;margin:22px 0 0;padding:0;columns:2 340px;column-gap:40px}
-.reps li{padding:10px 0;border-top:1px solid var(--line);break-inside:avoid}
 footer{border-top:3px solid var(--ink)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;color:var(--mute);font-size:15px}
 .foot p{margin:0}
@@ -397,13 +395,6 @@ footer{border-top:3px solid var(--ink)}
     </div>
   </section>
 
-  <section class="band" aria-labelledby="rep-h">
-    <div class="wrap">
-      <h2 class="h" id="rep-h">Songs that came back</h2>
-      <p class="sub" id="rep-sub"></p>
-      <ul class="reps" id="reps"></ul>
-    </div>
-  </section>
 </main>
 
 <footer class="band">
@@ -544,7 +535,7 @@ function init(d) {
   const L = d.links || {};
   [['#l-sp', L.spotify], ['#l-yt', L.youtube], ['#l-ig', L.instagram]].forEach(([s, u]) => { if (/^https:\/\//.test(u || '')) $(s).href = u; });
   if (d.updated && /^\d{4}-\d{2}-\d{2}$/.test(d.updated)) { const [y, m, day] = d.updated.split('-').map(Number); $('#updated').textContent = `Updated ${MONTH[m - 1]} ${day}, ${y}`; }
-  renderDeck(yearOf(months.at(-1).key)); renderCalendar(); renderStats(); renderArtists(); renderRepeats();
+  renderDeck(yearOf(months.at(-1).key)); renderCalendar(); renderStats(); renderArtists();
   $('#find-sub').textContent = `Search all ${plural(index.length, 'song')} by title or artist to see which month they landed in.`;
   route();
   requestAnimationFrame(() => requestAnimationFrame(() => { deck.classList.add('ready'); cue(cueKey); setTimeout(() => deck.classList.add('settled'), reduce ? 0 : 1000); }));
@@ -735,15 +726,6 @@ function renderArtists() {
       e.per.map((c, i) => `<span class="${yr(i).trim()}">${c ? `<i class="dot d${Math.min(c, 3)}" title="${esc(e.name)}: ${plural(c, 'song')} in ${esc(months[i].label)}"></i>` : ''}</span>`).join('')).join('');
 }
 
-function renderRepeats() {
-  const reps = index.filter(e => e.months.length > 1).sort((a, b) => a.months[0].localeCompare(b.months[0]) || a.months[1].localeCompare(b.months[1]) || a.title.localeCompare(b.title));
-  $('#rep-h').textContent = reps.length ? `${plural(reps.length, 'song')} made more than one month` : 'Songs that came back';
-  const pairs = new Map(); reps.forEach(e => { const p = `${e.months[0]}>${e.months.at(-1)}`; pairs.set(p, (pairs.get(p) || 0) + 1); });
-  const best = [...pairs].sort((a, b) => b[1] - a[1])[0];
-  if (best && best[1] > 1) { const [a, b] = best[0].split('>'); $('#rep-sub').textContent = `${byKey.get(b).label} brought back ${best[1]} songs from ${byKey.get(a).label}.`; }
-  else $('#rep-sub').textContent = reps.length ? '' : 'Every song so far has appeared in just one month.';
-  $('#reps').innerHTML = reps.map(e => `<li><span class="t1">${esc(e.title)}</span><span class="ar">${esc(e.artists.join(', '))}</span>${e.months.map(k => `<button class="chip" type="button" data-act="go" data-k="${k}" data-t="${sid(e.id)}">${esc(byKey.get(k).label)}</button>`).join('')}</li>`).join('');
-}
 
 let qt;
 function search() {

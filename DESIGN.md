@@ -31,7 +31,7 @@ Below the record, the calendar shows every month as a sleeve: newest year first,
 |---|---|---|
 | Spotify Wrapped 2025 | Built around physical media: mixtapes, CDs, scrapbooks, mostly black and white with colour from covers | A physical object as the main picture; colour comes only from covers |
 | Streaming apps generally | Headers tinted with colour taken from the album art | Groove colours and the month page tint both come from each cover |
-| Apple Music Replay | Monthly recaps, and songs that come back into your rotation | The songs-that-came-back list and the year-earlier and year-later links |
+| Apple Music Replay | Monthly recaps, and songs that come back into your rotation | The year-earlier and year-later links on every month, and "also in" marks on songs that came back |
 | NTS | Archives named by month, installable as an app | Month names as titles, the app manifest |
 | Bandcamp | A page for every album | Every month and year-end playlist has its own link, like `#nov-26` |
 | Massimo Vignelli's Stendig calendar (1966) | A calendar as a graphic object, with huge numerals | The huge condensed year numbers |
