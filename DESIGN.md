@@ -17,13 +17,29 @@ Below the record, the calendar shows every month as a sleeve: newest year first,
 | You do | What happens |
 |---|---|
 | Drag the arm | It follows your pointer around its pivot and settles on the nearest month. The month under the needle shows next to the record |
-| Tap a groove | The needle moves there and that month plays |
+| Tap a groove | The needle moves there and that month plays. Tap the groove that's playing to pause it, and again to carry on |
 | Tap the label | That year's year-end playlist plays |
 | Tap the arm | The month it's on plays |
 | Arrow keys on the arm | Move one month at a time. Home and End jump to the first and last month. Enter plays the month |
-| Play | Plays the month in the player bar; See the playlist opens its page with every song. The record turns while Spotify says it's playing. Drop the needle on another groove while it plays and that month starts |
+| Play | Plays the month under the needle in the player bar, and turns into Pause while that month plays. See the playlist opens its page with every song. Drop the needle on another groove while it plays and that month starts |
 | Records | Switches between years |
 | Open a month anywhere on the page | The turntable moves to that month, so it always shows what you last looked at |
+
+## Pointing at the record, and saying what's on it
+
+A record isn't an obvious button, so the line above the catalogue number does two jobs. While nothing is playing it says "Click a groove to play it" ("Tap" on touch screens), and on a laptop a hand-drawn arrow runs from those words through the empty space to the record. Once something plays, the same line says what's on the record: three small bars that move while music plays and stand still when it's paused, then "Now playing" or "Paused", naming the playlist when it isn't the month under the needle. Pointing at a groove changes the line to what a click will do: play that month, or pause or resume the one that's playing.
+
+| Principle | Where it comes from | What it changed here |
+|---|---|---|
+| Interactive things need visible signifiers; weak ones make people hunt | Don Norman; Nielsen Norman Group's eye-tracking studies of flat design | The arrow and the instruction, plus the ring that lights up under the pointer |
+| A hand-drawn arrow pointing at a target holds attention on it longest | CXL's eye-tracking study of visual cues | The arrow is hand-drawn and points straight at the grooves |
+| Instructional overlays get dismissed and cover what they explain | Nielsen Norman Group on coach marks and instructional overlays | No overlay, no dimming, nothing to close; the hint sits in the page and steps aside once you're on the record or music is playing |
+| Feedforward: show what an action will do before you do it | Djajadiningrat and colleagues, 2002; Vermeulen and colleagues, CHI 2013 | "Click to play Oct'26", "Click to pause", and the Play button turning into Pause |
+| Visibility of system status | Jakob Nielsen's first usability heuristic | The now-playing line, a record that turns only while its own music plays, and the needle following what's playing |
+| Moving parts that start on their own stop within five seconds; motion a person starts can run while it's useful | WCAG 2.2.2 Pause, Stop, Hide | The arrow draws once in under a second; the bars and the record move only after you press play and stop when you pause |
+| Status changes are announced without moving focus | WCAG 4.1.3 Status Messages | "Now playing Nov'26" and "Paused Nov'26" are read out politely by screen readers; hover text isn't |
+| Instructions name the control instead of relying on shape or position | WCAG 1.3.3 Sensory Characteristics | The words say "groove", so they work without seeing the arrow |
+| Follow the conventions people already know | Music apps' moving bars for what's playing | The bars, which stand still when paused, as in phone music players |
 
 ## Research behind it
 
@@ -73,13 +89,13 @@ One family, Archivo, self-hosted in `fonts/` under the SIL Open Font License. It
 
 ## Motion
 
-There's one moment on load: the record settles and the arm swings from its rest onto the latest month. After that the arm moves quickly when you pick a month. The record only turns while music is playing, at 33⅓ rpm, and the light on it stays still the way it would on a real deck. Where the browser supports it, a month page grows out of the sleeve you tapped.
+There's one moment on load: the record settles, the arm swings from its rest onto the latest month, and the arrow draws itself toward the record. After that the arm moves quickly when you pick a month. The record only turns while music is playing, at 33⅓ rpm, and the light on it stays still the way it would on a real deck. Where the browser supports it, a month page grows out of the sleeve you tapped.
 
-With reduced motion turned on, the record doesn't turn, the arm doesn't swing and pages open without the morph.
+With reduced motion turned on, the record doesn't turn, the arm doesn't swing, the arrow is simply there, the playing bars stand still at different heights, and pages open without the morph.
 
 ## Accessibility
 
-The arm is a slider for screen readers and keyboards, with month names as its values. Focus shows as a yellow ring with a dark edge, so it's visible on the record and on the page. Everything the record does is also available from the calendar, the buttons and the links, so nothing depends on dragging.
+The arm is a slider for screen readers and keyboards, with month names as its values and a description of its keys; using the keys swaps the line above the catalogue number for a reminder of them. What's playing is announced as a status message. Focus shows as a yellow ring with a dark edge, so it's visible on the record and on the page. Everything the record does is also available from the calendar, the buttons and the links, so nothing depends on dragging.
 
 ## Files
 

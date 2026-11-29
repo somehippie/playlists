@@ -71,7 +71,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- hero: words and the turntable ---------- */
 .hero{padding:clamp(22px,3.4vw,48px) max(5vw,16px) clamp(20px,3vw,40px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"intro deck" "cue deck";grid-template-rows:auto 1fr;gap:28px clamp(24px,4vw,72px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"intro deck" "cue deck";grid-template-rows:auto 1fr;gap:28px clamp(24px,4vw,72px)}
 .intro{grid-area:intro}
 h1{font:850 clamp(46px,6.4vw,94px)/.9 var(--f);font-stretch:68%;letter-spacing:-.03em;margin:0;text-wrap:balance}
 .lede{margin:20px 0 0;max-width:31em;color:var(--mute);font-size:clamp(16px,1.3vw,18px)}
@@ -113,6 +113,23 @@ h1{font:850 clamp(46px,6.4vw,94px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 .ring-hov.on{opacity:1}
 .cue{grid-area:cue;align-self:end;display:grid;gap:16px}
 .cue-n{display:block;color:var(--mute);font:600 13px/1.2 var(--f);font-stretch:118%}
+/* the record's status line: an instruction while nothing plays, then what's on the record */
+.deckline{display:flex;align-items:center;min-height:20px;margin:0 0 8px;font:650 13px/1.2 var(--f);font-stretch:118%}
+.deckline .hint{display:inline-flex;align-items:center;gap:6px;color:var(--mute);min-width:0}
+.deckline .now{display:none;align-items:center;gap:8px;color:var(--ink);min-width:0}
+.deckline[data-mode=now] .hint{display:none}
+.deckline[data-mode=now] .now{display:inline-flex}
+.deckline .now span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hint-up{display:none;width:14px;height:14px;flex:none}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;width:13px;height:12px;flex:none}
+.eq i{display:block;width:3px;height:34%;border-radius:1px;background:currentColor}
+.deckline[data-state=playing] .eq i{animation:eq .8s ease-in-out infinite alternate}
+.deckline[data-state=playing] .eq i:nth-child(2){animation-delay:-.27s}
+.deckline[data-state=playing] .eq i:nth-child(3){animation-delay:-.53s}
+.deckline[data-state=unknown] .eq{display:none}
+@keyframes eq{from{height:28%}to{height:100%}}
+.pointer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s}
+.pointer.off{opacity:0}
 .cue-t{display:block;font:850 clamp(40px,4.4vw,58px)/.92 var(--f);font-stretch:68%;letter-spacing:-.025em}
 .cue-s{display:block;margin-top:4px;color:var(--mute);font-size:14px}
 .cue-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -296,11 +313,11 @@ footer{border-top:3px solid var(--ink)}
 .dock[data-src=yt] .dk-embed iframe{width:min(100%,178px);height:100px}
 
 @media (max-width:1000px){.ygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.comp{grid-column:1/-1;grid-row:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:18px}.comp .strip,.comp .cv{width:min(40%,200px);flex:none}}
-@media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "deck" "cue";grid-template-rows:auto}.deck{justify-self:start;width:min(100%,560px)}.cue{margin-top:-6px}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "deck" "cue";grid-template-rows:auto}.deck{justify-self:start;width:min(100%,560px)}.cue{margin-top:-6px}.pointer{display:none}.hint-up{display:block}}
 @media (max-width:640px){.sh-hero{grid-template-columns:minmax(0,1fr);gap:20px;padding:18px 16px}.sh-art{width:min(100%,300px)}.tracks{padding:0 16px 24px}.note{margin:0 16px 16px}.recap{margin:0 16px 18px}.rfigs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div{padding-bottom:12px}.crate{width:100%}}
 @media (max-width:600px){.ygrid,.ygrid.nocomp{grid-template-columns:minmax(0,1fr);gap:28px}.comp .strip,.comp .cv{width:44%}.keep{padding:0 16px 18px}#sheet{top:0;width:100%;max-width:100%;height:calc(100% - var(--dock));max-height:none;border:0;border-radius:0}.bar .v{display:none}.bar.named .v{display:block}.tracks li{grid-template-columns:2.2em minmax(0,1fr) 44px}.tracks .du{display:none}.d1{width:5px;height:5px}.d2{width:7px;height:7px}.d3{width:9px;height:9px}.dock{bottom:0;width:100%;border-radius:16px 16px 0 0;grid-template-columns:minmax(0,1fr) 44px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}.dk-art,.dk-meta{display:none}.dock[data-src=yt] .dk-embed iframe{width:160px;height:90px}.go,.open{flex:1;justify-content:center}.pill{font-size:14px;font-stretch:88%;gap:6px;padding:0 12px 0 10px}.pill svg{width:18px;height:18px}}
 @media (max-width:400px){.pill{font-stretch:75%}}
-@media (prefers-reduced-motion:reduce){.mos,.sh-art img,.disc,.sheen,.ring-hov{transition:none!important}.mos.big i{animation:none}.spin,.mini{animation:none}.deck.ready .tonearm{transition:none}.disc{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.deckline .eq i{animation:none!important}.deckline[data-state=playing] .eq i:nth-child(1){height:60%}.deckline[data-state=playing] .eq i:nth-child(2){height:100%}.deckline[data-state=playing] .eq i:nth-child(3){height:45%}.pointer{transition:none}.mos,.sh-art img,.disc,.sheen,.ring-hov{transition:none!important}.mos.big i{animation:none}.spin,.mini{animation:none}.deck.ready .tonearm{transition:none}.disc{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -311,6 +328,7 @@ footer{border-top:3px solid var(--ink)}
   <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 </svg>
@@ -319,7 +337,7 @@ footer{border-top:3px solid var(--ink)}
   <div class="wrap">
     <div class="intro">
       <h1>Monthly Rotation&nbsp;- Music Calendar</h1>
-      <p class="lede">somehippie's playlist calendar: a new playlist every month since June 2025, on Spotify and YouTube. Each year is pressed as one record, a groove per month from June at the edge to May by the label. Tap a groove to play that month, or drag the arm.</p>
+      <p class="lede">somehippie's playlist calendar: a new playlist every month since June 2025, on Spotify and YouTube. Each year is pressed as one record, a groove per month from June at the edge to May by the label.</p>
       <nav class="links" aria-label="Profiles and settings">
         <a class="pill" id="l-sp" href="https://open.spotify.com/user/1256915147" target="_blank" rel="noopener"><svg><use href="#i-sp"/></svg>Spotify profile</a>
         <a class="pill" id="l-yt" href="https://www.youtube.com/@sk8rhippie/playlists" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>YouTube playlists</a>
@@ -342,12 +360,20 @@ footer{border-top:3px solid var(--ink)}
           <circle cx="106" cy="10" r="7.2" fill="var(--arm-dk)"/>
           <circle cx="106" cy="10" r="3.4" fill="var(--arm)"/>
         </svg>
-        <div class="knob" id="knob" style="left:95.5%;top:78.8%" role="slider" tabindex="0" aria-label="Month on this record" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1"></div>
+        <div class="knob" id="knob" style="left:95.5%;top:78.8%" role="slider" tabindex="0" aria-label="Month on this record" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" aria-describedby="knob-help"></div>
+        <span class="vh" id="knob-help">Arrow keys move the needle a month at a time. Enter plays that month, or pauses it while it plays.</span>
       </div>
       <div class="crate" id="crate" role="group" aria-label="Pick a year's record"></div>
     </figure>
+    <svg class="pointer off" id="pointer" aria-hidden="true"><path id="pt-line"/><path id="pt-head"/></svg>
     <div class="cue">
-      <div><span class="cue-n" id="cue-n"></span><strong class="cue-t" id="cue-t">Loading</strong><span class="cue-s" id="cue-s"></span></div>
+      <div>
+        <p class="deckline" id="deckline" data-mode="hint" data-state="idle">
+          <span class="hint"><svg class="hint-up" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12.5V2.5M3 6.5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="hint-t">Tap a groove to play it</span></span>
+          <span class="now" aria-hidden="true"><span class="eq"><i></i><i></i><i></i></span><span id="now-t"></span></span>
+        </p>
+        <span class="vh" role="status" id="np-sr"></span>
+        <span class="cue-n" id="cue-n"></span><strong class="cue-t" id="cue-t">Loading</strong><span class="cue-s" id="cue-s"></span></div>
       <div class="cue-btns"><button class="go" type="button" data-act="cue-play"><svg aria-hidden="true"><use href="#i-play"/></svg>Play</button><button class="open" type="button" data-act="cue-open">See the playlist</button></div>
     </div>
   </div>
@@ -538,7 +564,7 @@ function init(d) {
   renderDeck(yearOf(months.at(-1).key)); renderCalendar(); renderStats(); renderArtists();
   $('#find-sub').textContent = `Search all ${plural(index.length, 'song')} by title or artist to see which month they landed in.`;
   route();
-  requestAnimationFrame(() => requestAnimationFrame(() => { deck.classList.add('ready'); cue(cueKey); setTimeout(() => deck.classList.add('settled'), reduce ? 0 : 1000); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { deck.classList.add('ready'); cue(cueKey); setTimeout(() => deck.classList.add('settled'), reduce ? 0 : 1000); document.fonts.ready.then(() => setTimeout(() => drawPointer(true), reduce ? 0 : 1050)); }));
 }
 
 // ---------- the turntable: one record per year, the tonearm picks the month ----------
@@ -549,7 +575,7 @@ const PX = 106, PY = 10, CX = 50, CY = 50, ARM = 72, AD = Math.hypot(PX - CX, PY
 const armDeg = r => (ABASE + Math.acos(Math.max(-1, Math.min(1, (r * r - AD * AD - ARM * ARM) / (2 * ARM * AD))))) * 180 / Math.PI; // r in drawing units
 const bandMid = i => (R_OUT - (i + .5) * BAND) / 2;
 const deck = $('#deck'), plat = $('#platter'), knob = $('#knob');
-let shownYear = null, cueKey = null, dragging = false, moved = false, fromKnob = false;
+let shownYear = null, cueKey = null, dragging = false, moved = false, fromKnob = false, hoverHint = '', keyHint = '';
 const onRecord = () => yearKeys(shownYear).filter(k => byKey.has(k));
 
 function renderDeck(y, keep) {
@@ -586,6 +612,7 @@ function cue(k) {
   caption(k);
   knob.setAttribute('aria-valuenow', list.indexOf(k) + 1);
   knob.setAttribute('aria-valuetext', `${m.label}, ${plural(m.tracks.length, 'song')}`);
+  paintLine();
 }
 const unitsAt = e => { const r = plat.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 116, (e.clientY - r.top) / r.height * 100]; };
 function spotAt(x, y) { // which part of the record sits under a point: a month index, 'label', or null
@@ -594,11 +621,13 @@ function spotAt(x, y) { // which part of the record sits under a point: a month 
   if (r > R_OUT + 1 || r < R_IN - 1) return null;
   return Math.max(0, Math.min(slots.length - 1, Math.floor((R_OUT - r) / BAND)));
 }
-function hover(i) {
+function hover(i, label) { // the groove (or label) under the pointer: ring it, show its month, and say what a tap will do
   const ring = $('#ring-hov'), ok = typeof i === 'number' && byKey.has(slots[i]);
   ring.classList.toggle('on', ok);
   if (ok) ring.setAttribute('r', bandMid(i).toFixed(2));
   caption(ok ? slots[i] : cueKey);
+  hoverHint = dragging ? '' : label ? feedforward(label.key) : ok ? feedforward(slots[i]) : '';
+  paintLine();
 }
 function nearest(r) { // the month on this record whose groove is closest to a radius in drawing units
   let best = null, bd = 1e9;
@@ -621,7 +650,10 @@ plat.addEventListener('pointermove', e => {
     const deg = aimAt(e); setArm(deg); hover(Math.max(0, Math.min(slots.length - 1, Math.floor((R_OUT - tipR(deg) * 2) / BAND))));
     return;
   }
-  if (e.pointerType === 'mouse') { const [x, y] = unitsAt(e), s = spotAt(x, y); hover(typeof s === 'number' ? s : null); plat.style.cursor = s === null ? '' : 'pointer'; }
+  if (e.pointerType === 'mouse') {
+    const [x, y] = unitsAt(e), s = spotAt(x, y), c = s === 'label' && comps.find(c => yearOf(c.from) === shownYear);
+    hover(typeof s === 'number' ? s : null, c || null); plat.style.cursor = s === null || (s === 'label' && !c) ? '' : 'pointer';
+  }
 });
 plat.addEventListener('pointerleave', () => { if (!dragging) hover(null); });
 plat.addEventListener('pointerup', e => {
@@ -630,16 +662,17 @@ plat.addEventListener('pointerup', e => {
   if (!moved) return; // a tap on the arm: the click that follows opens the month
   const k = nearest(tipR(aimAt(e))) || cueKey;
   deck.classList.add('snap'); hover(null); cue(k); setTimeout(() => deck.classList.remove('snap'), 200);
-  if (deck.classList.contains('spinning') && playing && playing.k !== k) playMonth(byKey.get(k)); // drop the needle on another groove while it plays
+  if (playState === 'playing' && playing && playing.k !== k) playMonth(byKey.get(k)); // drop the needle on another groove while it plays
 });
 plat.addEventListener('pointercancel', () => { if (!dragging) return; dragging = moved = fromKnob = false; deck.classList.remove('dragging'); hover(null); cue(cueKey); });
 plat.addEventListener('click', e => {
   if (fromKnob) { const tap = !moved; fromKnob = moved = false; if (tap && cueKey) playCue(); return; }
   const [x, y] = unitsAt(e), s = spotAt(x, y);
-  if (s === 'label') { const c = comps.find(c => yearOf(c.from) === shownYear); if (c) RICH ? play('sp', 'playlist', c.spotify, {k: c.key, title: c.label, sub: 'Whole playlist', art: miniDisc(c)}) : openFromUI(c.key); return; }
+  if (s === 'label') { const c = comps.find(c => yearOf(c.from) === shownYear); if (c) RICH ? playOrToggle(c) : openFromUI(c.key); return; }
   if (typeof s === 'number') { const k = slots[s]; if (byKey.has(k)) { cue(k); playCue(); } }
 });
 knob.addEventListener('keydown', e => {
+  if (!keyHint && e.key !== 'Tab') { keyHint = 'Arrow keys pick a month, Enter plays it'; paintLine(); }
   const list = onRecord(); let i = list.indexOf(cueKey);
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') i++;
   else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') i--;
@@ -655,7 +688,8 @@ function showYear(y, keep) {
   deck.classList.add('swap');
   setTimeout(() => { renderDeck(y, keep); deck.classList.remove('swap'); }, 180);
 }
-function setSpinning(on) { deck.classList.toggle('spinning', !!on); dock.classList.toggle('spinning', !!on); }
+knob.addEventListener('focus', () => { if (knob.matches(':focus-visible')) { keyHint = 'Arrow keys pick a month, Enter plays it'; paintLine(); } });
+knob.addEventListener('blur', () => { keyHint = ''; paintLine(); });
 
 // ---------- the calendar ----------
 function tileHTML(k, last) {
@@ -741,7 +775,7 @@ $('#q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(sear
 
 // ---------- player bar: keeps playing while you browse; the records turn while Spotify plays ----------
 const dock = $('#dock');
-let apiP = null, ctrlP = null, playing = null;
+let apiP = null, ctrlP = null, playing = null, ytApiP = null, ytPlayer = null, session = 0, wait = null, liveCtrl = null, spPaused = false;
 function spotifyApi() {
   if (!apiP) apiP = new Promise((res, rej) => {
     const t = setTimeout(() => rej(new Error('timeout')), 9000);
@@ -751,12 +785,23 @@ function spotifyApi() {
   });
   return apiP;
 }
-function dropController() { if (ctrlP) { ctrlP.then(c => { try { c.destroy && c.destroy(); } catch (e) {} }, () => {}); ctrlP = null; } setSpinning(false); }
+function dropController() { liveCtrl = null; if (ctrlP) { ctrlP.then(c => { try { c.destroy && c.destroy(); } catch (e) {} }, () => {}); ctrlP = null; } }
+function youtubeApi() {
+  if (!ytApiP) ytApiP = new Promise((res, rej) => {
+    if (window.YT && window.YT.Player) { res(window.YT); return; }
+    const t = setTimeout(() => rej(new Error('timeout')), 9000);
+    window.onYouTubeIframeAPIReady = () => { clearTimeout(t); res(window.YT); };
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.async = true;
+    s.onerror = () => { clearTimeout(t); rej(new Error('blocked')); }; document.head.appendChild(s);
+  });
+  return ytApiP;
+}
 function sizeDock() { const h = dock.hidden ? 0 : dock.offsetHeight + (innerWidth < 600 ? 0 : 24); root.style.setProperty('--dock', h + 'px'); document.body.classList.toggle('docked', !dock.hidden); }
 function markNow() { document.querySelectorAll('#sheet .tracks li.now').forEach(li => li.classList.remove('now')); if (playing && playing.track && current === playing.k) document.getElementById('t-' + playing.track)?.classList.add('now'); }
-function stopDock() { dropController(); $('#dk-embed').innerHTML = ''; playing = null; dock.hidden = true; markNow(); sizeDock(); }
+function stopDock() { session++; dropController(); ytPlayer = null; $('#dk-embed').innerHTML = ''; playing = null; dock.hidden = true; markNow(); sizeDock(); setPlayState('idle'); }
 async function play(src, kind, id, info) {
-  playing = info; dock.dataset.src = src; dock.hidden = false;
+  const run = ++session; playing = info; dock.dataset.src = src; dock.hidden = false; ytPlayer = null; setPlayState('loading', true);
+  clearTimeout(wait); wait = setTimeout(() => { if (run === session && playState === 'loading') setPlayState(src === 'sp' && liveCtrl && spPaused ? 'paused' : 'unknown'); }, 8000);
   $('#dk-k').textContent = src === 'yt' ? 'Playing on YouTube' : 'Playing on Spotify';
   $('#dk-t').textContent = info.title; $('#dk-s').textContent = info.sub; $('#dk-art').innerHTML = info.art;
   markNow();
@@ -765,8 +810,13 @@ async function play(src, kind, id, info) {
   const box = $('#dk-embed');
   if (src === 'yt') {
     dropController();
-    box.innerHTML = `<iframe title="${esc(info.title)} on YouTube" src="https://www.youtube-nocookie.com/embed/videoseries?list=${sid(id)}&autoplay=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-    sizeDock(); return;
+    box.innerHTML = `<iframe id="yt-frame" title="${esc(info.title)} on YouTube" src="https://www.youtube-nocookie.com/embed/videoseries?list=${sid(id)}&autoplay=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    sizeDock();
+    youtubeApi().then(YT => { // the YouTube player reports playing and paused, so the record and the status line tell the truth
+      const fr = document.getElementById('yt-frame'); if (run !== session || !fr) return;
+      ytPlayer = new YT.Player(fr, {host: 'https://www.youtube-nocookie.com', events: {onStateChange: e => { if (run === session) setPlayState(e.data === 1 ? 'playing' : e.data === 2 || e.data === 0 || e.data === 5 ? 'paused' : 'loading'); }}});
+    }, () => { if (run === session) setPlayState('unknown'); });
+    return;
   }
   const uri = `spotify:${kind}:${sid(id)}`;
   sizeDock();
@@ -774,22 +824,89 @@ async function play(src, kind, id, info) {
     if (ctrlP && box.querySelector('iframe')) { (await ctrlP).loadUri(uri); }
     else {
       dropController();
-      ctrlP = spotifyApi().then(api => new Promise(res => { const el = document.createElement('div'); box.replaceChildren(el); api.createController(el, {uri, width: '100%', height: 80}, c => { try { c.addListener('playback_update', e => setSpinning(e && e.data && e.data.isPaused === false)); } catch (_) {} res(c); }); }));
+      ctrlP = spotifyApi().then(api => new Promise(res => { const el = document.createElement('div'); box.replaceChildren(el); api.createController(el, {uri, width: '100%', height: 80}, c => { liveCtrl = c; try { c.addListener('playback_update', e => { const d = e && e.data; if (!d || c !== liveCtrl || dock.dataset.src === 'yt') return; spPaused = d.isPaused !== false; if (!spPaused) setPlayState('playing'); else if (playState !== 'loading' || d.position > 0) setPlayState('paused'); }); } catch (_) {} res(c); }); }));
       await ctrlP;
     }
     const c = await ctrlP; setTimeout(() => { try { c.play(); } catch (e) {} }, 600);
   } catch (e) {
     dropController();
     box.innerHTML = `<iframe title="${esc(info.title)} on Spotify" src="https://open.spotify.com/embed/${kind}/${sid(id)}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+    if (run === session) setPlayState('unknown');
   }
   sizeDock();
 }
 addEventListener('resize', () => { if (!dock.hidden) sizeDock(); });
 // tapping the record plays: a groove plays its month, the needle moves there first
-const playCue = () => { const c = byKey.get(cueKey); if (!c) return; if (RICH) playMonth(c); else openFromUI(c.key); };
+const playCue = () => { const c = byKey.get(cueKey); if (!c) return; if (RICH) playOrToggle(c); else openFromUI(c.key); };
+// the groove that's already playing pauses or resumes instead of starting over
+function toggleable(k) { return !!playing && !playing.track && playing.k === k && (playState === 'playing' || playState === 'paused') && (dock.dataset.src === 'yt' ? !!ytPlayer : !!ctrlP); }
+function playOrToggle(m) {
+  if (toggleable(m.key)) {
+    if (dock.dataset.src === 'yt') { try { playState === 'playing' ? ytPlayer.pauseVideo() : ytPlayer.playVideo(); } catch (e) {} }
+    else ctrlP.then(c => { try { c.togglePlay(); } catch (e) {} }, () => {});
+    return;
+  }
+  play('sp', 'playlist', m.spotify, {k: m.key, title: m.label, sub: 'Whole playlist', art: miniDisc(m)});
+}
 const playMonth = m => play('sp', 'playlist', m.spotify, {k: m.key, title: m.label, sub: 'Whole playlist', art: miniDisc(m)});
 // a YouTube playlist can be set not to play on other sites: ask YouTube once per playlist, and open YouTube instead when it can't
 const ytOK = new Map();
+// ---------- what's on the record: the line above the catalogue number, and the arrow that points at the record ----------
+let playState = 'idle', pointerReady = false;
+const deckline = $('#deckline'), pointer = $('#pointer'), fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const verb = fine ? 'Click' : 'Tap';
+$('#hint-t').textContent = `${verb} a groove to play it`;
+const labelOf = k => (byKey.get(k) || comps.find(x => x.key === k) || {}).label || '';
+const yearOfKey = k => { const m = byKey.get(k); if (m) return yearOf(m.key); const c = comps.find(x => x.key === k); return c ? yearOf(c.from) : null; };
+const WORDS = {loading: 'Loading', playing: 'Now playing', paused: 'Paused', unknown: 'In the player bar'};
+const say = (st, name) => `${WORDS[st]}${name ? (st === 'unknown' ? ': ' : ' ') + name : ''}`;
+function feedforward(k) { return toggleable(k) ? `${verb} to ${playState === 'playing' ? 'pause' : 'resume'} ${labelOf(k)}` : `${verb} to play ${labelOf(k)}`; }
+function paintLine() {
+  const active = !!playing && playState !== 'idle', hint = hoverHint || (!active && keyHint);
+  const other = active && (playing.track || playing.k !== cueKey);
+  $('#now-t').textContent = active ? say(playState, other ? playing.title : '') : '';
+  $('#hint-t').textContent = hint || `${verb} a groove to play it`;
+  deckline.dataset.mode = hint || !active ? 'hint' : 'now';
+  deckline.dataset.state = active ? playState : 'idle';
+  // the record turns only while it's the one playing
+  deck.classList.toggle('spinning', playState === 'playing' && !!playing && yearOfKey(playing.k) === shownYear);
+  dock.classList.toggle('spinning', playState === 'playing');
+  pointer.classList.toggle('off', !pointerReady || active || !!hint || dragging);
+  // the Play button becomes Pause while the month under the needle is the one playing
+  const go = document.querySelector('.go'), pause = toggleable(cueKey) && playState === 'playing';
+  if (go.dataset.mode !== (pause ? 'pause' : 'play')) { go.dataset.mode = pause ? 'pause' : 'play'; go.innerHTML = `${icon(pause ? 'pause' : 'play')}${pause ? 'Pause' : 'Play'}`; }
+}
+function setPlayState(st, quiet) {
+  if (st === playState && !quiet) return;
+  playState = st; paintLine(); markNow();
+  if (!quiet || st === 'idle') $('#np-sr').textContent = playing && st !== 'idle' ? say(st, playing.title) : '';
+}
+// a hand-drawn arrow from the words to the record, through the empty space between them (laptop widths)
+function drawPointer(intro) {
+  const line = $('#pt-line'), head = $('#pt-head'), t = $('#hint-t'), d = $('#disc');
+  if (innerWidth <= 900 || !t.offsetParent) return;
+  const W = pointer.getBoundingClientRect(), h = t.getBoundingClientRect(), b = d.getBoundingClientRect();
+  const sx = h.right - W.left + 10, sy = h.top + h.height * .55 - W.top;
+  const cx = b.left + b.width / 2 - W.left, cy = b.top + b.height / 2 - W.top, r = b.width / 2 + 8;
+  let ex, ey; const ay = sy - 8;
+  if (Math.abs(ay - cy) < r * .92) { ey = ay; ex = cx - Math.sqrt(r * r - (ay - cy) ** 2); }      // straight across into the grooves
+  else { const L = Math.hypot(sx - cx, sy - cy); ex = cx + (sx - cx) / L * r; ey = cy + (sy - cy) / L * r; } // or toward the record from wherever the words are
+  if (ex - sx < 70) { line.removeAttribute('d'); head.removeAttribute('d'); return; }
+  const dist = Math.hypot(ex - sx, ey - sy), ix = (cx - ex) / r, iy = (cy - ey) / r;               // arrive heading for the centre
+  const c1x = sx + (ex - sx) * .45, c1y = sy + 2, c2x = ex - ix * dist * .26, c2y = ey - iy * dist * .26;
+  line.setAttribute('d', `M${sx.toFixed(1)} ${sy.toFixed(1)} C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`);
+  let tx = ex - c2x, ty = ey - c2y; const TL = Math.hypot(tx, ty) || 1; tx /= TL; ty /= TL;
+  const wing = a => [ex - (tx * Math.cos(a) - ty * Math.sin(a)) * 11, ey - (tx * Math.sin(a) + ty * Math.cos(a)) * 11];
+  const [ax, ay2] = wing(.5), [bx, by] = wing(-.5);
+  head.setAttribute('d', `M${ax.toFixed(1)} ${ay2.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)} L${bx.toFixed(1)} ${by.toFixed(1)}`);
+  if (!intro) return;
+  pointerReady = true; paintLine();
+  if (reduce || !line.animate) return;
+  const len = line.getTotalLength(); line.style.strokeDasharray = `${len} ${len}`;
+  line.animate([{strokeDashoffset: len}, {strokeDashoffset: 0}], {duration: 850, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'backwards'}).finished.then(() => { line.style.strokeDasharray = ''; }, () => {});
+  head.animate([{opacity: 0}, {opacity: 1}], {duration: 180, delay: 760, fill: 'backwards'});
+}
+new ResizeObserver(() => drawPointer(false)).observe(pointer.parentElement);
 const ytEmbeds = id => { if (!ytOK.has(id)) ytOK.set(id, fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(ytList(id))}`, {credentials: 'omit'}).then(r => r.ok, () => true)); return ytOK.get(id); };
 
 // ---------- month and year pages ----------
@@ -937,7 +1054,7 @@ document.addEventListener('click', e => {
   else if (act === 'q') { $('#q').value = b.dataset.q; search(); }
   else if (act === 'stop') stopDock();
   else if (act === 'year') showYear(+b.dataset.y);
-  else if (act === 'cue-play') { const c = byKey.get(cueKey); if (c && RICH) playMonth(c); else if (c) window.open(spList(c.spotify), '_blank', 'noopener'); }
+  else if (act === 'cue-play') { const c = byKey.get(cueKey); if (c && RICH) playOrToggle(c); else if (c) window.open(spList(c.spotify), '_blank', 'noopener'); }
   else if (act === 'cue-open') { if (cueKey) openFromUI(cueKey); }
   else if (act === 'play' && m) {
     if (b.dataset.src === 'yt' && m.youtube) ytEmbeds(m.youtube).then(ok => ok ? play('yt', 'playlist', m.youtube, {k: m.key, title: m.label, sub: 'Whole playlist', art: miniDisc(m)}) : window.open(ytList(m.youtube), '_blank', 'noopener'));
