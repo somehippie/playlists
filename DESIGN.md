@@ -17,11 +17,11 @@ Below the record, the calendar shows every month as a sleeve: newest year first,
 | You do | What happens |
 |---|---|
 | Drag the arm | It follows your pointer around its pivot and settles on the nearest month. The month under the needle shows next to the record |
-| Tap a groove | That month opens |
-| Tap the label | That year's year-end playlist opens |
-| Tap the arm | The month it's on opens |
-| Arrow keys on the arm | Move one month at a time. Home and End jump to the first and last month. Enter opens the month |
-| Play | Plays the month in the player bar. The record turns while Spotify says it's playing. Drop the needle on another groove while it plays and that month starts |
+| Tap a groove | The needle moves there and that month plays |
+| Tap the label | That year's year-end playlist plays |
+| Tap the arm | The month it's on plays |
+| Arrow keys on the arm | Move one month at a time. Home and End jump to the first and last month. Enter plays the month |
+| Play | Plays the month in the player bar; See the playlist opens its page with every song. The record turns while Spotify says it's playing. Drop the needle on another groove while it plays and that month starts |
 | Records | Switches between years |
 | Open a month anywhere on the page | The turntable moves to that month, so it always shows what you last looked at |
 

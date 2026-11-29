@@ -321,7 +321,7 @@ footer{border-top:3px solid var(--ink)}
   <div class="wrap">
     <div class="intro">
       <h1>Monthly Rotation&nbsp;- Music Calendar</h1>
-      <p class="lede">somehippie's playlist calendar: a new playlist every month since June 2025, on Spotify and YouTube. Each year is pressed as one record, a groove per month from June at the edge to May by the label. Drag the arm or tap a groove to pick one.</p>
+      <p class="lede">somehippie's playlist calendar: a new playlist every month since June 2025, on Spotify and YouTube. Each year is pressed as one record, a groove per month from June at the edge to May by the label. Tap a groove to play that month, or drag the arm.</p>
       <nav class="links" aria-label="Profiles and settings">
         <a class="pill" id="l-sp" href="https://open.spotify.com/user/1256915147" target="_blank" rel="noopener"><svg><use href="#i-sp"/></svg>Spotify profile</a>
         <a class="pill" id="l-yt" href="https://www.youtube.com/@sk8rhippie/playlists" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>YouTube playlists</a>
@@ -350,7 +350,7 @@ footer{border-top:3px solid var(--ink)}
     </figure>
     <div class="cue">
       <div><span class="cue-n" id="cue-n"></span><strong class="cue-t" id="cue-t">Loading</strong><span class="cue-s" id="cue-s"></span></div>
-      <div class="cue-btns"><button class="go" type="button" data-act="cue-play"><svg aria-hidden="true"><use href="#i-play"/></svg>Play</button><button class="open" type="button" data-act="cue-open">See the songs</button></div>
+      <div class="cue-btns"><button class="go" type="button" data-act="cue-play"><svg aria-hidden="true"><use href="#i-play"/></svg>Play</button><button class="open" type="button" data-act="cue-open">See the playlist</button></div>
     </div>
   </div>
 </header>
@@ -643,10 +643,10 @@ plat.addEventListener('pointerup', e => {
 });
 plat.addEventListener('pointercancel', () => { if (!dragging) return; dragging = moved = fromKnob = false; deck.classList.remove('dragging'); hover(null); cue(cueKey); });
 plat.addEventListener('click', e => {
-  if (fromKnob) { const tap = !moved; fromKnob = moved = false; if (tap && cueKey) openFromUI(cueKey); return; }
+  if (fromKnob) { const tap = !moved; fromKnob = moved = false; if (tap && cueKey) playCue(); return; }
   const [x, y] = unitsAt(e), s = spotAt(x, y);
-  if (s === 'label') { const c = comps.find(c => yearOf(c.from) === shownYear); if (c) openFromUI(c.key); return; }
-  if (typeof s === 'number') { const k = slots[s]; if (byKey.has(k)) { cue(k); openFromUI(k); } }
+  if (s === 'label') { const c = comps.find(c => yearOf(c.from) === shownYear); if (c) RICH ? play('sp', 'playlist', c.spotify, {k: c.key, title: c.label, sub: 'Whole playlist', art: miniDisc(c)}) : openFromUI(c.key); return; }
+  if (typeof s === 'number') { const k = slots[s]; if (byKey.has(k)) { cue(k); playCue(); } }
 });
 knob.addEventListener('keydown', e => {
   const list = onRecord(); let i = list.indexOf(cueKey);
@@ -654,7 +654,7 @@ knob.addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') i--;
   else if (e.key === 'Home') i = 0;
   else if (e.key === 'End') i = list.length - 1;
-  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFromUI(cueKey); return; }
+  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playCue(); return; }
   else return;
   e.preventDefault(); cue(list[Math.max(0, Math.min(list.length - 1, i))]);
 });
@@ -803,6 +803,8 @@ async function play(src, kind, id, info) {
   sizeDock();
 }
 addEventListener('resize', () => { if (!dock.hidden) sizeDock(); });
+// tapping the record plays: a groove plays its month, the needle moves there first
+const playCue = () => { const c = byKey.get(cueKey); if (!c) return; if (RICH) playMonth(c); else openFromUI(c.key); };
 const playMonth = m => play('sp', 'playlist', m.spotify, {k: m.key, title: m.label, sub: 'Whole playlist', art: miniDisc(m)});
 // a YouTube playlist can be set not to play on other sites: ask YouTube once per playlist, and open YouTube instead when it can't
 const ytOK = new Map();
