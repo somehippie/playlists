@@ -1,7 +1,7 @@
 {
   "title": "Monthly Rotation - Music Calendar",
   "owner": "somehippie",
-  "updated": "2026-11-25",
+  "updated": "2026-12-01",
   "yearStarts": 6,
   "links": {"spotify": "https://open.spotify.com/user/1256915147", "youtube": "https://www.youtube.com/@sk8rhippie/playlists", "instagram": "https://www.instagram.com/somehippie/"},
   "compilations": [
@@ -1115,7 +1115,8 @@
         ["2QxjGCQfEVMMIEh9LC7Ix4", "in your arms", ["Laxcity"], 207],
         ["37CnxogK6lD4YnEwj4CgqE", "The Chicken Wing Beat", ["Ricky Desktop"], 60],
         ["5HQVUIKwCEXpe7JIHyY734", "Young, Wild & Free (feat. Bruno Mars)", ["Snoop Dogg", "Wiz Khalifa", "Bruno Mars"], 207],
-        ["2FPJmFaGSIYaCr0iD5EbFL", "Yai Bura", ["Mind Against Machine", "SEU"], 293]
+        ["2FPJmFaGSIYaCr0iD5EbFL", "Yai Bura", ["Mind Against Machine", "SEU"], 293],
+        ["0xJErtvPm1ThhucOMyuaBt", "Don't", ["Pimmie"], 166]
       ]
     },
     {
@@ -1147,7 +1148,13 @@
         ["1ilCZg0IzDbh5tdP0hyV37", "Breathe", ["Basement"], 321],
         ["3OB5zIyr4hr2V8Gs8HHSEo", "Only Boundaries", ["Balance And Composure"], 206],
         ["7zofKcMyLkOuBojI37y91d", "En Masse", ["Train Breaks Down"], 185],
-        ["4icO4gH6M2FADoloDHOVz7", "Anchored Awake", ["Train Breaks Down"], 118]
+        ["4icO4gH6M2FADoloDHOVz7", "Anchored Awake", ["Train Breaks Down"], 118],
+        ["3bV89UEAawOrHCmR1kioUc", "DIE4U", ["BigXthaPlug"], 138],
+        ["0LW8uBebp5ZIST3A6lGbet", "KEEP THE MONEY COMING", ["Internet Girl"], 170],
+        ["4t9cR7FF9AwYVOdeQSYRRk", "1+1", ["NASAYA"], 321],
+        ["7epB0WFb9k68K33NScnldS", "Raindrops", ["Maty Owl"], 242],
+        ["6lrDckuosGpwEHtm1hHBcf", "November Has Come", ["Gorillaz", "MF DOOM"], 165],
+        ["6yjCYHfPevPz0X6OGrB5oV", "FAF (feat. GloRilla)", ["BigXthaPlug", "GloRilla"], 142]
       ]
     }
   ]
