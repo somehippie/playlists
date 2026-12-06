@@ -1088,7 +1088,7 @@
       "key": "2026-10",
       "name": "Oct'26",
       "spotify": "3XTnmA0JV0UxzYMp7lSU3o",
-      "youtube": null,
+      "youtube": "PLasyM78ujYCs",
       "cover": "https://mosaic.scdn.co/640/ab67616d00001e022867ef99724f29c54c4666ecab67616d00001e025dd7bedaf0d84a49ed19318dab67616d00001e027423cbf752cbc09f9d8015beab67616d00001e02dfced0fdf2e9c70504864b0a",
       "rgb": [104, 48, 40],
       "pixels": "3b332d39302b2f25213025201c1610271c115236268051321f1d1d2b25222c25202019172c1d11452b18613e248f5d31392e266d55454d4137392d2438241455331b51271258321786715e685c5353463e59494018140f17130d321f122e1d100c54770f6b991377a91482bb6a635b8e8376675f513e3b33092b352d3d3e262b2c0b5173605b549e9489998f8270665927292534291f4b3420182b36625a535f59528a8178a0918410171b0c13180e13181a242a8d7f7286796b6f655a706458",
@@ -1123,7 +1123,7 @@
       "key": "2026-11",
       "name": "Nov'26",
       "spotify": "7hOWFOIsygS0xseiyrjaOV",
-      "youtube": null,
+      "youtube": "PLe8ngJWFcCaw",
       "cover": "https://mosaic.scdn.co/640/ab67616d00001e0200397aea162d3d9d23bffcd3ab67616d00001e020bca6d252a0858906908eafdab67616d00001e02976d41a618d342f06be81954ab67616d00001e02ef8ff7f32bc8da67754ab9b0",
       "rgb": [78, 85, 85],
       "pixels": "d3dbdfd7dcdfd5d7d8eeeeea0e0e0c08080608090710100fc5cfd555545134322dc1c3c17a7f8353595892a2a4565b58afb5b542382f353430ccd3d39faaa86770689da69d8086814f4842474744454a4ad1dad9acab7e9393599c9e64686d41722b28732a28732a27752f2b5350504747462929282122217328257429267429267229264946479292923e3e3e232323732926742926742926732a27a7a5a5edededd2d2d2444444742926752a27752b28742e2c949192d0d0d09c9c9c5a5a5a",
@@ -1155,6 +1155,17 @@
         ["7epB0WFb9k68K33NScnldS", "Raindrops", ["Maty Owl"], 242],
         ["6lrDckuosGpwEHtm1hHBcf", "November Has Come", ["Gorillaz", "MF DOOM"], 165],
         ["6yjCYHfPevPz0X6OGrB5oV", "FAF (feat. GloRilla)", ["BigXthaPlug", "GloRilla"], 142]
+      ]
+    },
+    {
+      "key": "2026-12",
+      "name": "Dec'26",
+      "spotify": "18GzHaIDmi6tnDBu1p4jQo",
+      "youtube": null,
+      "cover": "",
+      "rgb": [83, 83, 83],
+      "pixels": "",
+      "tracks": [
       ]
     }
   ]
