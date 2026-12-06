@@ -1121,9 +1121,10 @@ const regular = () => { const n = (store.get('rot-days') || '').split(',').filte
 const note = $('#appnote'), preview = new URLSearchParams(location.search).has('app-note');
 function appNote() {
   if (!note || asApp || (!preview && (store.get('rot-app') || !regular()))) return;
-  const how = onAndroid && window.rotInstall ? 'android' : onIOS && !inAppBrowser ? 'ios' : '';
+  const how = onAndroid && window.rotInstall ? 'android' : onIOS && !inAppBrowser ? 'ios' : preview ? 'android' : '';
+  note.querySelector('.an-go').hidden = !window.rotInstall;
   if (!how) return;
-  note.querySelector('.an-ios').hidden = how !== 'ios'; note.querySelector('.an-go').hidden = how !== 'android';
+  note.querySelector('.an-ios').hidden = how !== 'ios'; if (how === 'ios') note.querySelector('.an-go').hidden = true;
   if (!note.hidden) return;
   note.hidden = false;
   if (!preview && !store.get('rot-note-seen')) { store.set('rot-note-seen', '1'); stat('app note shown', 'On ' + device); }
