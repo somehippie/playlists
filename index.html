@@ -22,6 +22,7 @@
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script>addEventListener('beforeinstallprompt', e => e.preventDefault()); /* keep Chrome's own install pop-up hidden */</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
