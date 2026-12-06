@@ -473,6 +473,9 @@ const spList = id => `https://open.spotify.com/playlist/${sid(id)}`;
 const ytList = id => `https://www.youtube.com/playlist?list=${sid(id)}`;
 const clean = list => (Array.isArray(list) ? list : []).filter(Array.isArray).map(t => [String(t[0]), String(t[1] ?? ''), (Array.isArray(t[2]) ? t[2] : [t[2]]).map(String), Math.max(0, Number(t[3]) || 0)]);
 const secsOf = m => m.tracks.reduce((a, t) => a + t[3], 0);
+// the current month is still being built (songs get added all month), so its counts read "so far"
+const NOW = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; })();
+const songsOf = m => plural(m.tracks.length, 'song') + (m.key === NOW ? ' so far' : '');
 
 // ---------- light / dark switch: follows the system until you pick the other one ----------
 const root = document.documentElement, darkMQ = matchMedia('(prefers-color-scheme: dark)'), hostTheme = root.dataset.host === 'artifact' ? null : undefined;
@@ -603,7 +606,7 @@ function caption(k) {
   const m = byKey.get(k); if (!m) return;
   const s = secsOf(m);
   $('#cue-n').textContent = `No. ${m.no}`; $('#cue-t').textContent = m.label;
-  $('#cue-s').textContent = m.tracks.length ? `${plural(m.tracks.length, 'song')}${s ? `, ${long(s)}` : ''}` : 'Songs arrive with the next refresh';
+  $('#cue-s').textContent = m.tracks.length ? `${songsOf(m)}${s ? `, ${long(s)}` : ''}` : 'Songs arrive with the next refresh';
 }
 function cue(k) {
   if (!k) return;
@@ -611,7 +614,7 @@ function cue(k) {
   if (deck.classList.contains('ready') || reduce) setArm(armDeg(bandMid(i))); else setArm(REST);
   caption(k);
   knob.setAttribute('aria-valuenow', list.indexOf(k) + 1);
-  knob.setAttribute('aria-valuetext', `${m.label}, ${plural(m.tracks.length, 'song')}`);
+  knob.setAttribute('aria-valuetext', `${m.label}, ${songsOf(m)}`);
   paintLine();
 }
 const unitsAt = e => { const r = plat.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 116, (e.clientY - r.top) / r.height * 100]; };
@@ -695,7 +698,7 @@ knob.addEventListener('blur', () => { keyHint = ''; paintLine(); });
 function tileHTML(k, last) {
   const m = byKey.get(k);
   if (!m) return `<div class="tile ghost" aria-hidden="true"><span class="mos"></span><span class="tl">${labelFor(k)}</span><span class="ts">&nbsp;</span></div>`;
-  const ct = m.tracks.length ? plural(m.tracks.length, 'song') : 'new';
+  const ct = m.tracks.length ? songsOf(m) : 'new';
   return `<button class="tile" type="button" data-k="${m.key}" aria-label="${esc(m.label)}, ${ct}">${mosaic(m)}${k === last ? '<span class="stk">latest</span>' : ''}<span class="tl">${esc(m.label)}</span><span class="ts">${ct}</span></button>`;
 }
 
@@ -726,7 +729,7 @@ function renderStats() {
   const secs = months.reduce((a, m) => a + secsOf(m), 0);
   const artists = new Set(months.flatMap(m => m.tracks.flatMap(t => t[2])));
   const yrs = new Map();
-  months.forEach(m => { const y = yearOf(m.key), e = yrs.get(y) || {n: 0, c: 0}; e.n += m.tracks.length; e.c++; yrs.set(y, e); });
+  months.filter(m => m.key !== NOW || months.length === 1).forEach(m => { const y = yearOf(m.key), e = yrs.get(y) || {n: 0, c: 0}; e.n += m.tracks.length; e.c++; yrs.set(y, e); });
   const ys = [...yrs].sort((a, b) => a[0] - b[0]), avg = e => Math.round(e.n / e.c), ly = ys.at(-1);
   const partial = addMonths(yearFirst(ly[0]), 11) > months.at(-1).key;
   $('#num-h').textContent = ys.length > 1 ? `From ${avg(ys[0][1])} songs a month in ${yearLabel(ys[0][0])} to ${avg(ly[1])} in ${yearLabel(ly[0])}${partial ? ' so far' : ''}` : `${avg(ys[0][1])} songs a month`;
@@ -958,7 +961,7 @@ function sheetHTML(m) {
       : `<p class="note">The full list lives on Spotify and YouTube.</p>`;
   } else {
     const y = m.key.slice(0, 4), mo = +m.key.slice(5), c = compOf.get(m.key), kept = c ? m.tracks.filter(t => c.ids.has(t[0])).length : 0;
-    meta = `<span class="no">No. ${m.no}</span><span>${MONTH[mo - 1]} ${y}</span><span>${plural(m.tracks.length, 'song')}</span>${secs ? `<span>${long(secs)}</span>` : ''}${kept ? `<span>${kept} made ${esc(c.label)}</span>` : ''}`;
+    meta = `<span class="no">No. ${m.no}</span><span>${MONTH[mo - 1]} ${y}</span><span>${songsOf(m)}</span>${secs ? `<span>${long(secs)}</span>` : ''}${kept ? `<span>${kept} made ${esc(c.label)}</span>` : ''}`;
     const cover = /^https:\/\/([a-z0-9-]+\.)*(scdn\.co|spotifycdn\.com)\/[^\s"'<>]+$/i.test(m.cover || '') ? m.cover : '';
     art = `<div class="sh-art">${mosaic(m, ' big')}${RICH && cover ? `<img alt="" src="${esc(cover)}">` : ''}</div>`;
     const cnt = new Map(); m.tracks.forEach(t => t[2].forEach(a => cnt.set(a, (cnt.get(a) || 0) + 1)));
