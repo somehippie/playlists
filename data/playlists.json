@@ -1,7 +1,7 @@
 {
   "title": "Monthly Rotation - Music Calendar",
   "owner": "somehippie",
-  "updated": "2026-12-01",
+  "updated": "2026-12-06",
   "yearStarts": 6,
   "links": {"spotify": "https://open.spotify.com/user/1256915147", "youtube": "https://www.youtube.com/@sk8rhippie/playlists", "instagram": "https://www.instagram.com/somehippie/"},
   "compilations": [
@@ -1162,10 +1162,13 @@
       "name": "Dec'26",
       "spotify": "18GzHaIDmi6tnDBu1p4jQo",
       "youtube": null,
-      "cover": "",
-      "rgb": [83, 83, 83],
-      "pixels": "",
+      "cover": "https://i.scdn.co/image/ab67616d00001e02e4deeb47789b1366a98ff9a4",
+      "rgb": [72, 16, 0],
+      "pixels": "00000009090712110d0e0d0a17120d0e0d0a0908060000001106042418111d1c151e1b151d1a13211d1614130e1106030602011909040e0c091a0e0a19090724120f070403321f174b3121372115533a25200f0817030132211c3e1c0f150c062e1d0d62372839211740180c532715522c14240c06180b04644a2a391d07633a244a20126f452f491d0d0c03010100006e553244250d2e1507281c17947b5f442310493527000000140e0e0a040133291e2b1f19100401150b02100802000000",
       "tracks": [
+        ["0zpRVASJdPslaWjVB4JHmW", "Yeah Glo! x Charlie Brown Christmas", ["Drayyix"], 97],
+        ["6FRta72jdYpBpLyyMyYYIN", "Peep Shit - Speed Up", ["Shiloh Dynasty", "Magic Music Record"], 101],
+        ["4orH1YqyAjXBtBr0DfsqjV", "Swag Surfin'", ["Whethan"], 228]
       ]
     }
   ]
