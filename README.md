@@ -6,7 +6,7 @@ A calendar of my monthly playlists, June 2025 onward, on Spotify and YouTube.
 
 Each year is pressed as one record at the top of the page: twelve grooves, one per month, from June at the edge to May by the label, each groove coloured from that month's Spotify cover, with the year-end compilation as the label. Tap a groove to play that month, or drag the arm to it; the line above the month's name says what's on the record. [DESIGN.md](DESIGN.md) explains the design and the research behind it.
 
-Years run June to May and the calendar below the record reads newest first: each year opens with its year-end compilation on its own cover photo (Midyears 25'26 for June 2025 to May 2026), then its seasons and months, latest at the top. A small label next to the newest year says what's coming up next. Each month is a tile made from its Spotify cover, averaged down to 8×8 colours. Tap one for the songs, links to every track, which songs made the year-end cut, and the same month a year earlier. Play a whole month or any single song in the player bar at the bottom, which keeps going while you browse. There's a light/dark switch next to the profile links; it follows your system until you pick the other one. Below the calendar: search across every song, songs per month, and the artists who keep coming back.
+Years run June to May and the calendar below the record reads newest first: each year opens with its year-end compilation on its own cover photo (Midyears 25'26 for June 2025 to May 2026), then its seasons and months, latest at the top. A small label next to the newest year says what's coming up next. Each month is a tile made from its Spotify cover, averaged down to 8×8 colours. Tap one for the songs, each linked to Spotify, YouTube and, through song.link, the other apps it's on, which songs made the year-end cut, and the same month a year earlier. Play a whole month or any single song in the player bar at the bottom, which keeps going while you browse. There's a light/dark switch next to the profile links; it follows your system until you pick the other one. Below the calendar: search across every song, songs per month, and the artists who keep coming back.
 
 ## What's in the repo
 
@@ -75,6 +75,6 @@ Fork the repo, replace the months in `data/playlists.json` with your playlists (
 
 Song lists come from Spotify's public embed pages, which list the first 100 songs of a playlist; the embedded players always have the full playlist. A YouTube playlist can be set not to play on other sites, and when one is, its YouTube button opens YouTube instead.
 
-Music, artwork and trademarks belong to their owners. This site links to and embeds Spotify and YouTube; it doesn't host any audio.
+Music, artwork and trademarks belong to their owners. This site links to and embeds Spotify and YouTube, and links each song to its song.link page for other apps; it doesn't host any audio.
 
 Code is MIT licensed. The photo in `covers/` is mine and isn't part of that license. Archivo is by Omnibus-Type and comes with its own license in `fonts/OFL.txt`.

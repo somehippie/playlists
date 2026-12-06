@@ -41,6 +41,17 @@ A record isn't an obvious button, so the line above the catalogue number does tw
 | Instructions name the control instead of relying on shape or position | WCAG 1.3.3 Sensory Characteristics | The words say "groove", so they work without seeing the arrow |
 | Follow the conventions people already know | Music apps' moving bars for what's playing | The bars, which stand still when paused, as in phone music players |
 
+## Every song, on any app
+
+Spotify and YouTube stay the two playlist buttons, because they cover most listeners. Each song row then ends with two small links after its length:
+
+| Mark | Opens |
+|---|---|
+| Red YouTube mark | A YouTube search for the song |
+| Four squares, in the muted text colour | The song's song.link page, which lists it on every other app that has it, such as Apple Music, YouTube Music, Amazon Music, Tidal, Deezer, SoundCloud and Pandora |
+
+Four squares are the usual mark for apps. They're drawn as outlines in the muted colour, so a row still reads title first, then YouTube, then everything else. Both links have a 44 pixel target, a screen reader label ("Find … on other apps") and a tooltip. The link is built from the Spotify song ID (song.link/s/ followed by the ID), so it needs no account or key, and nothing loads from song.link until someone taps it.
+
 ## Research behind it
 
 | Looked at | What stood out | What the design took |
