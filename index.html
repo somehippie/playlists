@@ -22,7 +22,13 @@
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>addEventListener('beforeinstallprompt', e => e.preventDefault()); /* keep Chrome's own install pop-up hidden */</script>
+<script>
+/* Chrome's own install pop-up stays hidden; the app note offers the install instead */
+window.rotInstall = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.rotInstall = e; dispatchEvent(new Event('rot-installable')); });
+/* visit stats (GoatCounter, no cookies), only on the real site, so copies of this repo don't count into it */
+window.rotStats = new Promise(ok => { const account = ''; /* the GoatCounter account; empty keeps stats off */ if (!account || location.hostname !== 'somehippie.github.io') return; const s = document.createElement('script'); s.async = true; s.src = 'count.js'; s.dataset.goatcounter = `https://${account}.goatcounter.com/count`; s.onload = ok; document.head.append(s); });
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,6 +89,17 @@ h1{font:850 clamp(46px,6.4vw,94px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 .mode{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--line);border-radius:50%;background:var(--bg);cursor:pointer}
 .mode:hover{border-color:var(--ink)}
 .mode svg{width:20px;height:20px}
+.appnote{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;column-gap:14px;align-items:start;max-width:31em;margin-top:20px;padding:12px 4px 12px 12px;border:1.5px solid var(--line);border-radius:18px}
+.appnote[hidden],.an-go[hidden]{display:none}
+.appnote img{width:44px;height:44px;border-radius:11px;margin-top:2px}
+.an-txt{grid-column:2;margin:0;font-size:15px;line-height:1.45;color:var(--mute)}
+.an-txt strong{color:var(--ink);font-weight:700}
+.an-txt svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em}
+.an-go{grid-column:2;justify-self:start;display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 18px;border:0;border-radius:999px;background:var(--stk);color:var(--stk-ink);font-weight:700;cursor:pointer}
+.an-go:hover{filter:brightness(.96)}
+.an-x{grid-column:3;grid-row:1;display:grid;place-items:center;width:44px;height:44px;margin-top:-10px;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer}
+.an-x:hover{color:var(--ink);background:var(--soft)}
+.an-x svg{width:18px;height:18px}
 
 .deck{grid-area:deck;align-self:center;justify-self:end;margin:0;width:min(100%,620px)}
 .platter{position:relative;width:100%;aspect-ratio:116/100;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -328,6 +345,7 @@ footer{border-top:3px solid var(--ink)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-sp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M6.4 9.3c3.7-1.1 8.1-.8 11.2.9M7 12.4c3-.8 6.5-.5 9.1 1M7.8 15.3c2.4-.6 5-.4 7 .7" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-yt" viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0033"/><path d="M10 9v6l5.2-3z" fill="#fff"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M7.8 7.7L12 3.5l4.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 10.5H7a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -348,6 +366,12 @@ footer{border-top:3px solid var(--ink)}
         <a class="pill" id="l-yt" href="https://www.youtube.com/@sk8rhippie/playlists" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>YouTube playlists</a>
         <button class="mode" type="button" id="mode" aria-label="Switch to dark mode"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
       </nav>
+      <aside class="appnote" id="appnote" aria-label="Monthly Rotation app" hidden>
+        <img src="icons/icon-192.png" alt="" width="44" height="44">
+        <p class="an-txt"><strong>For regulars:</strong> Monthly Rotation is also an app for iPhone and Android. It sits on your home screen and opens full screen.<span class="an-ios" hidden> To add it, open the Share menu <svg aria-hidden="true"><use href="#i-share"/></svg>, then pick Add to Home Screen.</span></p>
+        <button class="an-go" type="button" data-an="install" hidden>Install the app</button>
+        <button class="an-x" type="button" data-an="dismiss" aria-label="Dismiss the app note"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      </aside>
     </div>
     <figure class="deck" id="deck" aria-label="Record player">
       <div class="platter" id="platter">
@@ -467,6 +491,7 @@ const plural = (n, w, p) => `${Number(n).toLocaleString('en-US')} ${n === 1 ? w 
 const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const long = s => { const h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); return h ? `${h} hr ${m} min` : `${m} min`; };
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const stat = (path, title, event = true) => { window.rotStats && window.rotStats.then(() => { try { window.goatcounter.count({path, title, event}); } catch (e) {} }); };
 const store = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} }};
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const icon = id => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
@@ -808,6 +833,7 @@ function sizeDock() { const h = dock.hidden ? 0 : dock.offsetHeight + (innerWidt
 function markNow() { document.querySelectorAll('#sheet .tracks li.now').forEach(li => li.classList.remove('now')); if (playing && playing.track && current === playing.k) document.getElementById('t-' + playing.track)?.classList.add('now'); }
 function stopDock() { session++; dropController(); ytPlayer = null; $('#dk-embed').innerHTML = ''; playing = null; dock.hidden = true; markNow(); sizeDock(); setPlayState('idle'); }
 async function play(src, kind, id, info) {
+  store.set('rot-played', '1'); stat(info.track ? 'song ' + info.title : 'play ' + info.title, info.track ? info.sub : src === 'yt' ? 'On YouTube' : 'On Spotify');
   const run = ++session; playing = info; dock.dataset.src = src; dock.hidden = false; ytPlayer = null; setPlayState('loading', true);
   clearTimeout(wait); wait = setTimeout(() => { if (run === session && playState === 'loading') setPlayState(src === 'sp' && liveCtrl && spPaused ? 'paused' : 'unknown'); }, 8000);
   $('#dk-k').textContent = src === 'yt' ? 'Playing on YouTube' : 'Playing on Spotify';
@@ -985,7 +1011,7 @@ function sheetHTML(m) {
 
 function show(k, trackId) {
   const m = find(k); if (!m) return;
-  current = k;
+  current = k; stat(location.pathname + '#' + slugOf(k), m.label || m.name || k, false);
   const i = months.findIndex(x => x.key === k);
   $('#sh-crumb').textContent = i >= 0 ? seasonName(k) : 'Year-end playlist';
   $('#sh-prev').disabled = i <= 0; $('#sh-next').disabled = i < 0 || i >= months.length - 1;
@@ -1083,6 +1109,36 @@ document.addEventListener('click', e => {
   }
   else if (b.dataset.k && (b.classList.contains('tile') || b.classList.contains('bar') || b.classList.contains('comp'))) openFromUI(b.dataset.k, undefined, b.querySelector('.mos, .cv, .strip'));
 });
+
+const UA = navigator.userAgent;
+const onIOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const onAndroid = /Android/.test(UA), inAppBrowser = /FBAN|FBAV|Instagram|Snapchat|Line\/|GSA\//.test(UA);
+const asApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const device = onIOS ? 'iPhone or iPad' : onAndroid ? 'Android' : 'desktop';
+const countInstall = how => { if (store.get('rot-installed')) return; store.set('rot-installed', '1'); stat('install ' + device, how); };
+(() => { const today = new Date().toISOString().slice(0, 10), days = (store.get('rot-days') || '').split(',').filter(Boolean); if (!days.includes(today)) store.set('rot-days', [...days, today].slice(-3).join(',')); })();
+const regular = () => { const n = (store.get('rot-days') || '').split(',').filter(Boolean).length; return n >= 3 || (n >= 2 && !!store.get('rot-played')); };
+const note = $('#appnote'), preview = new URLSearchParams(location.search).has('app-note');
+function appNote() {
+  if (!note || asApp || (!preview && (store.get('rot-app') || !regular()))) return;
+  const how = onAndroid && window.rotInstall ? 'android' : onIOS && !inAppBrowser ? 'ios' : '';
+  if (!how) return;
+  note.querySelector('.an-ios').hidden = how !== 'ios'; note.querySelector('.an-go').hidden = how !== 'android';
+  if (!note.hidden) return;
+  note.hidden = false;
+  if (!preview && !store.get('rot-note-seen')) { store.set('rot-note-seen', '1'); stat('app note shown', 'On ' + device); }
+}
+note.addEventListener('click', async e => {
+  const b = e.target.closest('[data-an]'); if (!b) return;
+  if (b.dataset.an === 'dismiss') { const kb = document.activeElement === b; store.set('rot-app', 'dismissed'); note.hidden = true; stat('app note dismissed', 'On ' + device); if (kb) $('#mode').focus(); return; }
+  const ev = window.rotInstall; if (!ev) return;
+  window.rotInstall = null; stat('app note install tap', 'On ' + device); ev.prompt();
+  try { if ((await ev.userChoice).outcome === 'accepted') { store.set('rot-app', 'installed'); note.hidden = true; } } catch (err) {}
+});
+if (asApp) countInstall('First opened from the home screen');
+addEventListener('appinstalled', () => { store.set('rot-app', 'installed'); note.hidden = true; countInstall('Installed from the browser'); });
+addEventListener('rot-installable', appNote);
+appNote();
 
 fetch('data/playlists.json', {cache: 'no-cache'})
   .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })

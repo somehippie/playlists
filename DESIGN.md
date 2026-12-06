@@ -52,6 +52,20 @@ Spotify and YouTube stay the two playlist buttons, because they cover most liste
 
 Four squares are the usual mark for apps. They're drawn as outlines in the muted colour, so a row still reads title first, then YouTube, then everything else. Both links have a 44 pixel target, a screen reader label ("Find … on other apps") and a tooltip. The link is built from the Spotify song ID (song.link/s/ followed by the ID), so it needs no account or key, and nothing loads from song.link until someone taps it.
 
+## The app note
+
+The site can be installed like an app (its manifest gives it a name, an icon and a full-screen window). Chrome on Android offers that with its own pop-up the moment the site qualifies, which reads like an ad on a first visit. v3 holds that pop-up back and offers the app in the page instead, to people who keep coming back.
+
+| Principle | Where it comes from | What it changed here |
+|---|---|---|
+| Don't ask for an install before people have got something out of the site | web.dev, "Patterns for promoting PWA installation"; Nielsen Norman Group on popups shown too early | The note shows on a third day of visiting, or a second day after playing something; never on a first visit |
+| Promote it in the page, not over it | web.dev's install patterns; Google Search's guidance on intrusive interstitials on phones | The note sits under the profile links and pushes nothing off screen; no overlay, no dimming |
+| One no is enough | Nielsen Norman Group on popups that keep coming back | One tap on the cross hides it for good in that browser |
+| Use each platform's own way in | Chrome's install prompt; iOS has no install prompt a page can call | Android's button opens Chrome's own install dialog; on iPhone the note names the Share menu and Add to Home Screen |
+| Keep the motion where the music is | This page's motion rule | The note appears and goes without animation |
+
+The note uses the app's own icon, so people see what will land on their home screen. It's hidden inside the installed app, in in-app browsers that can't install (Instagram, Facebook and the like), and on desktops. `?app-note` on the address shows it straight away for a preview.
+
 ## Research behind it
 
 | Looked at | What stood out | What the design took |
