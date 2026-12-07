@@ -49,6 +49,8 @@ On phones Spotify's player also waits for a tap inside it before it plays anythi
 
 Under the buttons, one row holds the same month a year earlier (and later) and Share, so they take a single line. Share opens the phone's or computer's own share sheet (which has Copy in it); where a browser has no share sheet, the button reads Copy link, copies it and says "Link copied". The link is the plain address of the month (…/playlists/#nov-26), so it opens the same page on any phone or computer.
 
+Tapping a song's title plays that song in the player bar, the same as its number (full songs on laptops, previews on phones). Leaving for an app is always a separate, labelled choice: Open in Spotify for the month, or the song's YouTube and song.link icons.
+
 ## Every song, on any app
 
 Spotify and YouTube stay the two playlist buttons, because they cover most listeners. Each song row then ends with two small links after its length:
