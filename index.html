@@ -258,8 +258,8 @@ footer{border-top:3px solid var(--ink)}
 .ib{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;cursor:pointer}
 .ib:hover{background:var(--chip)}
 .ib[hidden]{display:none}
-.sh-said{font-size:14px;color:var(--mute);white-space:nowrap}
-.sh-said:empty{display:none}
+.sh-more{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.sh-more .chip,.sh-more .copy{min-height:40px;margin:0;font-size:14px}
 .ib:disabled{opacity:.3;cursor:default;background:none}
 .ib svg{width:22px;height:22px}
 .sh-hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:30px;padding:26px;background:linear-gradient(to bottom,color-mix(in srgb,var(--tint,transparent) var(--tintA),transparent),transparent 92%)}
@@ -287,11 +287,11 @@ footer{border-top:3px solid var(--ink)}
 .opens a{color:var(--mute);text-underline-offset:3px}
 .opens a:hover{color:var(--ink)}
 .rpt{margin:14px 0 0;font-size:15px}
-.ago{margin:22px 0 0;font-size:15px}
 .rpt b{font-weight:650}
 .rpt .x{color:var(--mute)}
 .ago .chip{margin:4px 6px 0 0}
-.copy{margin-top:14px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:none;font-weight:600;cursor:pointer}
+.copy svg{width:17px;height:17px;flex:none}
+.copy{display:inline-flex;align-items:center;gap:7px;margin-top:14px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:none;font-weight:600;cursor:pointer}
 .recap{margin:0 26px 22px;padding:16px;border:1.5px solid var(--line);border-radius:12px}
 .recap h3,.keep h3{margin:0 0 4px;font-size:17px}
 .rfigs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 8px}
@@ -478,8 +478,6 @@ footer{border-top:3px solid var(--ink)}
     <span class="sh-crumb" id="sh-crumb"></span>
     <button class="ib" type="button" data-act="prev" id="sh-prev" aria-label="Previous month"><svg><use href="#i-l"/></svg></button>
     <button class="ib" type="button" data-act="next" id="sh-next" aria-label="Next month"><svg><use href="#i-r"/></svg></button>
-    <span class="sh-said" id="sh-said" role="status"></span>
-    <button class="ib" type="button" data-act="share" id="sh-share" aria-label="Share this playlist" title="Share"><svg><use href="#i-share"/></svg></button>
   </div>
   <div id="sh-body"></div>
 </dialog>
@@ -1029,13 +1027,15 @@ function sheetHTML(m) {
     const top = [...cnt].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
     side += top.length ? `<p class="rpt"><b>On repeat:</b> ${top.map(([a, n]) => `${esc(a)} <span class="x">×${n}</span>`).join(', ')}</p>` : '';
     const before = byKey.get(addMonths(m.key, -12)), after = byKey.get(addMonths(m.key, 12));
-    if (before || after) ago = `<p class="ago">${before ? `<button class="chip" type="button" data-act="go" data-k="${before.key}">A year earlier: ${esc(before.label)}</button>` : ''}${after ? `<button class="chip" type="button" data-act="go" data-k="${after.key}">A year later: ${esc(after.label)}</button>` : ''}</p>`;
+    ago = `${before ? `<button class="chip" type="button" data-act="go" data-k="${before.key}">A year earlier: ${esc(before.label)}</button>` : ''}${after ? `<button class="chip" type="button" data-act="go" data-k="${after.key}">A year later: ${esc(after.label)}</button>` : ''}`;
     list = m.tracks.length ? trackList(m, t => (where.get(t[0]) || []).filter(k => k !== m.key).map(k => `<button class="chip" type="button" data-act="go" data-k="${k}" data-t="${sid(t[0])}">also in ${esc(byKey.get(k).label)}</button>`).join('') +
       (c && c.ids.has(t[0]) ? `<button class="chip mid" type="button" data-act="go" data-k="${c.key}" data-t="${sid(t[0])}">in ${esc(c.label.replace(/\s*\d\d'\d\d$/, '') || c.label)}</button>` : ''))
       : `<p class="note">Songs show up here after the next data refresh.</p>`;
   }
+  const share = RICH ? `<button class="copy" type="button" data-act="share">${icon(navigator.share ? 'share' : 'link')}<span>${navigator.share ? 'Share' : 'Copy link'}</span></button>` : '';
+  const more = ago || share ? `<div class="sh-more">${ago}${share}</div>` : '';
   const note = RICH ? '' : `<p class="note">Players appear on the GitHub Pages version of this site.</p>`;
-  return `<div class="sh-hero" style="--tint:${m.tint}">${art}<div><h2 id="sh-title">${esc(m.label)}</h2><p class="meta">${meta}</p>${buttonsFor(m)}${side}</div></div>${note}${below}${list}${ago}`;
+  return `<div class="sh-hero" style="--tint:${m.tint}">${art}<div><h2 id="sh-title">${esc(m.label)}</h2><p class="meta">${meta}</p>${buttonsFor(m)}${side}${more}</div></div>${note}${below}${list}`;
 }
 
 function show(k, trackId) {
@@ -1133,7 +1133,7 @@ document.addEventListener('click', e => {
   }
   else if (act === 'share') {
     const url = location.origin + location.pathname + '#' + slugOf(current), title = m ? `${m.label} on Monthly Rotation - Music Calendar` : 'Monthly Rotation - Music Calendar';
-    const said = $('#sh-said'), done = txt => { said.textContent = txt; clearTimeout(said.t); said.t = setTimeout(() => { said.textContent = ''; }, 2400); };
+    const lbl = b.querySelector('span') || b, done = txt => { lbl.textContent = txt; setTimeout(() => { if (b.isConnected) lbl.textContent = 'Copy link'; }, 2400); };
     stat('share ' + (m ? m.label : 'calendar'), navigator.share ? 'Share sheet' : 'Copied the link');
     if (navigator.share) navigator.share({title, url}).catch(() => {});
     else Promise.resolve().then(() => navigator.clipboard.writeText(url)).then(() => done('Link copied'), () => done('Copy failed: the link is in the address bar'));
@@ -1170,8 +1170,6 @@ note.addEventListener('click', async e => {
 if (asApp) countInstall('First opened from the home screen');
 addEventListener('appinstalled', () => { store.set('rot-app', 'installed'); note.hidden = true; countInstall('Installed from the browser'); });
 addEventListener('rot-installable', appNote);
-if (!RICH) $('#sh-share').hidden = true;
-else if (!navigator.share) { const s = $('#sh-share'); s.setAttribute('aria-label', 'Copy link to this playlist'); s.title = 'Copy link'; s.innerHTML = '<svg><use href="#i-link"/></svg>'; }
 document.addEventListener('click', e => { const a = e.target.closest('a[data-out]'); if (a) stat('open ' + a.dataset.out, labelOf(current) || 'Calendar'); });
 appNote();
 
