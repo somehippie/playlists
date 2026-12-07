@@ -73,6 +73,10 @@ python tools/refresh.py
 
 Fork the repo, replace the months in `data/playlists.json` with your playlists (a `key` and links are enough), change `owner` and `links`, edit the title and the line under it in `index.html`, delete `covers/` and the `cover` lines (or use your own photos), swap in your own `og.jpg` and icons, run the refresh, and turn on GitHub Pages (Settings → Pages → Deploy from branch → `main`, `/`).
 
+## Stats
+
+Visits are counted with GoatCounter (no cookies, nothing that identifies a visitor), using its own count.js served from this repo rather than loaded from GoatCounter. It counts page views, month pages opened, plays per month and per song, which app people leave for, app installs per platform (Android when Chrome installs it, iPhone the first time it's opened from the home screen), and whether the app note was shown, tapped or dismissed. It only runs on somehippie.github.io; a copy of this repo counts nothing until you set your own account in the stats lines at the top of index.html. To leave your own visits out, open the site once with #toggle-goatcounter at the end of the address on each of your browsers.
+
 ## Versions
 
 | Version | Date | What changed |

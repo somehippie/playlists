@@ -27,7 +27,7 @@
 window.rotInstall = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.rotInstall = e; dispatchEvent(new Event('rot-installable')); });
 /* visit stats (GoatCounter, no cookies), only on the real site, so copies of this repo don't count into it */
-window.rotStats = new Promise(ok => { const account = ''; /* the GoatCounter account; empty keeps stats off */ if (!account || location.hostname !== 'somehippie.github.io') return; const s = document.createElement('script'); s.async = true; s.src = 'count.js'; s.dataset.goatcounter = `https://${account}.goatcounter.com/count`; s.onload = ok; document.head.append(s); });
+window.rotStats = new Promise(ok => { const account = 'somehippie'; /* the GoatCounter account; empty turns stats off */ if (!account || location.hostname !== 'somehippie.github.io') return; const s = document.createElement('script'); s.async = true; s.src = 'count.js'; s.dataset.goatcounter = `https://${account}.goatcounter.com/count`; s.onload = ok; document.head.append(s); });
 </script>
 <script type="application/ld+json">
 {
