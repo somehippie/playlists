@@ -43,6 +43,8 @@ A record isn't an obvious button, so the line above the catalogue number does tw
 
 Each month's page (and each year-end playlist's) has the same pair without the record: a yellow Play that plays the whole playlist and turns into Pause while it's playing, and under it the moving bars with "Now playing" or "Paused", naming the song when a single song from that month is the one playing. YouTube stays the second button.
 
+On phones and tablets Spotify's player only plays 30-second previews (full songs in an embed need a desktop browser signed in to Spotify), and YouTube's player is small and full of ads, while most visitors arrive from Instagram on a phone. So touch screens get the apps first: each month's page leads with "Open in Spotify" and "Open in YouTube", and the on-site player becomes a smaller "Preview here", with "Previewing" in the line under it. On the record, the yellow button reads Preview and the hint says "Tap a groove to preview it". Laptops and desktops keep Play, with full songs on the page.
+
 ## Every song, on any app
 
 Spotify and YouTube stay the two playlist buttons, because they cover most listeners. Each song row then ends with two small links after its length:

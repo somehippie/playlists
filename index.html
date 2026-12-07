@@ -277,6 +277,9 @@ footer{border-top:3px solid var(--ink)}
 .btn svg{width:22px;height:22px;flex:none}
 .btn.sp{background:var(--ink);color:var(--bg)}
 .btn.off{border-style:dashed;border-color:var(--line);color:var(--mute);cursor:default}
+.shprev{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:12px}
+.shprev .shline{margin:0}
+.shgo.quiet{min-height:44px;padding:0 16px 0 12px;border:1.5px solid var(--line);background:none;color:var(--ink);font-weight:650}
 .opens{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0;font-size:14px}
 .opens a{color:var(--mute);text-underline-offset:3px}
 .opens a:hover{color:var(--ink)}
@@ -891,18 +894,18 @@ const ytOK = new Map();
 // ---------- what's on the record: the line above the catalogue number, and the arrow that points at the record ----------
 let playState = 'idle', pointerReady = false;
 const deckline = $('#deckline'), pointer = $('#pointer'), fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-const verb = fine ? 'Click' : 'Tap';
-$('#hint-t').textContent = `${verb} a groove to play it`;
+const verb = fine ? 'Click' : 'Tap', playWord = fine ? 'play' : 'preview';
+$('#hint-t').textContent = `${verb} a groove to ${playWord} it`;
 const labelOf = k => (byKey.get(k) || comps.find(x => x.key === k) || {}).label || '';
 const yearOfKey = k => { const m = byKey.get(k); if (m) return yearOf(m.key); const c = comps.find(x => x.key === k); return c ? yearOf(c.from) : null; };
-const WORDS = {loading: 'Loading', playing: 'Now playing', paused: 'Paused', unknown: 'In the player bar'};
+const WORDS = {loading: 'Loading', playing: fine ? 'Now playing' : 'Previewing', paused: 'Paused', unknown: 'In the player bar'};
 const say = (st, name) => `${WORDS[st]}${name ? (st === 'unknown' ? ': ' : ' ') + name : ''}`;
-function feedforward(k) { return toggleable(k) ? `${verb} to ${playState === 'playing' ? 'pause' : 'resume'} ${labelOf(k)}` : `${verb} to play ${labelOf(k)}`; }
+function feedforward(k) { return toggleable(k) ? `${verb} to ${playState === 'playing' ? 'pause' : 'resume'} ${labelOf(k)}` : `${verb} to ${playWord} ${labelOf(k)}`; }
 function paintLine() {
   const active = !!playing && playState !== 'idle', hint = hoverHint || (!active && keyHint);
   const other = active && (playing.track || playing.k !== cueKey);
   $('#now-t').textContent = active ? say(playState, other ? playing.title : '') : '';
-  $('#hint-t').textContent = hint || `${verb} a groove to play it`;
+  $('#hint-t').textContent = hint || `${verb} a groove to ${playWord} it`;
   deckline.dataset.mode = hint || !active ? 'hint' : 'now';
   deckline.dataset.state = active ? playState : 'idle';
   // the record turns only while it's the one playing
@@ -913,15 +916,17 @@ function paintLine() {
   pointer.classList.toggle('off', !showArrow);
   // the Play button becomes Pause while the month under the needle is the one playing
   const go = document.querySelector('.go'), pause = toggleable(cueKey) && playState === 'playing';
-  if (go.dataset.mode !== (pause ? 'pause' : 'play')) { go.dataset.mode = pause ? 'pause' : 'play'; go.innerHTML = `${icon(pause ? 'pause' : 'play')}${pause ? 'Pause' : 'Play'}`; }
+  const goWord = pause ? 'Pause' : fine ? 'Play' : 'Preview';
+  if (go.textContent !== goWord) { go.dataset.mode = pause ? 'pause' : 'play'; go.innerHTML = `${icon(pause ? 'pause' : 'play')}${goWord}`; }
   paintSheet();
 }
 // the month page's own Play/Pause and now-playing line, for whatever month or year-end playlist is open
 function paintSheet() {
   const b = sheet.querySelector('.shgo'), line = sheet.querySelector('.shline'); if (!b || !line) return;
   const here = !!playing && playState !== 'idle' && playing.k === current, pause = here && toggleable(current) && playState === 'playing';
-  if (b.dataset.mode !== (pause ? 'pause' : 'play')) { b.dataset.mode = pause ? 'pause' : 'play'; b.innerHTML = `${icon(pause ? 'pause' : 'play')}${pause ? 'Pause' : 'Play'}`; }
-  b.setAttribute('aria-label', `${pause ? 'Pause' : 'Play'} ${labelOf(current)}`);
+  const word = pause ? 'Pause' : fine ? 'Play' : 'Preview here';
+  if (b.textContent !== word) { b.dataset.mode = pause ? 'pause' : 'play'; b.innerHTML = `${icon(pause ? 'pause' : 'play')}${word}`; }
+  b.setAttribute('aria-label', `${pause ? 'Pause' : fine ? 'Play' : 'Preview'} ${labelOf(current)}`);
   line.dataset.state = here ? playState : 'idle';
   line.lastElementChild.textContent = here ? say(playState, playing.track ? playing.title : '') : '';
 }
@@ -979,10 +984,14 @@ function trackList(m, chips) {
 function buttonsFor(m) {
   if (!RICH) return `<div class="btns"><a class="btn sp" href="${spList(m.spotify)}" target="_blank" rel="noopener">${icon('sp')}Open in Spotify</a>` +
     (m.youtube ? `<a class="btn" href="${ytList(m.youtube)}" target="_blank" rel="noopener">${icon('yt')}Open in YouTube</a>` : `<span class="btn off">${icon('yt')}Not on YouTube yet</span>`) + `</div>`;
+  if (!fine) return `<div class="btns"><a class="btn sp" href="${spList(m.spotify)}" target="_blank" rel="noopener" data-out="Spotify">${icon('sp')}Open in Spotify</a>` +
+    (m.youtube ? `<a class="btn" href="${ytList(m.youtube)}" target="_blank" rel="noopener" data-out="YouTube">${icon('yt')}Open in YouTube</a>` : `<span class="btn off">${icon('yt')}Not on YouTube yet</span>`) + `</div>` +
+    `<div class="shprev"><button class="shgo quiet" type="button" data-act="sh-play" data-mode="play" aria-label="Preview ${esc(m.label)}">${icon('play')}Preview here</button>` +
+    `<p class="shline" data-state="idle" aria-hidden="true"><span class="eq"><i></i><i></i><i></i></span><span></span></p></div>`;
   return `<div class="btns"><button class="shgo" type="button" data-act="sh-play" data-mode="play" aria-label="Play ${esc(m.label)}">${icon('play')}Play</button>` +
     (m.youtube ? `<button class="btn" type="button" data-act="play" data-src="yt">${icon('yt')}Play on YouTube</button>` : `<span class="btn off">${icon('yt')}Not on YouTube yet</span>`) + `</div>` +
     `<p class="shline" data-state="idle" aria-hidden="true"><span class="eq"><i></i><i></i><i></i></span><span></span></p>` +
-    `<p class="opens"><a href="${spList(m.spotify)}" target="_blank" rel="noopener">Open in Spotify</a>${m.youtube ? `<a href="${ytList(m.youtube)}" target="_blank" rel="noopener">Open in YouTube</a>` : ''}</p>`;
+    `<p class="opens"><a href="${spList(m.spotify)}" target="_blank" rel="noopener" data-out="Spotify">Open in Spotify</a>${m.youtube ? `<a href="${ytList(m.youtube)}" target="_blank" rel="noopener" data-out="YouTube">Open in YouTube</a>` : ''}</p>`;
 }
 
 function sheetHTML(m) {
@@ -1154,6 +1163,7 @@ note.addEventListener('click', async e => {
 if (asApp) countInstall('First opened from the home screen');
 addEventListener('appinstalled', () => { store.set('rot-app', 'installed'); note.hidden = true; countInstall('Installed from the browser'); });
 addEventListener('rot-installable', appNote);
+document.addEventListener('click', e => { const a = e.target.closest('a[data-out]'); if (a) stat('open ' + a.dataset.out, labelOf(current) || 'Calendar'); });
 appNote();
 
 fetch('data/playlists.json', {cache: 'no-cache'})
