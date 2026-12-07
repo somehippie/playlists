@@ -45,6 +45,10 @@ Each month's page (and each year-end playlist's) has the same pair without the r
 
 On phones and tablets Spotify's player only plays 30-second previews (full songs in an embed need a desktop browser signed in to Spotify), and YouTube's player is small and full of ads, while most visitors arrive from Instagram on a phone. So touch screens get the apps first: each month's page leads with "Open in Spotify" and "Open in YouTube", and the on-site player becomes a smaller "Preview here", with "Previewing" in the line under it. On the record, the yellow button reads Preview and the hint says "Tap a groove to preview it". Laptops and desktops keep Play, with full songs on the page.
 
+On phones Spotify's player also waits for a tap inside it before it plays anything, so after three seconds the line under Preview here says "Tap play in the player below" instead of a spinner that never ends.
+
+A month's page keeps its top bar for moving around and passing it on: close, the season, previous and next month, and Share. Share opens the phone's or computer's own share sheet (which has Copy in it); where a browser has no share sheet, the same button copies the link and says "Link copied". The link is the plain address of the month (…/playlists/#nov-26), so it opens the same page on any phone or computer. The links to the same month a year earlier and later sit at the end of the song list, where you're done with this month.
+
 ## Every song, on any app
 
 Spotify and YouTube stay the two playlist buttons, because they cover most listeners. Each song row then ends with two small links after its length:

@@ -257,6 +257,9 @@ footer{border-top:3px solid var(--ink)}
 .sh-crumb{flex:1;margin-left:6px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ib{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;cursor:pointer}
 .ib:hover{background:var(--chip)}
+.ib[hidden]{display:none}
+.sh-said{font-size:14px;color:var(--mute);white-space:nowrap}
+.sh-said:empty{display:none}
 .ib:disabled{opacity:.3;cursor:default;background:none}
 .ib svg{width:22px;height:22px}
 .sh-hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:30px;padding:26px;background:linear-gradient(to bottom,color-mix(in srgb,var(--tint,transparent) var(--tintA),transparent),transparent 92%)}
@@ -283,7 +286,8 @@ footer{border-top:3px solid var(--ink)}
 .opens{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0;font-size:14px}
 .opens a{color:var(--mute);text-underline-offset:3px}
 .opens a:hover{color:var(--ink)}
-.rpt,.ago{margin:14px 0 0;font-size:15px}
+.rpt{margin:14px 0 0;font-size:15px}
+.ago{margin:22px 0 0;font-size:15px}
 .rpt b{font-weight:650}
 .rpt .x{color:var(--mute)}
 .ago .chip{margin:4px 6px 0 0}
@@ -352,6 +356,7 @@ footer{border-top:3px solid var(--ink)}
   <symbol id="i-sp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M6.4 9.3c3.7-1.1 8.1-.8 11.2.9M7 12.4c3-.8 6.5-.5 9.1 1M7.8 15.3c2.4-.6 5-.4 7 .7" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-yt" viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0033"/><path d="M10 9v6l5.2-3z" fill="#fff"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M7.8 7.7L12 3.5l4.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 10.5H7a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -473,6 +478,8 @@ footer{border-top:3px solid var(--ink)}
     <span class="sh-crumb" id="sh-crumb"></span>
     <button class="ib" type="button" data-act="prev" id="sh-prev" aria-label="Previous month"><svg><use href="#i-l"/></svg></button>
     <button class="ib" type="button" data-act="next" id="sh-next" aria-label="Next month"><svg><use href="#i-r"/></svg></button>
+    <span class="sh-said" id="sh-said" role="status"></span>
+    <button class="ib" type="button" data-act="share" id="sh-share" aria-label="Share this playlist" title="Share"><svg><use href="#i-share"/></svg></button>
   </div>
   <div id="sh-body"></div>
 </dialog>
@@ -841,7 +848,7 @@ function stopDock() { session++; dropController(); ytPlayer = null; $('#dk-embed
 async function play(src, kind, id, info) {
   store.set('rot-played', '1'); stat(info.track ? 'song ' + info.title : 'play ' + info.title, info.track ? info.sub : src === 'yt' ? 'On YouTube' : 'On Spotify');
   const run = ++session; playing = info; dock.dataset.src = src; dock.hidden = false; ytPlayer = null; setPlayState('loading', true);
-  clearTimeout(wait); wait = setTimeout(() => { if (run === session && playState === 'loading') setPlayState(src === 'sp' && liveCtrl && spPaused ? 'paused' : 'unknown'); }, 8000);
+  clearTimeout(wait); wait = setTimeout(() => { if (run === session && playState === 'loading') setPlayState(src === 'sp' && liveCtrl && spPaused && fine ? 'paused' : 'unknown'); }, fine ? 8000 : 3000);
   $('#dk-k').textContent = src === 'yt' ? 'Playing on YouTube' : 'Playing on Spotify';
   $('#dk-t').textContent = info.title; $('#dk-s').textContent = info.sub; $('#dk-art').innerHTML = info.art;
   markNow();
@@ -898,8 +905,8 @@ const verb = fine ? 'Click' : 'Tap', playWord = fine ? 'play' : 'preview';
 $('#hint-t').textContent = `${verb} a groove to ${playWord} it`;
 const labelOf = k => (byKey.get(k) || comps.find(x => x.key === k) || {}).label || '';
 const yearOfKey = k => { const m = byKey.get(k); if (m) return yearOf(m.key); const c = comps.find(x => x.key === k); return c ? yearOf(c.from) : null; };
-const WORDS = {loading: 'Loading', playing: fine ? 'Now playing' : 'Previewing', paused: 'Paused', unknown: 'In the player bar'};
-const say = (st, name) => `${WORDS[st]}${name ? (st === 'unknown' ? ': ' : ' ') + name : ''}`;
+const WORDS = {loading: 'Loading', playing: fine ? 'Now playing' : 'Previewing', paused: 'Paused', unknown: fine ? 'In the player bar' : 'Tap play in the player below'};
+const say = (st, name) => st === 'unknown' && !fine ? WORDS.unknown : `${WORDS[st]}${name ? (st === 'unknown' ? ': ' : ' ') + name : ''}`;
 function feedforward(k) { return toggleable(k) ? `${verb} to ${playState === 'playing' ? 'pause' : 'resume'} ${labelOf(k)}` : `${verb} to ${playWord} ${labelOf(k)}`; }
 function paintLine() {
   const active = !!playing && playState !== 'idle', hint = hoverHint || (!active && keyHint);
@@ -996,7 +1003,7 @@ function buttonsFor(m) {
 
 function sheetHTML(m) {
   const secs = secsOf(m);
-  let art, meta, side = '', below = '', list;
+  let art, meta, side = '', below = '', list, ago = '';
   if (m.isComp) {
     const ms = inComp(m);
     meta = `<span>${labelFor(m.from)}–${labelFor(m.to)}</span><span>${plural(m.songs, 'song')}</span>${secs ? `<span>${long(secs)}</span>` : ''}`;
@@ -1022,14 +1029,13 @@ function sheetHTML(m) {
     const top = [...cnt].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
     side += top.length ? `<p class="rpt"><b>On repeat:</b> ${top.map(([a, n]) => `${esc(a)} <span class="x">×${n}</span>`).join(', ')}</p>` : '';
     const before = byKey.get(addMonths(m.key, -12)), after = byKey.get(addMonths(m.key, 12));
-    if (before || after) side += `<p class="ago">${before ? `<button class="chip" type="button" data-act="go" data-k="${before.key}">A year earlier: ${esc(before.label)}</button>` : ''}${after ? `<button class="chip" type="button" data-act="go" data-k="${after.key}">A year later: ${esc(after.label)}</button>` : ''}</p>`;
+    if (before || after) ago = `<p class="ago">${before ? `<button class="chip" type="button" data-act="go" data-k="${before.key}">A year earlier: ${esc(before.label)}</button>` : ''}${after ? `<button class="chip" type="button" data-act="go" data-k="${after.key}">A year later: ${esc(after.label)}</button>` : ''}</p>`;
     list = m.tracks.length ? trackList(m, t => (where.get(t[0]) || []).filter(k => k !== m.key).map(k => `<button class="chip" type="button" data-act="go" data-k="${k}" data-t="${sid(t[0])}">also in ${esc(byKey.get(k).label)}</button>`).join('') +
       (c && c.ids.has(t[0]) ? `<button class="chip mid" type="button" data-act="go" data-k="${c.key}" data-t="${sid(t[0])}">in ${esc(c.label.replace(/\s*\d\d'\d\d$/, '') || c.label)}</button>` : ''))
       : `<p class="note">Songs show up here after the next data refresh.</p>`;
   }
-  const share = RICH ? `<button class="copy" type="button" data-act="share">${navigator.share ? 'Share' : 'Copy link'}</button>` : '';
   const note = RICH ? '' : `<p class="note">Players appear on the GitHub Pages version of this site.</p>`;
-  return `<div class="sh-hero" style="--tint:${m.tint}">${art}<div><h2 id="sh-title">${esc(m.label)}</h2><p class="meta">${meta}</p>${buttonsFor(m)}${side}${share}</div></div>${note}${below}${list}`;
+  return `<div class="sh-hero" style="--tint:${m.tint}">${art}<div><h2 id="sh-title">${esc(m.label)}</h2><p class="meta">${meta}</p>${buttonsFor(m)}${side}</div></div>${note}${below}${list}${ago}`;
 }
 
 function show(k, trackId) {
@@ -1126,8 +1132,9 @@ document.addEventListener('click', e => {
     if (t) play('sp', 'track', t[0], {k: m.key, track: sid(t[0]), title: t[1], sub: `${t[2].join(', ')}, from ${m.label}`, art: miniDisc(m)});
   }
   else if (act === 'share') {
-    const url = location.href.split('#')[0] + '#' + slugOf(current), title = m ? `${m.label} on Monthly Rotation - Music Calendar` : 'Monthly Rotation - Music Calendar';
-    const done = txt => { b.textContent = txt; setTimeout(() => { if (b.isConnected) b.textContent = navigator.share ? 'Share' : 'Copy link'; }, 2400); };
+    const url = location.origin + location.pathname + '#' + slugOf(current), title = m ? `${m.label} on Monthly Rotation - Music Calendar` : 'Monthly Rotation - Music Calendar';
+    const said = $('#sh-said'), done = txt => { said.textContent = txt; clearTimeout(said.t); said.t = setTimeout(() => { said.textContent = ''; }, 2400); };
+    stat('share ' + (m ? m.label : 'calendar'), navigator.share ? 'Share sheet' : 'Copied the link');
     if (navigator.share) navigator.share({title, url}).catch(() => {});
     else Promise.resolve().then(() => navigator.clipboard.writeText(url)).then(() => done('Link copied'), () => done('Copy failed: the link is in the address bar'));
   }
@@ -1163,6 +1170,8 @@ note.addEventListener('click', async e => {
 if (asApp) countInstall('First opened from the home screen');
 addEventListener('appinstalled', () => { store.set('rot-app', 'installed'); note.hidden = true; countInstall('Installed from the browser'); });
 addEventListener('rot-installable', appNote);
+if (!RICH) $('#sh-share').hidden = true;
+else if (!navigator.share) { const s = $('#sh-share'); s.setAttribute('aria-label', 'Copy link to this playlist'); s.title = 'Copy link'; s.innerHTML = '<svg><use href="#i-link"/></svg>'; }
 document.addEventListener('click', e => { const a = e.target.closest('a[data-out]'); if (a) stat('open ' + a.dataset.out, labelOf(current) || 'Calendar'); });
 appNote();
 
