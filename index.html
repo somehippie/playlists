@@ -1028,7 +1028,9 @@ function sheetHTML(m) {
     const top = [...cnt].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
     side += top.length ? `<p class="rpt"><b>On repeat:</b> ${top.map(([a, n]) => `${esc(a)} <span class="x">×${n}</span>`).join(', ')}</p>` : '';
     const before = byKey.get(addMonths(m.key, -12)), after = byKey.get(addMonths(m.key, 12));
-    ago = `${before ? `<button class="chip" type="button" data-act="go" data-k="${before.key}">A year earlier: ${esc(before.label)}</button>` : ''}${after ? `<button class="chip" type="button" data-act="go" data-k="${after.key}">A year later: ${esc(after.label)}</button>` : ''}`;
+    // the month still being built also points to last month, finished, to listen to in the meantime
+    const last = m.key === NOW ? byKey.get(addMonths(m.key, -1)) : null;
+    ago = `${last ? `<button class="chip" type="button" data-act="go" data-k="${last.key}">Last month: ${esc(last.label)}</button>` : ''}${before ? `<button class="chip" type="button" data-act="go" data-k="${before.key}">A year earlier: ${esc(before.label)}</button>` : ''}${after ? `<button class="chip" type="button" data-act="go" data-k="${after.key}">A year later: ${esc(after.label)}</button>` : ''}`;
     list = m.tracks.length ? trackList(m, t => (where.get(t[0]) || []).filter(k => k !== m.key).map(k => `<button class="chip" type="button" data-act="go" data-k="${k}" data-t="${sid(t[0])}">also in ${esc(byKey.get(k).label)}</button>`).join('') +
       (c && c.ids.has(t[0]) ? `<button class="chip mid" type="button" data-act="go" data-k="${c.key}" data-t="${sid(t[0])}">in ${esc(c.label.replace(/\s*\d\d'\d\d$/, '') || c.label)}</button>` : ''))
       : `<p class="note">Songs show up here after the next data refresh.</p>`;

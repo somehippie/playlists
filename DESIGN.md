@@ -47,7 +47,7 @@ On phones and tablets Spotify's player only plays 30-second previews (full songs
 
 On phones Spotify's player also waits for a tap inside it before it plays anything, so after three seconds the line under Preview here says "Tap play in the player below" instead of a spinner that never ends.
 
-Under the buttons, one row holds the same month a year earlier (and later) and Share, so they take a single line. Share opens the phone's or computer's own share sheet (which has Copy in it); where a browser has no share sheet, the button reads Copy link, copies it and says "Link copied". The link is the plain address of the month (…/playlists/#nov-26), so it opens the same page on any phone or computer.
+Under the buttons, one row holds the same month a year earlier (and later) and Share, so they take a single line. The month still being built adds Last month first in that row, pointing to the month just finished, so there's a full playlist to listen to while this one fills up (on a phone that row wraps to two lines). Share opens the phone's or computer's own share sheet (which has Copy in it); where a browser has no share sheet, the button reads Copy link, copies it and says "Link copied". The link is the plain address of the month (…/playlists/#nov-26), so it opens the same page on any phone or computer.
 
 Tapping a song's title plays that song in the player bar, the same as its number (full songs on laptops, previews on phones). Leaving for an app is always a separate, labelled choice: Open in Spotify for the month, or the song's YouTube and song.link icons.
 
