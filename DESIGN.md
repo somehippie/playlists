@@ -41,6 +41,8 @@ A record isn't an obvious button, so the line above the catalogue number does tw
 | Instructions name the control instead of relying on shape or position | WCAG 1.3.3 Sensory Characteristics | The words say "groove", so they work without seeing the arrow |
 | Follow the conventions people already know | Music apps' moving bars for what's playing | The bars, which stand still when paused, as in phone music players |
 
+Each month's page (and each year-end playlist's) has the same pair without the record: a yellow Play that plays the whole playlist and turns into Pause while it's playing, and under it the moving bars with "Now playing" or "Paused", naming the song when a single song from that month is the one playing. YouTube stays the second button.
+
 ## Every song, on any app
 
 Spotify and YouTube stay the two playlist buttons, because they cover most listeners. Each song row then ends with two small links after its length:

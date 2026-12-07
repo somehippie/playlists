@@ -141,19 +141,22 @@ h1{font:850 clamp(46px,6.4vw,94px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 .hint-up{display:none;width:14px;height:14px;flex:none}
 .eq{display:inline-flex;align-items:flex-end;gap:2px;width:13px;height:12px;flex:none}
 .eq i{display:block;width:3px;height:34%;border-radius:1px;background:currentColor}
-.deckline[data-state=playing] .eq i{animation:eq .8s ease-in-out infinite alternate}
-.deckline[data-state=playing] .eq i:nth-child(2){animation-delay:-.27s}
-.deckline[data-state=playing] .eq i:nth-child(3){animation-delay:-.53s}
-.deckline[data-state=unknown] .eq{display:none}
+:is(.deckline,.shline)[data-state=playing] .eq i{animation:eq .8s ease-in-out infinite alternate}
+:is(.deckline,.shline)[data-state=playing] .eq i:nth-child(2){animation-delay:-.27s}
+:is(.deckline,.shline)[data-state=playing] .eq i:nth-child(3){animation-delay:-.53s}
+:is(.deckline,.shline)[data-state=unknown] .eq{display:none}
+.shline{display:none;align-items:center;gap:8px;min-width:0;margin:12px 0 0;color:var(--mute);font-size:15px}
+.shline:not([data-state=idle]){display:flex}
+.shline span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @keyframes eq{from{height:28%}to{height:100%}}
 .pointer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s}
 .pointer.off{opacity:0}
 .cue-t{display:block;font:850 clamp(40px,4.4vw,58px)/.92 var(--f);font-stretch:68%;letter-spacing:-.025em}
 .cue-s{display:block;margin-top:4px;color:var(--mute);font-size:14px}
 .cue-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.go{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px 0 16px;border:0;border-radius:999px;background:var(--stk);color:var(--stk-ink);font-weight:700;cursor:pointer}
-.go svg{width:18px;height:18px}
-.go:hover{filter:brightness(.96)}
+.go,.shgo{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px 0 16px;border:0;border-radius:999px;background:var(--stk);color:var(--stk-ink);font-weight:700;cursor:pointer}
+.go svg,.shgo svg{width:18px;height:18px}
+.go:hover,.shgo:hover{filter:brightness(.96)}
 .open{min-height:48px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:none;font-weight:650;cursor:pointer}
 .crate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;width:86.2069%;margin-top:14px;color:var(--mute);font-size:14px}
 .crate .chip{margin:0}
@@ -338,7 +341,7 @@ footer{border-top:3px solid var(--ink)}
 @media (max-width:640px){.sh-hero{grid-template-columns:minmax(0,1fr);gap:20px;padding:18px 16px}.sh-art{width:min(100%,300px)}.tracks{padding:0 16px 24px}.note{margin:0 16px 16px}.recap{margin:0 16px 18px}.rfigs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div{padding-bottom:12px}.crate{width:100%}}
 @media (max-width:600px){.ygrid,.ygrid.nocomp{grid-template-columns:minmax(0,1fr);gap:28px}.comp .strip,.comp .cv{width:44%}.keep{padding:0 16px 18px}#sheet{top:0;width:100%;max-width:100%;height:calc(100% - var(--dock));max-height:none;border:0;border-radius:0}.bar .v{display:none}.bar.named .v{display:block}.tracks li{grid-template-columns:2.2em minmax(0,1fr) auto}.tracks .du{display:none}.d1{width:5px;height:5px}.d2{width:7px;height:7px}.d3{width:9px;height:9px}.dock{bottom:0;width:100%;border-radius:16px 16px 0 0;grid-template-columns:minmax(0,1fr) 44px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}.dk-art,.dk-meta{display:none}.dock[data-src=yt] .dk-embed iframe{width:160px;height:90px}.go,.open{flex:1;justify-content:center}.pill{font-size:14px;font-stretch:88%;gap:6px;padding:0 12px 0 10px}.pill svg{width:18px;height:18px}}
 @media (max-width:400px){.pill{font-stretch:75%}}
-@media (prefers-reduced-motion:reduce){.deckline .eq i{animation:none!important}.deckline[data-state=playing] .eq i:nth-child(1){height:60%}.deckline[data-state=playing] .eq i:nth-child(2){height:100%}.deckline[data-state=playing] .eq i:nth-child(3){height:45%}.pointer{transition:none}.mos,.sh-art img,.disc,.sheen,.ring-hov{transition:none!important}.mos.big i{animation:none}.spin,.mini{animation:none}.deck.ready .tonearm{transition:none}.disc{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.eq i{animation:none!important}:is(.deckline,.shline)[data-state=playing] .eq i:nth-child(1){height:60%}:is(.deckline,.shline)[data-state=playing] .eq i:nth-child(2){height:100%}:is(.deckline,.shline)[data-state=playing] .eq i:nth-child(3){height:45%}.pointer{transition:none}.mos,.sh-art img,.disc,.sheen,.ring-hov{transition:none!important}.mos.big i{animation:none}.spin,.mini{animation:none}.deck.ready .tonearm{transition:none}.disc{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -911,6 +914,16 @@ function paintLine() {
   // the Play button becomes Pause while the month under the needle is the one playing
   const go = document.querySelector('.go'), pause = toggleable(cueKey) && playState === 'playing';
   if (go.dataset.mode !== (pause ? 'pause' : 'play')) { go.dataset.mode = pause ? 'pause' : 'play'; go.innerHTML = `${icon(pause ? 'pause' : 'play')}${pause ? 'Pause' : 'Play'}`; }
+  paintSheet();
+}
+// the month page's own Play/Pause and now-playing line, for whatever month or year-end playlist is open
+function paintSheet() {
+  const b = sheet.querySelector('.shgo'), line = sheet.querySelector('.shline'); if (!b || !line) return;
+  const here = !!playing && playState !== 'idle' && playing.k === current, pause = here && toggleable(current) && playState === 'playing';
+  if (b.dataset.mode !== (pause ? 'pause' : 'play')) { b.dataset.mode = pause ? 'pause' : 'play'; b.innerHTML = `${icon(pause ? 'pause' : 'play')}${pause ? 'Pause' : 'Play'}`; }
+  b.setAttribute('aria-label', `${pause ? 'Pause' : 'Play'} ${labelOf(current)}`);
+  line.dataset.state = here ? playState : 'idle';
+  line.lastElementChild.textContent = here ? say(playState, playing.track ? playing.title : '') : '';
 }
 function setPlayState(st, quiet) {
   if (st === playState && !quiet) return;
@@ -966,8 +979,9 @@ function trackList(m, chips) {
 function buttonsFor(m) {
   if (!RICH) return `<div class="btns"><a class="btn sp" href="${spList(m.spotify)}" target="_blank" rel="noopener">${icon('sp')}Open in Spotify</a>` +
     (m.youtube ? `<a class="btn" href="${ytList(m.youtube)}" target="_blank" rel="noopener">${icon('yt')}Open in YouTube</a>` : `<span class="btn off">${icon('yt')}Not on YouTube yet</span>`) + `</div>`;
-  return `<div class="btns"><button class="btn sp" type="button" data-act="play" data-src="sp">${icon('sp')}Play on Spotify</button>` +
+  return `<div class="btns"><button class="shgo" type="button" data-act="sh-play" data-mode="play" aria-label="Play ${esc(m.label)}">${icon('play')}Play</button>` +
     (m.youtube ? `<button class="btn" type="button" data-act="play" data-src="yt">${icon('yt')}Play on YouTube</button>` : `<span class="btn off">${icon('yt')}Not on YouTube yet</span>`) + `</div>` +
+    `<p class="shline" data-state="idle" aria-hidden="true"><span class="eq"><i></i><i></i><i></i></span><span></span></p>` +
     `<p class="opens"><a href="${spList(m.spotify)}" target="_blank" rel="noopener">Open in Spotify</a>${m.youtube ? `<a href="${ytList(m.youtube)}" target="_blank" rel="noopener">Open in YouTube</a>` : ''}</p>`;
 }
 
@@ -1018,7 +1032,7 @@ function show(k, trackId) {
   $('#sh-body').innerHTML = sheetHTML(m);
   openSheet();
   if (m.isComp) { if (yearOf(m.from) !== shownYear) showYear(yearOf(m.from)); } else showYear(yearOf(k), k); // the deck follows what you open
-  sheet.scrollTop = 0; markNow();
+  sheet.scrollTop = 0; markNow(); paintSheet();
   const img = sheet.querySelector('.sh-art img');
   if (img) { const on = () => setTimeout(() => img.classList.add('on'), reduce ? 0 : 700); img.addEventListener('load', on, {once: true}); img.addEventListener('error', () => img.remove(), {once: true}); if (img.complete && img.naturalWidth) on(); }
   const yb = sheet.querySelector('[data-act=play][data-src=yt]');
@@ -1093,6 +1107,7 @@ document.addEventListener('click', e => {
   else if (act === 'year') showYear(+b.dataset.y);
   else if (act === 'cue-play') { const c = byKey.get(cueKey); if (c && RICH) playOrToggle(c); else if (c) window.open(spList(c.spotify), '_blank', 'noopener'); }
   else if (act === 'cue-open') { if (cueKey) openFromUI(cueKey); }
+  else if (act === 'sh-play' && m) playOrToggle(m);
   else if (act === 'play' && m) {
     if (b.dataset.src === 'yt' && m.youtube) ytEmbeds(m.youtube).then(ok => ok ? play('yt', 'playlist', m.youtube, {k: m.key, title: m.label, sub: 'Whole playlist', art: miniDisc(m)}) : window.open(ytList(m.youtube), '_blank', 'noopener'));
     else play('sp', 'playlist', m.spotify, {k: m.key, title: m.label, sub: 'Whole playlist', art: miniDisc(m)});
