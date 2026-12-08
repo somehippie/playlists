@@ -27,7 +27,7 @@ Below the record, the calendar shows every month as a sleeve: newest year first,
 
 ## Pointing at the record, and saying what's on it
 
-A record isn't an obvious button, so the line above the catalogue number does two jobs. While nothing is playing it says "Click a groove to play it" ("Tap" on touch screens), and on a laptop a hand-drawn arrow runs from those words through the empty space to the record. Once something plays, the same line says what's on the record: three small bars that move while music plays and stand still when it's paused, then "Now playing" or "Paused", naming the playlist when it isn't the month under the needle. Pointing at a groove changes the line to what a click will do: play that month, or pause or resume the one that's playing.
+A record isn't an obvious button, so the line above the catalogue number does two jobs. While nothing is playing it says "Click a groove to play it" ("Tap" on touch screens), and on a laptop a hand-drawn arrow runs from those words through the empty space to the record. Once something plays, the same line says what's on the record: three small bars that move while music plays and stand still when it's paused, then "Now playing" or "Paused", naming the playlist when it isn't the month under the needle. Pointing at a groove changes the line to what a click will do: play that month, or pause or resume the one that's playing. On phones and small tablets the year switch sits above the record, like tabs, so the hint is right under the record and its arrow points into the grooves rather than at the year chips.
 
 | Principle | Where it comes from | What it changed here |
 |---|---|---|
