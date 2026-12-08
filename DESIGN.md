@@ -51,6 +51,8 @@ Under the buttons, one row holds the same month a year earlier (and later) and S
 
 Tapping a song's title plays that song in the player bar, the same as its number (full songs on laptops, previews on phones). Leaving for an app is always a separate, labelled choice: Open in Spotify for the month, or the song's YouTube and song.link icons.
 
+On phones the month's cover sits beside its title instead of above it, so Open in Spotify and Open in YouTube are on screen as soon as the page opens, even with the player bar up.
+
 ## Every song, on any app
 
 Spotify and YouTube stay the two playlist buttons, because they cover most listeners. Each song row then ends with two small links after its length:
