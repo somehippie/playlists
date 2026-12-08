@@ -1,7 +1,7 @@
 {
   "title": "Monthly Rotation - Music Calendar",
   "owner": "somehippie",
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "yearStarts": 6,
   "links": {"spotify": "https://open.spotify.com/user/1256915147", "youtube": "https://www.youtube.com/@sk8rhippie/playlists", "instagram": "https://www.instagram.com/somehippie/"},
   "compilations": [
@@ -1153,8 +1153,8 @@
         ["0LW8uBebp5ZIST3A6lGbet", "KEEP THE MONEY COMING", ["Internet Girl"], 170],
         ["4t9cR7FF9AwYVOdeQSYRRk", "1+1", ["NASAYA"], 321],
         ["7epB0WFb9k68K33NScnldS", "Raindrops", ["Maty Owl"], 242],
-        ["6lrDckuosGpwEHtm1hHBcf", "November Has Come", ["Gorillaz", "MF DOOM"], 165],
-        ["6yjCYHfPevPz0X6OGrB5oV", "FAF (feat. GloRilla)", ["BigXthaPlug", "GloRilla"], 142]
+        ["6yjCYHfPevPz0X6OGrB5oV", "FAF (feat. GloRilla)", ["BigXthaPlug", "GloRilla"], 142],
+        ["6lrDckuosGpwEHtm1hHBcf", "November Has Come", ["Gorillaz", "MF DOOM"], 165]
       ]
     },
     {
@@ -1162,13 +1162,14 @@
       "name": "Dec'26",
       "spotify": "18GzHaIDmi6tnDBu1p4jQo",
       "youtube": "PLNS3aEIOwl3c",
-      "cover": "https://i.scdn.co/image/ab67616d00001e02e4deeb47789b1366a98ff9a4",
-      "rgb": [72, 16, 0],
-      "pixels": "00000009090712110d0e0d0a17120d0e0d0a0908060000001106042418111d1c151e1b151d1a13211d1614130e1106030602011909040e0c091a0e0a19090724120f070403321f174b3121372115533a25200f0817030132211c3e1c0f150c062e1d0d62372839211740180c532715522c14240c06180b04644a2a391d07633a244a20126f452f491d0d0c03010100006e553244250d2e1507281c17947b5f442310493527000000140e0e0a040133291e2b1f19100401150b02100802000000",
+      "cover": "https://mosaic.scdn.co/640/ab67616d00001e02a03eda9a6bddcd74a605bfc4ab67616d00001e02e1108a4abb822c713fe13a51ab67616d00001e02e4deeb47789b1366a98ff9a4ab67616d00001e02f2395fbbb6115f69f67b6784",
+      "rgb": [109, 64, 130],
+      "pixels": "e3a6e3d99fe4ca9be2cc9be00f0e0e221e1b1513120d0c0ce6a9e5af7db6be98e1a995e21511105140384b3f392f2a26b698e49b87cc8970b39691e11712114b39322c211e2a23206d8ae16f8be19290e1938edf0e0d0d271c1814110f141313110c0a1817141b17140e0b0b5755666664767c798e615f71291911281a1321110f24150f716f857e7d937f7f977d7b914b301d4a2619572e1d1408067c7a92666577707086827f953524162e20173f2c1f17110d575463595560635f6b4a4750",
       "tracks": [
         ["0zpRVASJdPslaWjVB4JHmW", "Yeah Glo! x Charlie Brown Christmas", ["Drayyix"], 97],
         ["6FRta72jdYpBpLyyMyYYIN", "Peep Shit - Speed Up", ["Shiloh Dynasty", "Magic Music Record"], 101],
-        ["4orH1YqyAjXBtBr0DfsqjV", "Swag Surfin'", ["Whethan"], 228]
+        ["4orH1YqyAjXBtBr0DfsqjV", "Swag Surfin'", ["Whethan"], 228],
+        ["7IfEE6UBG6BUof5l4XgGyy", "DOUBTED ME", ["BigXthaPlug"], 102]
       ]
     }
   ]
