@@ -71,10 +71,10 @@ The site can be installed like an app (its manifest gives it a name, an icon and
 | Don't ask for an install before people have got something out of the site | web.dev, "Patterns for promoting PWA installation"; Nielsen Norman Group on popups shown too early | The note shows on a third day of visiting, or a second day after playing something; never on a first visit |
 | Promote it in the page, not over it | web.dev's install patterns; Google Search's guidance on intrusive interstitials on phones | The note sits under the profile links and pushes nothing off screen; no overlay, no dimming |
 | One no is enough | Nielsen Norman Group on popups that keep coming back | One tap on the cross hides it for good in that browser |
-| Use each platform's own way in | Chrome's install prompt; iOS has no install prompt a page can call | Android's button opens Chrome's own install dialog; on iPhone the note names the Share menu and Add to Home Screen |
+| Use each platform's own way in | Chrome's install prompt; iOS has no install prompt a page can call | Android's button opens Chrome's own install dialog; on iPhone the note says "Tap Share, then Add to Home Screen", with the Share icon people know from their phone |
 | Keep the motion where the music is | This page's motion rule | The note appears and goes without animation |
 
-The note uses the app's own icon, so people see what will land on their home screen. It's hidden inside the installed app, in in-app browsers that can't install (Instagram, Facebook and the like), and on desktops. `?app-note` on the address shows it straight away for a preview.
+The note uses the app's own icon, so people see what will land on their home screen, and keeps to one sentence plus the how-to, so it stays a small note rather than a banner. It's hidden inside the installed app, in in-app browsers that can't install (Instagram, Facebook and the like), and on desktops. `?app-note` on the address shows it straight away for a preview.
 
 ## Research behind it
 

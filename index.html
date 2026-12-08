@@ -276,7 +276,7 @@ footer{border-top:3px solid var(--ink)}
 .meta span{white-space:nowrap}
 .meta .no{font-weight:600;font-stretch:118%;color:var(--ink)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 14px;border:1.5px solid var(--ink);border-radius:999px;background:none;font-weight:650;text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 14px;border:1.5px solid var(--ink);border-radius:999px;background:none;font-weight:650;text-decoration:none;white-space:nowrap;cursor:pointer}
 .btn svg{width:22px;height:22px;flex:none}
 .btn.sp{background:var(--ink);color:var(--bg)}
 .btn.off{border-style:dashed;border-color:var(--line);color:var(--mute);cursor:default}
@@ -316,9 +316,9 @@ footer{border-top:3px solid var(--ink)}
 .pl:hover{background:var(--chip)}
 @media (hover:hover){.tracks li:hover .pl b,.pl:focus-visible b{display:none}.tracks li:hover .pl svg,.pl:focus-visible svg{display:block}}
 @media (hover:none){.pl b{display:none}.pl svg{display:block}}
-.tt a,.tt .tl{font-weight:600;text-decoration:none}
-.tt a:hover,.tt .tl:hover{text-decoration:underline}
-.tt .tl{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.tt a,.tt .ttb{font-weight:600;text-decoration:none}
+.tt a:hover,.tt .ttb:hover{text-decoration:underline}
+.tt .ttb{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-align:left;cursor:pointer}
 .du{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .yts{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
 .yts:hover{background:var(--chip)}
@@ -380,7 +380,7 @@ footer{border-top:3px solid var(--ink)}
       </nav>
       <aside class="appnote" id="appnote" aria-label="Monthly Rotation app" hidden>
         <img src="icons/icon-192.png" alt="" width="44" height="44">
-        <p class="an-txt"><strong>For regulars:</strong> Monthly Rotation is also an app for iPhone and Android. It sits on your home screen and opens full screen.<span class="an-ios" hidden> To add it, open the Share menu <svg aria-hidden="true"><use href="#i-share"/></svg>, then pick Add to Home Screen.</span></p>
+        <p class="an-txt"><strong>For regulars:</strong> Monthly Rotation is also an app for iPhone and Android.<span class="an-ios" hidden> Tap <svg aria-hidden="true"><use href="#i-share"/></svg> Share, then Add to Home Screen.</span></p>
         <button class="an-go" type="button" data-an="install" hidden>Install the app</button>
         <button class="an-x" type="button" data-an="dismiss" aria-label="Dismiss the app note"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
       </aside>
@@ -984,7 +984,7 @@ function openSheet() {
 function closeSheet() { if (sheet.open) sheet.close(); }
 
 function trackList(m, chips) {
-  return `<ol class="tracks">${m.tracks.map((t, i) => `<li id="t-${sid(t[0])}">${RICH ? `<button class="pl" type="button" data-act="track" data-t="${sid(t[0])}" aria-label="Play ${esc(t[1])}"><b>${i + 1}</b>${icon('play')}</button>` : `<span class="no">${i + 1}</span>`}<span class="tt">${RICH ? `<button class="tl" type="button" data-act="track" data-t="${sid(t[0])}" tabindex="-1">${esc(t[1])}</button>` : `<a href="https://open.spotify.com/track/${sid(t[0])}" target="_blank" rel="noopener">${esc(t[1])}</a>`}<span class="ar">${esc(t[2].join(', '))}</span>${chips(t)}</span><span class="du">${mmss(t[3])}</span><span class="ext"><a class="yts" href="https://www.youtube.com/results?search_query=${encodeURIComponent(`${t[1]} ${t[2].join(' ')}`)}" target="_blank" rel="noopener" aria-label="Find ${esc(t[1])} on YouTube" title="YouTube">${icon('yt')}</a><a class="yts oth" href="https://song.link/s/${sid(t[0])}" target="_blank" rel="noopener" aria-label="Find ${esc(t[1])} on other apps" title="Other apps">${icon('apps')}</a></span></li>`).join('')}</ol>`;
+  return `<ol class="tracks">${m.tracks.map((t, i) => `<li id="t-${sid(t[0])}">${RICH ? `<button class="pl" type="button" data-act="track" data-t="${sid(t[0])}" aria-label="Play ${esc(t[1])}"><b>${i + 1}</b>${icon('play')}</button>` : `<span class="no">${i + 1}</span>`}<span class="tt">${RICH ? `<button class="ttb" type="button" data-act="track" data-t="${sid(t[0])}" tabindex="-1">${esc(t[1])}</button>` : `<a href="https://open.spotify.com/track/${sid(t[0])}" target="_blank" rel="noopener">${esc(t[1])}</a>`}<span class="ar">${esc(t[2].join(', '))}</span>${chips(t)}</span><span class="du">${mmss(t[3])}</span><span class="ext"><a class="yts" href="https://www.youtube.com/results?search_query=${encodeURIComponent(`${t[1]} ${t[2].join(' ')}`)}" target="_blank" rel="noopener" aria-label="Find ${esc(t[1])} on YouTube" title="YouTube">${icon('yt')}</a><a class="yts oth" href="https://song.link/s/${sid(t[0])}" target="_blank" rel="noopener" aria-label="Find ${esc(t[1])} on other apps" title="Other apps">${icon('apps')}</a></span></li>`).join('')}</ol>`;
 }
 
 function buttonsFor(m) {
