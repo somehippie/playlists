@@ -102,7 +102,7 @@ h1{font:850 clamp(46px,6.4vw,94px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 .an-x svg{width:18px;height:18px}
 
 .deck{grid-area:deck;align-self:center;justify-self:end;margin:0;width:min(100%,620px)}
-.platter{position:relative;width:100%;aspect-ratio:116/100;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.platter{position:relative;width:100%;aspect-ratio:116/100;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y pinch-zoom}
 .disc{position:absolute;left:0;top:0;width:86.2069%;aspect-ratio:1;border-radius:50%;background:var(--vinyl);cursor:pointer;opacity:0;transform:scale(.965)}
 .deck.ready .disc{opacity:1;transform:none;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .deck.swap .disc{opacity:0;transform:scale(.985);transition:opacity .18s ease,transform .18s ease}
@@ -129,16 +129,43 @@ h1{font:850 clamp(46px,6.4vw,94px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 .ring-next{fill:none;stroke:rgba(255,255,255,.5);stroke-dasharray:1.1 1.5}
 .ring-hov{fill:none;stroke:rgba(255,255,255,.28);opacity:0;transition:opacity .15s}
 .ring-hov.on{opacity:1}
+/* the grooves light up in their own colours: under the pointer or finger, in one run from the rim when the record lands, and where the needle drops */
+.band-m::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .14s}
+.band-m.lit::after{opacity:.36}
+.deck.scan .band-m::after{animation:glint .42s ease-out both;animation-delay:calc(var(--i) * 85ms + 320ms)}
+.band-m.drop::after{animation:glint .6s ease-out}
+@keyframes glint{30%{opacity:.6}}
+.deck.tween .tonearm{transition:none}
+/* a record-shop sticker asks for the first tap, and peels off once the record has been played with */
+.hype{position:absolute;left:3%;top:4%;z-index:2;display:grid;place-content:center;width:clamp(78px,18%,108px);aspect-ratio:1;border-radius:50%;background:var(--stk);color:var(--stk-ink);container-type:inline-size;text-align:center;transform:rotate(-12deg);box-shadow:0 2px 0 rgba(0,0,0,.22);pointer-events:none}
+.hype[hidden]{display:none}
+.hype span{display:block;font:850 21cqw/.9 var(--f);font-stretch:72%;letter-spacing:-.01em}
+.hype span+span{font-size:26cqw}
+/* the record's own label turns into the month you're on (its cover, name and size), so nothing has to cover the grooves */
+.read{position:absolute;left:28.879%;top:33.5%;width:28.448%;height:33%;border-radius:50%;overflow:hidden;container-type:size;background:var(--label);color:#000;pointer-events:none;opacity:0;visibility:hidden;scale:.92;transition:opacity .1s,scale .16s,visibility 0s .16s}
+.read.on{opacity:1;visibility:visible;scale:1;transition:opacity .1s,scale .18s cubic-bezier(.2,.8,.3,1.4)}
+.read-m,.read-m img,.read .mos{position:absolute;inset:0;width:100%;height:100%}
+.read-m img{object-fit:cover}
+.read .mos{gap:0;border-radius:0;aspect-ratio:auto}
+.read.art .read-m::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#0000 36%,rgba(0,0,0,.76) 74%)}
+.read b,.read small{position:absolute;left:6%;right:6%;z-index:1;text-align:center;white-space:nowrap}
+.read b{bottom:56%;font:900 var(--fs,20cqw)/1 var(--f);font-stretch:68%;letter-spacing:-.02em}
+.read small{top:59%;font:600 max(9px,8cqw)/1.1 var(--f);font-stretch:108%}
+.read.art b{bottom:25%;color:#fff}
+.read.art small{top:77%;color:#fff}
+.read::after{content:"";position:absolute;z-index:2;left:46.5%;top:46.5%;width:7%;height:7%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e9e9ec,#8d8d94 70%)}
 .cue{grid-area:cue;align-self:end;display:grid;gap:16px}
 .cue-n{display:block;color:var(--mute);font:600 13px/1.2 var(--f);font-stretch:118%}
 /* the record's status line: an instruction while nothing plays, then what's on the record */
-.deckline{display:flex;align-items:center;min-height:20px;margin:0 0 8px;font:650 13px/1.2 var(--f);font-stretch:118%}
-.deckline .hint{display:inline-flex;align-items:center;gap:6px;color:var(--mute);min-width:0}
+.deckline{display:flex;align-items:center;min-height:24px;margin:0 0 8px;font:650 14px/1.2 var(--f);font-stretch:118%}
+.deckline .hint{display:inline-flex;align-items:center;gap:6px;color:var(--ink);min-width:0}
 .deckline .now{display:none;align-items:center;gap:8px;color:var(--ink);min-width:0}
 .deckline[data-mode=now] .hint{display:none}
 .deckline[data-mode=now] .now{display:inline-flex}
 .deckline .now span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hint-up{display:none;width:14px;height:14px;flex:none}
+.hint-up{display:none;width:18px;height:24px;flex:none;margin:-5px 0 -3px}
+.hint-up.bob{animation:bob .9s ease-in-out 3}
+@keyframes bob{50%{transform:translateY(-6px)}}
 .eq{display:inline-flex;align-items:flex-end;gap:2px;width:13px;height:12px;flex:none}
 .eq i{display:block;width:3px;height:34%;border-radius:1px;background:currentColor}
 :is(.deckline,.shline)[data-state=playing] .eq i{animation:eq .8s ease-in-out infinite alternate}
@@ -149,7 +176,7 @@ h1{font:850 clamp(46px,6.4vw,94px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 .shline:not([data-state=idle]){display:flex}
 .shline span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @keyframes eq{from{height:28%}to{height:100%}}
-.pointer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s}
+.pointer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--ink);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s}
 .pointer.off{opacity:0}
 .cue-t{display:block;font:850 clamp(40px,4.4vw,58px)/.92 var(--f);font-stretch:68%;letter-spacing:-.025em}
 .cue-s{display:block;margin-top:4px;color:var(--mute);font-size:14px}
@@ -161,6 +188,9 @@ h1{font:850 clamp(46px,6.4vw,94px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 .crate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;width:86.2069%;margin-top:14px;color:var(--mute);font-size:14px}
 .crate .chip{margin:0}
 .chip.on{background:var(--ink);color:var(--bg)}
+.chip.dice{gap:6px;margin-left:auto;padding:0 13px 0 9px;border:1.5px solid var(--ink);background:none;color:var(--ink)}
+.chip.dice svg{width:17px;height:17px}
+.chip.dice:hover{background:var(--ink);color:var(--bg)}
 
 /* ---------- the calendar: a wall of sleeves, newest first ---------- */
 .cal{padding-top:clamp(16px,2vw,28px)}
@@ -174,9 +204,26 @@ h1{font:850 clamp(46px,6.4vw,94px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 .ygrid.nocomp{grid-template-columns:repeat(2,minmax(0,1fr))}
 .season h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 12px;padding-bottom:8px;border-bottom:1.5px solid var(--ink);font:750 16px/1.2 var(--f)}
 .season h3 small{font-weight:400;font-size:13px;color:var(--mute);white-space:nowrap}
+.sn{display:inline-flex;align-items:center;gap:7px}
+.sn svg{width:17px;height:17px;flex:none;color:var(--mute)}
 .months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.tile{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0;border:0;background:none;text-align:left;cursor:pointer;border-radius:6px}
-.tile:hover .mos{transform:translateY(-3px)}
+.tile{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0;border:0;background:none;text-align:left;cursor:pointer;border-radius:6px;-webkit-tap-highlight-color:transparent}
+/* every sleeve holds its month's record, cut from the same cover colours: it slides out when you point at the sleeve, and stays out, turning, while it plays */
+.slv{position:relative;display:block;isolation:isolate}
+.slv .mos{position:relative;z-index:1}
+.vin{position:absolute;inset:4%;z-index:0;border-radius:50%;transition:transform .42s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.vin i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle closest-side,#111 0 4%,var(--acc) 4.5% 31%,#0b0b0b 32% 38%,#0000 39%),repeating-radial-gradient(circle closest-side,#0000 0 2.4px,rgba(0,0,0,.3) 2.4px 3.2px),var(--g);box-shadow:inset 0 0 0 2px #0b0b0b}
+.tile.on-air{z-index:2}
+.tile.on-air .vin{transform:translateX(30%)}
+.tile.on-air.whirl .vin i{animation:turn 1.8s linear infinite}
+.tile:focus-visible,.tile.press{z-index:3}
+.tile:focus-visible .vin,.tile.press .vin{transform:translateX(48%) rotate(62deg)}
+.tile.press .vin{transition-duration:.2s}
+@media (hover:hover){.tile:hover{z-index:3}.tile:hover .vin{transform:translateX(48%) rotate(62deg)}}
+/* the right-hand sleeve of each season lets its record out to the left, so the screen edge never cuts it off */
+.months .tile:nth-child(3n).on-air .vin{transform:translateX(-30%)}
+.months .tile:nth-child(3n):is(:focus-visible,.press) .vin{transform:translateX(-48%) rotate(-62deg)}
+@media (hover:hover){.months .tile:nth-child(3n):hover .vin{transform:translateX(-48%) rotate(-62deg)}}
 .mos{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;aspect-ratio:1;border-radius:3px;overflow:hidden;background:var(--grout);transition:transform .2s}
 .mos i{display:block}
 .tl{margin-top:9px;font:800 19px/1.1 var(--f);font-stretch:78%;letter-spacing:-.01em;overflow-wrap:anywhere}
@@ -252,7 +299,7 @@ footer{border-top:3px solid var(--ink)}
 /* ---------- month and year pages ---------- */
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(10,8,16,.6)}
 .scrim[hidden]{display:none}
-#sheet{position:fixed;z-index:45;top:24px;left:0;right:0;margin:0 auto;padding:0;border:1px solid var(--line);border-radius:18px;width:min(960px,calc(100% - 32px));max-height:calc(100% - 48px - var(--dock));background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+#sheet{position:fixed;z-index:45;top:24px;left:0;right:0;margin:0 auto;padding:0;border:1px solid var(--line);border-radius:18px;width:min(960px,calc(100% - 32px));max-height:calc(100% - 48px - var(--dock));background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 .sh-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
 .sh-crumb{flex:1;margin-left:6px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ib{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;cursor:pointer}
@@ -335,6 +382,9 @@ footer{border-top:3px solid var(--ink)}
 /* ---------- player bar ---------- */
 .dock{position:fixed;z-index:50;left:50%;bottom:12px;transform:translateX(-50%);width:min(780px,calc(100% - 24px));display:grid;grid-template-columns:52px minmax(0,12em) minmax(0,1fr) 44px;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--soft);box-shadow:0 10px 30px rgba(0,0,0,.28)}
 .dock[hidden]{display:none}
+/* on phones Spotify's player wants a tap of its own: the bar hops and rings yellow so the eye goes there */
+.dock.nudge{animation:nudge 1.1s cubic-bezier(.3,.7,.3,1) 2;box-shadow:0 0 0 3px var(--stk),0 10px 30px rgba(0,0,0,.28)}
+@keyframes nudge{0%,45%,100%{transform:translateX(-50%)}22%{transform:translateX(-50%) translateY(-10px)}65%{transform:translateX(-50%) translateY(-4px)}}
 .mini{position:relative;display:block;width:52px;height:52px;border-radius:50%;background:var(--vinyl);animation:turn 1.8s linear infinite paused}
 .mini i{position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(closest-side,#0000 49%,#000 51%,#000 92%,#0000 94%);mask:radial-gradient(closest-side,#0000 49%,#000 51%,#000 92%,#0000 94%)}
 .mini b{position:absolute;inset:34%;border-radius:50%;background:var(--stk);overflow:hidden}
@@ -352,7 +402,7 @@ footer{border-top:3px solid var(--ink)}
 @media (max-width:640px){.key{padding:0 16px}.sh-hero{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:0 16px;padding:18px 16px}.sh-hero>div:not(.sh-art){display:contents}.sh-hero>div:not(.sh-art)>:not(.sh-head){grid-column:1/-1}.sh-art{width:100%;grid-column:1;grid-row:1}.sh-head{grid-column:2;grid-row:1;align-self:center;min-width:0}#sh-title{font-size:clamp(40px,12vw,64px);text-wrap:balance}.sh-head .meta{gap:2px 12px;margin-top:10px}.tracks{padding:0 16px 24px}.note{margin:0 16px 16px}.recap{margin:0 16px 18px}.rfigs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div{padding-bottom:12px}.crate{width:100%}}
 @media (max-width:600px){.ygrid,.ygrid.nocomp{grid-template-columns:minmax(0,1fr);gap:28px}.comp .strip,.comp .cv{width:44%}.keep{padding:0 16px 18px}#sheet{top:0;width:100%;max-width:100%;height:calc(100% - var(--dock));max-height:none;border:0;border-radius:0}.bar .v{display:none}.bar.named .v{display:block}.tracks li{grid-template-columns:2.2em minmax(0,1fr) auto}.tracks .du{display:none}.d1{width:5px;height:5px}.d2{width:7px;height:7px}.d3{width:9px;height:9px}.dock{bottom:0;width:100%;border-radius:16px 16px 0 0;grid-template-columns:minmax(0,1fr) 44px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}.dk-art,.dk-meta{display:none}.dock[data-src=yt] .dk-embed iframe{width:160px;height:90px}.go,.open{flex:1;justify-content:center}.pill{font-size:14px;font-stretch:88%;gap:6px;padding:0 12px 0 10px}.pill svg{width:18px;height:18px}}
 @media (max-width:400px){.pill{font-stretch:75%}}
-@media (prefers-reduced-motion:reduce){.eq i{animation:none!important}:is(.deckline,.shline)[data-state=playing] .eq i:nth-child(1){height:60%}:is(.deckline,.shline)[data-state=playing] .eq i:nth-child(2){height:100%}:is(.deckline,.shline)[data-state=playing] .eq i:nth-child(3){height:45%}.pointer{transition:none}.mos,.sh-art img,.disc,.sheen,.ring-hov{transition:none!important}.mos.big i{animation:none}.spin,.mini{animation:none}.deck.ready .tonearm{transition:none}.disc{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.eq i{animation:none!important}:is(.deckline,.shline)[data-state=playing] .eq i:nth-child(1){height:60%}:is(.deckline,.shline)[data-state=playing] .eq i:nth-child(2){height:100%}:is(.deckline,.shline)[data-state=playing] .eq i:nth-child(3){height:45%}.pointer{transition:none}.mos,.sh-art img,.disc,.sheen,.ring-hov{transition:none!important}.mos.big i{animation:none}.spin,.mini{animation:none}.deck.ready .tonearm{transition:none}.disc{opacity:1;transform:none}.deck.scan .band-m::after,.band-m.drop::after,.hint-up.bob,.tile.on-air.whirl .vin i,.dock.nudge{animation:none}.vin,.read,.band-m::after{transition:none}}
 </style>
 </head>
 <body>
@@ -368,6 +418,10 @@ footer{border-top:3px solid var(--ink)}
   <symbol id="i-apps" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></g></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.4" cy="8.4" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="15.6" cy="15.6" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19.5c-.6-8.6 5.4-14.6 14.5-14.5.3 8.9-5.6 14.9-14.5 14.5zM5 19.5l8.6-8.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.8v18.4M4 7.4l16 9.2M4 16.6l16-9.2M9.6 4.6L12 7l2.4-2.4M9.6 19.4L12 17l2.4 2.4M4.3 10.4l3.2-.8-.8-3.2M19.7 13.6l-3.2.8.8 3.2M4.3 13.6l3.2.8-.8 3.2M19.7 10.4l-3.2-.8.8-3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12.5C12 8.4 9.3 6 5 6c0 4.1 2.8 6.5 7 6.5zM12 10.5c0-4 2.7-6.5 7-6.5 0 4.1-2.8 6.5-7 6.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -375,7 +429,7 @@ footer{border-top:3px solid var(--ink)}
   <div class="wrap">
     <div class="intro">
       <h1>Monthly Rotation&nbsp;- Music Calendar</h1>
-      <p class="lede">somehippie's playlist calendar: a new playlist every month since June 2025, on Spotify and YouTube. Each year is pressed as one record, a groove per month from June at the edge to May by the label.</p>
+      <p class="lede">somehippie's playlist calendar: a new playlist every month since June 2025, on Spotify and YouTube. Each year is pressed as one record, a groove per month.</p>
       <nav class="links" aria-label="Profiles and settings">
         <a class="pill" id="l-sp" href="https://open.spotify.com/user/1256915147" target="_blank" rel="noopener"><svg><use href="#i-sp"/></svg>Spotify profile</a>
         <a class="pill" id="l-yt" href="https://www.youtube.com/@sk8rhippie/playlists" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>YouTube playlists</a>
@@ -392,6 +446,7 @@ footer{border-top:3px solid var(--ink)}
       <div class="platter" id="platter">
         <div class="disc" id="disc"><div class="spin" id="spin"></div></div>
         <div class="sheen" aria-hidden="true"></div>
+        <span class="read" id="read" aria-hidden="true"><span class="read-m"></span><b id="read-t"></b><small id="read-s"></small></span>
         <svg class="arm" viewBox="0 0 116 100" aria-hidden="true">
           <circle class="ring-next" id="ring-next" cx="50" cy="50" r="0" stroke-width="1"/>
           <circle class="ring-hov" id="ring-hov" cx="50" cy="50" r="0" stroke-width="2.3"/>
@@ -404,6 +459,7 @@ footer{border-top:3px solid var(--ink)}
           <circle cx="106" cy="10" r="7.2" fill="var(--arm-dk)"/>
           <circle cx="106" cy="10" r="3.4" fill="var(--arm)"/>
         </svg>
+        <span class="hype" id="hype" aria-hidden="true" hidden></span>
         <div class="knob" id="knob" style="left:95.5%;top:78.8%" role="slider" tabindex="0" aria-label="Month on this record" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" aria-describedby="knob-help"></div>
         <span class="vh" id="knob-help">Arrow keys move the needle a month at a time. Enter plays that month, or pauses it while it plays.</span>
       </div>
@@ -413,7 +469,7 @@ footer{border-top:3px solid var(--ink)}
     <div class="cue">
       <div>
         <p class="deckline" id="deckline" data-mode="hint" data-state="idle">
-          <span class="hint"><svg class="hint-up" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12.5V2.5M3 6.5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="hint-t">Tap a groove to play it</span></span>
+          <span class="hint"><svg class="hint-up" viewBox="0 0 18 24" aria-hidden="true"><path d="M9.2 22.5c-1.3-5.3-.9-11.4.5-19.3M4.4 8.4c1.8-1.9 3.5-3.7 5.3-5.6 1.5 1.9 3 3.7 4.6 5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="hint-t">Tap a groove to play that month</span></span>
           <span class="now" aria-hidden="true"><span class="eq"><i></i><i></i><i></i></span><span id="now-t"></span></span>
         </p>
         <span class="vh" role="status" id="np-sr"></span>
@@ -541,6 +597,7 @@ const yearOf = k => +k.slice(5) >= START ? +k.slice(0, 4) : +k.slice(0, 4) - 1;
 const yearLabel = y => `${yy(y)}'${yy(y + 1)}`;
 const yearFirst = y => `${y}-${String(START).padStart(2, '0')}`;
 const yearKeys = y => Array.from({length: 12}, (_, i) => addMonths(yearFirst(y), i));
+const SEASON_ICON = {Summer: 'sun', Fall: 'leaf', Winter: 'snow', Spring: 'sprout'};
 function seasonName(k) {
   const y = +k.slice(0, 4), m = +k.slice(5);
   if (m === 12 || m <= 2) { const s = m === 12 ? y : y - 1; return `Winter '${yy(s)}–${yy(s + 1)}`; }
@@ -612,7 +669,12 @@ function init(d) {
   renderDeck(yearOf(months.at(-1).key)); renderCalendar(); renderStats(); renderArtists();
   $('#find-sub').textContent = `Search all ${plural(index.length, 'song')} by title or artist to see which month they landed in.`;
   route();
-  requestAnimationFrame(() => requestAnimationFrame(() => { deck.classList.add('ready'); cue(cueKey); setTimeout(() => deck.classList.add('settled'), reduce ? 0 : 1000); document.fonts.ready.then(() => setTimeout(() => drawPointer(true), reduce ? 0 : 1050)); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    deck.classList.add('ready'); cue(cueKey); scan(); showHype(reduce ? 0 : 1150);
+    setTimeout(() => deck.classList.add('settled'), reduce ? 0 : 1000);
+    if (!reduce) setTimeout(() => $('.hint-up').classList.add('bob'), 1700);
+    document.fonts.ready.then(() => setTimeout(() => drawPointer(true), reduce ? 0 : 1050));
+  }));
 }
 
 // ---------- the turntable: one record per year, the tonearm picks the month ----------
@@ -623,27 +685,46 @@ const PX = 106, PY = 10, CX = 50, CY = 50, ARM = 72, AD = Math.hypot(PX - CX, PY
 const armDeg = r => (ABASE + Math.acos(Math.max(-1, Math.min(1, (r * r - AD * AD - ARM * ARM) / (2 * ARM * AD))))) * 180 / Math.PI; // r in drawing units
 const bandMid = i => (R_OUT - (i + .5) * BAND) / 2;
 const deck = $('#deck'), plat = $('#platter'), knob = $('#knob');
-let shownYear = null, cueKey = null, dragging = false, moved = false, fromKnob = false, hoverHint = '', keyHint = '';
+let shownYear = null, cueKey = null, dragging = false, moved = false, fromKnob = false, hoverHint = '', keyHint = '', armNow = REST, sweeping = false, dragI = null;
 const onRecord = () => yearKeys(shownYear).filter(k => byKey.has(k));
 
 function renderDeck(y, keep) {
   shownYear = y;
   const keys = yearKeys(y), c = comps.find(c => yearOf(c.from) === y), cv = c && coverOf(c), next = addMonths(months.at(-1).key, 1);
   slots = keys.filter(k => byKey.has(k) || k === next); BAND = (R_OUT - R_IN) / Math.max(1, slots.length);
-  const bands = slots.map((k, i) => { const m = byKey.get(k); return m ? `<i class="band-m" style="--a:${(R_OUT - (i + 1) * BAND + .45).toFixed(2)}%;--b:${(R_OUT - i * BAND - .45).toFixed(2)}%;background:${groove(m)}"></i>` : ''; }).join('');
+  const bands = slots.map((k, i) => { const m = byKey.get(k); return m ? `<i class="band-m" data-i="${i}" style="--i:${i};--a:${(R_OUT - (i + 1) * BAND + .45).toFixed(2)}%;--b:${(R_OUT - i * BAND - .45).toFixed(2)}%;background:${groove(m)}"></i>` : ''; }).join('');
   $('#spin').innerHTML = bands + '<span class="grooves"></span>' +
     (cv ? `<span class="lbl"><img src="${esc(cv)}" alt="" decoding="async"></span>` : `<span class="lbl"><b>${yearLabel(y)}</b><small>${c ? esc(c.label) : 'so far'}</small></span>`);
   const ni = slots.indexOf(next), rn = $('#ring-next');
   rn.setAttribute('r', ni >= 0 ? bandMid(ni).toFixed(2) : 0); rn.setAttribute('stroke-width', Math.min(1.8, BAND / 2 * .5).toFixed(2)); rn.style.display = ni >= 0 ? '' : 'none';
   $('#ring-hov').setAttribute('stroke-width', (BAND / 2 * .86).toFixed(2));
   const ys = [...new Set(months.map(m => yearOf(m.key)))].sort((a, b) => b - a);
-  $('#crate').innerHTML = ys.length > 1 ? 'Records' + ys.map(v => `<button class="chip${v === y ? ' on' : ''}" type="button" data-act="year" data-y="${v}" aria-pressed="${v === y}">${yearLabel(v)}</button>`).join('') : '';
-  const list = onRecord();
+  $('#crate').innerHTML = (ys.length > 1 ? 'Records' + ys.map(v => `<button class="chip${v === y ? ' on' : ''}" type="button" data-act="year" data-y="${v}" aria-pressed="${v === y}">${yearLabel(v)}</button>`).join('') : '') +
+    `<button class="chip dice" type="button" data-act="surprise">${icon('dice')}Surprise me</button>`;
+  const list = onRecord(); litNow = null;
   knob.setAttribute('aria-valuemax', list.length);
   cue(keep && list.includes(keep) ? keep : list.at(-1));
+  if (deck.classList.contains('ready')) scan();
 }
+// once when the record lands (and again when you change records): a light runs through the grooves from the rim, a month at a time
+let scanT = 0;
+function scan() { if (reduce) return; deck.classList.remove('scan'); void deck.offsetWidth; deck.classList.add('scan'); clearTimeout(scanT); scanT = setTimeout(() => deck.classList.remove('scan'), 1100 + slots.length * 85); }
+// the sticker on a record nobody has played with yet
+const hype = $('#hype'); let hypeGone = !!store.get('rot-grooved');
+function showHype(delay) {
+  if (hypeGone) return;
+  hype.innerHTML = `<span>${fine ? 'click' : 'tap'} a</span><span>groove</span>`; hype.hidden = false;
+  if (!reduce && hype.animate) hype.animate([{transform: 'rotate(-38deg) scale(1.6)', opacity: 0}, {transform: 'rotate(-8deg) scale(.94)', opacity: 1, offset: .72}, {transform: 'rotate(-12deg) scale(1)', opacity: 1}], {duration: 460, delay, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards'});
+}
+function peel(remember) { // it comes off once the record has been played with, and stays off on this device
+  if (remember) store.set('rot-grooved', '1');
+  if (hypeGone) return; hypeGone = true;
+  if (reduce || !hype.animate || hype.hidden) { hype.hidden = true; return; }
+  hype.animate([{transform: 'rotate(-12deg)', opacity: 1}, {transform: 'translate(-30%,-75%) rotate(24deg) scale(.55)', opacity: 0}], {duration: 440, easing: 'cubic-bezier(.5,0,.75,0)'}).finished.then(() => { hype.hidden = true; }, () => { hype.hidden = true; });
+}
+const touched = () => peel(true);
 function setArm(deg) {
-  $('#tonearm').style.transform = `translate(${PX}px,${PY}px) rotate(${deg.toFixed(2)}deg)`;
+  armNow = deg; $('#tonearm').style.transform = `translate(${PX}px,${PY}px) rotate(${deg.toFixed(2)}deg)`;
   const t = deg * Math.PI / 180;
   knob.style.left = (PX + (ARM - 3) * Math.cos(t)) / 116 * 100 + '%'; knob.style.top = (PY + (ARM - 3) * Math.sin(t)) + '%';
 }
@@ -669,14 +750,45 @@ function spotAt(x, y) { // which part of the record sits under a point: a month 
   if (r > R_OUT + 1 || r < R_IN - 1) return null;
   return Math.max(0, Math.min(slots.length - 1, Math.floor((R_OUT - r) / BAND)));
 }
-function hover(i, label) { // the groove (or label) under the pointer: ring it, show its month, and say what a tap will do
+function hover(i, label) { // the groove (or label) under the pointer: light it up, ring it, show its month, and say what a tap will do
   const ring = $('#ring-hov'), ok = typeof i === 'number' && byKey.has(slots[i]);
   ring.classList.toggle('on', ok);
   if (ok) ring.setAttribute('r', bandMid(i).toFixed(2));
+  light(ok ? i : null);
   caption(ok ? slots[i] : cueKey);
-  hoverHint = dragging ? '' : label ? feedforward(label.key) : ok ? feedforward(slots[i]) : '';
+  hoverHint = dragging || sweeping ? '' : label ? feedforward(label.key) : ok ? feedforward(slots[i]) : '';
   paintLine();
 }
+let litNow = null;
+function light(i) { // one groove glows in its own colours
+  if (i === litNow) return; litNow = i;
+  $('#spin').querySelectorAll('.band-m.lit').forEach(b => b.classList.remove('lit'));
+  if (i !== null) $('#spin').querySelector(`.band-m[data-i="${i}"]`)?.classList.add('lit');
+}
+function flash(k) { // the groove where the needle just dropped
+  const b = $('#spin').querySelector(`.band-m[data-i="${slots.indexOf(k)}"]`); if (!b || reduce) return;
+  b.classList.remove('drop'); void b.offsetWidth; b.classList.add('drop'); setTimeout(() => b.classList.remove('drop'), 650);
+}
+// the record's own label turns into the month under the pointer, the finger or the needle: its cover, its name, its size
+const readEl = $('#read'); let readT = 0, readK = null;
+const coverUrl = m => RICH && m && /^https:\/\/([a-z0-9-]+\.)*(scdn\.co|spotifycdn\.com)\/[^\s"'<>]+$/i.test(m.cover || '') ? m.cover : '';
+function readShow(k) {
+  clearTimeout(readT);
+  if (k !== readK || readEl.dataset.st !== playState) {
+    readK = k; readEl.dataset.st = playState;
+    const m = byKey.get(k), c = !m && comps.find(x => x.key === k), img = m ? coverUrl(m) : c ? coverOf(c) : '', name = m ? m.label : c ? c.label : labelFor(k);
+    readEl.classList.toggle('art', !!(m || img));
+    readEl.querySelector('.read-m').innerHTML = (m ? mosaic(m) : '') + (img ? `<img alt="" src="${esc(img)}" decoding="async">` : ''); // the cover's colours at once, the cover itself as soon as it's loaded
+    readEl.querySelector('img')?.addEventListener('error', e => e.target.remove(), {once: true});
+    readEl.style.setProperty('--fs', Math.min(20, 84 / (name.length * .46)).toFixed(1) + 'cqw');
+    $('#read-t').textContent = name;
+    $('#read-s').textContent = m ? (toggleable(k) && playState === 'playing' ? WORDS.playing : songsOf(m)) : c ? plural(c.songs, 'song') : 'coming soon';
+  }
+  readEl.classList.add('on');
+}
+function readOff(after) { clearTimeout(readT); readT = setTimeout(() => { readEl.classList.remove('on'); readK = null; }, after || 0); }
+const warm = new Set(); // load the covers of the record you're on once, so the label can show them straight away
+function warmCovers() { onRecord().forEach(k => { const u = coverUrl(byKey.get(k)); if (u && !warm.has(u)) { warm.add(u); const i = new Image(); i.decoding = 'async'; i.src = u; } }); }
 function nearest(r) { // the month on this record whose groove is closest to a radius in drawing units
   let best = null, bd = 1e9;
   slots.forEach((k, i) => { if (!byKey.has(k)) return; const dd = Math.abs(bandMid(i) - r); if (dd < bd) { bd = dd; best = k; } });
@@ -691,35 +803,80 @@ knob.addEventListener('pointerdown', e => {
   try { plat.setPointerCapture(e.pointerId); } catch (_) {}
   knob.focus({preventScroll: true});
 });
-plat.addEventListener('pointerdown', e => { if (e.target !== knob) { fromKnob = false; moved = false; } });
+// a finger on the record: the groove under it lights up and the label shows its month; slide sideways to run through the months, lift to play
+let press = null, pressT = 0, skipClick = 0, lastTouch = false;
+const spotOf = (cx, cy) => { const r = plat.getBoundingClientRect(); return spotAt((cx - r.left) / r.width * 116, (cy - r.top) / r.height * 100); };
+const compHere = () => comps.find(c => yearOf(c.from) === shownYear);
+function feel(cx, cy) { // light up and name whatever is under a pointer
+  if (sweeping) return null;
+  const s = spotOf(cx, cy), c = s === 'label' && compHere();
+  if (press) { if (press.s !== undefined && s !== press.s && typeof s === 'number') buzz(4); press.s = s; }
+  hover(typeof s === 'number' ? s : null, c || null);
+  if (typeof s === 'number') readShow(slots[s]); else if (c) readShow(c.key); else readOff();
+  return s;
+}
+plat.addEventListener('pointerdown', e => {
+  if (e.target === knob) return;
+  fromKnob = false; moved = false; lastTouch = e.pointerType !== 'mouse'; warmCovers();
+  if (!lastTouch || sweeping) return;
+  press = {id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, moved: false, s: undefined};
+  clearTimeout(pressT); pressT = setTimeout(() => { if (press) feel(press.x, press.y); }, 70); // a beat, so a swipe to scroll the page doesn't flash a groove
+});
 plat.addEventListener('pointermove', e => {
   if (dragging) {
     moved = true;
-    const deg = aimAt(e); setArm(deg); hover(Math.max(0, Math.min(slots.length - 1, Math.floor((R_OUT - tipR(deg) * 2) / BAND))));
+    const deg = aimAt(e), i = Math.max(0, Math.min(slots.length - 1, Math.floor((R_OUT - tipR(deg) * 2) / BAND)));
+    if (i !== dragI) { if (dragI !== null) buzz(4); dragI = i; }
+    setArm(deg); hover(i); if (byKey.has(slots[i])) readShow(slots[i]);
+    return;
+  }
+  if (press && e.pointerId === press.id) {
+    press.x = e.clientX; press.y = e.clientY;
+    if (!press.moved && Math.hypot(press.x - press.x0, press.y - press.y0) > 8) press.moved = true;
+    clearTimeout(pressT); feel(press.x, press.y);
     return;
   }
   if (e.pointerType === 'mouse') {
-    const [x, y] = unitsAt(e), s = spotAt(x, y), c = s === 'label' && comps.find(c => yearOf(c.from) === shownYear);
-    hover(typeof s === 'number' ? s : null, c || null); plat.style.cursor = s === null || (s === 'label' && !c) ? '' : 'pointer';
+    const s = feel(e.clientX, e.clientY), c = s === 'label' && compHere();
+    plat.style.cursor = s === null || (s === 'label' && !c) ? '' : 'pointer';
   }
 });
-plat.addEventListener('pointerleave', () => { if (!dragging) hover(null); });
+plat.addEventListener('pointerenter', warmCovers);
+plat.addEventListener('pointerleave', e => { if (!dragging && !press && !sweeping) { hover(null); if (e.pointerType === 'mouse') readOff(); } });
 plat.addEventListener('pointerup', e => {
+  if (press && e.pointerId === press.id) {
+    const p = press; press = null; clearTimeout(pressT);
+    if (p.moved) { skipClick = Date.now(); hit(spotOf(p.x, p.y)); } // a slide across the record plays wherever the finger lifts
+    return;
+  }
   if (!dragging) return;
-  dragging = false; deck.classList.remove('dragging');
+  dragging = false; deck.classList.remove('dragging'); dragI = null;
   if (!moved) return; // a tap on the arm: the click that follows opens the month
   const k = nearest(tipR(aimAt(e))) || cueKey;
-  deck.classList.add('snap'); hover(null); cue(k); setTimeout(() => deck.classList.remove('snap'), 200);
+  deck.classList.add('snap'); hover(null); cue(k); flash(k); buzz(12); touched(); readShow(k); readOff(900); setTimeout(() => deck.classList.remove('snap'), 200);
   if (playState === 'playing' && playing && playing.k !== k) playMonth(byKey.get(k)); // drop the needle on another groove while it plays
 });
-plat.addEventListener('pointercancel', () => { if (!dragging) return; dragging = moved = fromKnob = false; deck.classList.remove('dragging'); hover(null); cue(cueKey); });
+plat.addEventListener('pointercancel', e => {
+  if (press && e.pointerId === press.id) { press = null; clearTimeout(pressT); hover(null); readOff(); return; } // the page took the finger to scroll
+  if (!dragging) return; dragging = moved = fromKnob = false; dragI = null; deck.classList.remove('dragging'); hover(null); readOff(); cue(cueKey);
+});
+function hit(s) { // a tap or click on the record
+  if (sweeping) return;
+  if (s === 'label') { const c = compHere(); if (c) { touched(); RICH ? playOrToggle(c) : openFromUI(c.key); } return; }
+  if (typeof s !== 'number') return;
+  const k = slots[s];
+  if (!byKey.has(k)) { readShow(k); readOff(1100); return; } // next month's dashed groove just says it's coming
+  touched(); cue(k); flash(k); buzz(12);
+  readShow(k); if (lastTouch) { hover(null); readOff(900); }
+  playCue();
+}
 plat.addEventListener('click', e => {
-  if (fromKnob) { const tap = !moved; fromKnob = moved = false; if (tap && cueKey) playCue(); return; }
-  const [x, y] = unitsAt(e), s = spotAt(x, y);
-  if (s === 'label') { const c = comps.find(c => yearOf(c.from) === shownYear); if (c) RICH ? playOrToggle(c) : openFromUI(c.key); return; }
-  if (typeof s === 'number') { const k = slots[s]; if (byKey.has(k)) { cue(k); playCue(); } }
+  if (fromKnob) { const tap = !moved; fromKnob = moved = false; if (tap && cueKey) { touched(); playCue(); } return; }
+  if (Date.now() - skipClick < 500) return;
+  hit(spotOf(e.clientX, e.clientY));
 });
 knob.addEventListener('keydown', e => {
+  if (e.key !== 'Tab') touched();
   if (!keyHint && e.key !== 'Tab') { keyHint = 'Arrow keys pick a month, Enter plays it'; paintLine(); }
   const list = onRecord(); let i = list.indexOf(cueKey);
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') i++;
@@ -736,15 +893,38 @@ function showYear(y, keep) {
   deck.classList.add('swap');
   setTimeout(() => { renderDeck(y, keep); deck.classList.remove('swap'); }, 180);
 }
+// ---------- Surprise me: the record spins up, the arm sweeps across the grooves and drops on a random month ----------
+const buzz = p => { if (!fine && navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} }; // a small tick on phones that can (Android)
+const ease = t => 1 - Math.pow(1 - t, 3), easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function tween(ms, each, done) { const t0 = performance.now(); const tick = now => { const t = Math.max(0, Math.min(1, (now - t0) / ms)); each(t); if (t < 1) requestAnimationFrame(tick); else done(); }; requestAnimationFrame(tick); }
+function surprise() {
+  if (sweeping) return;
+  const pool = months.filter(m => m.key !== cueKey && m.tracks.length), m = pool[Math.floor(Math.random() * pool.length)] || months.at(-1);
+  touched(); stat('surprise me', 'Landed on ' + m.label);
+  const land = () => { cue(m.key); flash(m.key); buzz([10, 40, 16]); readShow(m.key); readOff(1600); playCue(); };
+  if (reduce) { showYear(yearOf(m.key), m.key); land(); return; }
+  sweeping = true; hover(null); readOff();
+  const go = () => {
+    const to = armDeg(bandMid(slots.indexOf(m.key))), from = armNow, out = A_OUT - 1.5;
+    $('#disc').animate([{transform: 'rotate(0turn)'}, {transform: 'rotate(3turn)'}], {duration: 1750, easing: 'cubic-bezier(.15,.55,.25,1)'});
+    deck.classList.add('tween'); let lastI = null;
+    tween(1500, t => { // out to the rim, then across the grooves to the pick, naming each month it passes
+      const a = t < .28 ? from + (out - from) * ease(t / .28) : out + (to - out) * easeIO((t - .28) / .72);
+      setArm(a);
+      if (t > .28) { const i = Math.max(0, Math.min(slots.length - 1, Math.floor((R_OUT - tipR(a) * 2) / BAND))); if (i !== lastI && byKey.has(slots[i])) { lastI = i; hover(i); readShow(slots[i]); buzz(3); } }
+    }, () => { deck.classList.remove('tween'); sweeping = false; hover(null); land(); });
+  };
+  if (yearOf(m.key) !== shownYear) { showYear(yearOf(m.key)); setTimeout(go, 240); } else go();
+}
 knob.addEventListener('focus', () => { if (knob.matches(':focus-visible')) { keyHint = 'Arrow keys pick a month, Enter plays it'; paintLine(); } });
 knob.addEventListener('blur', () => { keyHint = ''; paintLine(); });
 
 // ---------- the calendar ----------
 function tileHTML(k, last) {
   const m = byKey.get(k);
-  if (!m) return `<div class="tile ghost" aria-hidden="true"><span class="mos"></span><span class="tl">${labelFor(k)}</span><span class="ts">&nbsp;</span></div>`;
+  if (!m) return `<div class="tile ghost" aria-hidden="true"><span class="slv"><span class="mos"></span></span><span class="tl">${labelFor(k)}</span><span class="ts">&nbsp;</span></div>`;
   const ct = m.tracks.length ? songsOf(m) : 'new';
-  return `<button class="tile" type="button" data-k="${m.key}" aria-label="${esc(m.label)}, ${ct}">${mosaic(m)}${k === last ? '<span class="stk">latest</span>' : ''}<span class="tl">${esc(m.label)}</span><span class="ts">${ct}</span></button>`;
+  return `<button class="tile" type="button" data-k="${m.key}" aria-label="${esc(m.label)}, ${ct}"><span class="slv">${mosaic(m)}<span class="vin" aria-hidden="true"><i style="--g:${groove(m)};--acc:${m.tint}"></i></span></span>${k === last ? '<span class="stk">latest</span>' : ''}<span class="tl">${esc(m.label)}</span><span class="ts">${ct}</span></button>`;
 }
 
 function renderCalendar() {
@@ -752,7 +932,8 @@ function renderCalendar() {
   const nextName = y => { const m = comps.length && comps.at(-1).label.match(/^(.*?)(\d\d)'(\d\d)$/); return m ? `${m[1]}${yy(y)}'${yy(y + 1)}` : `Year-end ${yearLabel(y)}`; };
   // what's coming: next month, plus a year-end playlist that's due and not made yet
   const due = comps.length ? [y1, y1 - 1].filter(y => y >= y0 && !comps.some(c => yearOf(c.from) === y) && addMonths(yearFirst(y), 11) <= next).map(nextName) : [];
-  const upNext = `<span class="upnext">Up next: ${[labelFor(next), ...due].map(esc).join(' and ')}</span>`;
+  const days = (() => { const [ny, nm] = next.split('-').map(Number), t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(ny, nm - 1, 1) - t) / 864e5); })();
+  const upNext = `<span class="upnext">Up next: ${esc(labelFor(next))}${days > 1 ? ` in ${days} days` : days === 1 ? ' tomorrow' : ''}${due.map(d => ' and ' + esc(d)).join('')}</span>`;
   let html = '';
   for (let y = y1; y >= y0; y--) { // newest year first
     const keys = yearKeys(y);
@@ -760,7 +941,7 @@ function renderCalendar() {
     const c = comps.find(c => yearOf(c.from) === y);
     const seasons = [9, 6, 3, 0].map(i => [seasonName(keys[i]), keys.slice(i, i + 3).filter(k => k <= last).reverse()]).filter(([, ks]) => ks.length).map(([name, ks]) => {
       const sn = ks.reduce((a, k) => a + (byKey.get(k)?.tracks.length || 0), 0);
-      return `<section class="season" aria-label="${esc(name)}"><h3>${esc(name)}<small>${sn ? plural(sn, 'song') : ''}</small></h3><div class="months">${ks.map(k => tileHTML(k, last)).join('')}</div></section>`;
+      return `<section class="season" aria-label="${esc(name)}"><h3><span class="sn">${icon(SEASON_ICON[name.split(' ')[0]] || 'sun')}${esc(name)}</span><small>${sn ? plural(sn, 'song') : ''}</small></h3><div class="months">${ks.map(k => tileHTML(k, last)).join('')}</div></section>`;
     }).join('');
     const comp = c ? `<button class="comp" type="button" data-k="${c.key}" aria-label="${esc(c.label)}, year-end playlist, ${plural(c.songs, 'song')}">${compArt(c)}<span><span class="cn">${esc(c.label)}</span><span class="cs">Year-end playlist, ${plural(c.songs, 'song')}</span></span></button>` : '';
     const end = keys[11] > last ? last : keys[11], span = end === keys[0] ? labelFor(end) : `${labelFor(keys[0])}–${labelFor(end)}`;
@@ -787,7 +968,7 @@ function renderStats() {
   const ticks = []; for (let v = 25; v <= top; v += 25) ticks.push(v);
   shelf.innerHTML = `<div class="ticks" aria-hidden="true">${ticks.map(v => `<span style="bottom:${v / top * 100}%"><b>${v}</b></span>`).join('')}</div>` + months.map((m, i) => {
     const n = m.tracks.length, st = spine(m), keep = n === max || i === months.length - 1;
-    return `<button class="bar${keep ? ' named' : ''}" type="button" data-k="${m.key}" style="--h:${n / top * 100}%" aria-label="${esc(m.label)}: ${plural(n, 'song')}"><span class="v">${n}</span><span class="sp" style="background:linear-gradient(to top,${st.map((c, j) => `${c} ${j * 12.5}% ${(j + 1) * 12.5}%`).join(',')})"></span></button>`;
+    return `<button class="bar${keep ? ' named' : ''}" type="button" data-k="${m.key}" style="--h:${n / top * 100}%" aria-label="${esc(m.label)}: ${plural(n, 'song')}" title="${esc(m.label)}: ${plural(n, 'song')}"><span class="v">${n}</span><span class="sp" style="background:linear-gradient(to top,${st.map((c, j) => `${c} ${j * 12.5}% ${(j + 1) * 12.5}%`).join(',')})"></span></button>`;
   }).join('');
   $('#xax').innerHTML = months.map((m, i) => { const mo = +m.key.slice(5), ny = i === 0 || mo === START; return `<span>${MON[mo - 1][0]}${ny ? `<em>${yearLabel(yearOf(m.key))}</em>` : ''}</span>`; }).join('');
 }
@@ -848,7 +1029,7 @@ function sizeDock() { const h = dock.hidden ? 0 : dock.offsetHeight + (innerWidt
 function markNow() { document.querySelectorAll('#sheet .tracks li.now').forEach(li => li.classList.remove('now')); if (playing && playing.track && current === playing.k) document.getElementById('t-' + playing.track)?.classList.add('now'); }
 function stopDock() { session++; dropController(); ytPlayer = null; $('#dk-embed').innerHTML = ''; playing = null; dock.hidden = true; markNow(); sizeDock(); setPlayState('idle'); }
 async function play(src, kind, id, info) {
-  store.set('rot-played', '1'); stat(info.track ? 'song ' + info.title : 'play ' + info.title, info.track ? info.sub : src === 'yt' ? 'On YouTube' : 'On Spotify');
+  store.set('rot-played', '1'); peel(false); stat(info.track ? 'song ' + info.title : 'play ' + info.title, info.track ? info.sub : src === 'yt' ? 'On YouTube' : 'On Spotify');
   const run = ++session; playing = info; dock.dataset.src = src; dock.hidden = false; ytPlayer = null; setPlayState('loading', true);
   clearTimeout(wait); wait = setTimeout(() => { if (run === session && playState === 'loading') setPlayState(src === 'sp' && liveCtrl && spPaused && fine ? 'paused' : 'unknown'); }, fine ? 8000 : 3000);
   $('#dk-k').textContent = src === 'yt' ? 'Playing on YouTube' : 'Playing on Spotify';
@@ -904,17 +1085,17 @@ const ytOK = new Map();
 let playState = 'idle', pointerReady = false;
 const deckline = $('#deckline'), pointer = $('#pointer'), fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const verb = fine ? 'Click' : 'Tap', playWord = fine ? 'play' : 'preview';
-$('#hint-t').textContent = `${verb} a groove to ${playWord} it`;
+$('#hint-t').textContent = `${verb} a groove to ${playWord} that month`;
 const labelOf = k => (byKey.get(k) || comps.find(x => x.key === k) || {}).label || '';
 const yearOfKey = k => { const m = byKey.get(k); if (m) return yearOf(m.key); const c = comps.find(x => x.key === k); return c ? yearOf(c.from) : null; };
-const WORDS = {loading: 'Loading', playing: fine ? 'Now playing' : 'Previewing', paused: 'Paused', unknown: fine ? 'In the player bar' : 'Tap play in the player below'};
+const WORDS = {loading: 'Loading', playing: fine ? 'Now playing' : 'Previewing', paused: 'Paused', unknown: fine ? 'In the player bar' : 'Tap play in the player below ↓'};
 const say = (st, name) => st === 'unknown' && !fine ? WORDS.unknown : `${WORDS[st]}${name ? (st === 'unknown' ? ': ' : ' ') + name : ''}`;
 function feedforward(k) { return toggleable(k) ? `${verb} to ${playState === 'playing' ? 'pause' : 'resume'} ${labelOf(k)}` : `${verb} to ${playWord} ${labelOf(k)}`; }
 function paintLine() {
   const active = !!playing && playState !== 'idle', hint = hoverHint || (!active && keyHint);
   const other = active && (playing.track || playing.k !== cueKey);
   $('#now-t').textContent = active ? say(playState, other ? playing.title : '') : '';
-  $('#hint-t').textContent = hint || `${verb} a groove to ${playWord} it`;
+  $('#hint-t').textContent = hint || `${verb} a groove to ${playWord} that month`;
   deckline.dataset.mode = hint || !active ? 'hint' : 'now';
   deckline.dataset.state = active ? playState : 'idle';
   // the record turns only while it's the one playing
@@ -927,6 +1108,10 @@ function paintLine() {
   const go = document.querySelector('.go'), pause = toggleable(cueKey) && playState === 'playing';
   const goWord = pause ? 'Pause' : fine ? 'Play' : 'Preview';
   if (go.textContent !== goWord) { go.dataset.mode = pause ? 'pause' : 'play'; go.innerHTML = `${icon(pause ? 'pause' : 'play')}${goWord}`; }
+  // the sleeve of whatever's playing has its record out on the wall, turning while it plays
+  const air = active ? playing.k : null;
+  document.querySelectorAll('.tile.on-air').forEach(t => { if (t.dataset.k !== air) t.classList.remove('on-air', 'whirl'); });
+  const onWall = air && document.querySelector(`.tile[data-k="${air}"]`); if (onWall) { onWall.classList.add('on-air'); onWall.classList.toggle('whirl', playState === 'playing'); }
   paintSheet();
 }
 // the month page's own Play/Pause and now-playing line, for whatever month or year-end playlist is open
@@ -942,8 +1127,10 @@ function paintSheet() {
 function setPlayState(st, quiet) {
   if (st === playState && !quiet) return;
   playState = st; paintLine(); markNow();
+  if (st === 'unknown' && !fine) nudgeDock();
   if (!quiet || st === 'idle') $('#np-sr').textContent = playing && st !== 'idle' ? say(st, playing.title) : '';
 }
+function nudgeDock() { dock.classList.remove('nudge'); void dock.offsetWidth; dock.classList.add('nudge'); setTimeout(() => dock.classList.remove('nudge'), 2300); }
 // a hand-drawn arrow from the words to the record, through the empty space between them (laptop widths)
 function drawPointer(intro) {
   const line = $('#pt-line'), head = $('#pt-head'), t = $('#hint-t'), d = $('#disc');
@@ -968,6 +1155,7 @@ function drawPointer(intro) {
   const len = line.getTotalLength(); line.style.strokeDasharray = `${len} ${len}`;
   line.animate([{strokeDashoffset: len}, {strokeDashoffset: 0}], {duration: 850, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'backwards'}).finished.then(() => { line.style.strokeDasharray = ''; }, () => {});
   head.animate([{opacity: 0}, {opacity: 1}], {duration: 180, delay: 760, fill: 'backwards'});
+  pointer.animate([{transform: 'none'}, {transform: 'translateX(7px)'}, {transform: 'none'}], {duration: 620, delay: 1150, iterations: 2, easing: 'ease-in-out'}); // then nudges at the record twice
 }
 const redraw = new ResizeObserver(() => drawPointer(false)); redraw.observe(pointer.parentElement); redraw.observe($('#hint-t')); // the words can change width (font loading, hover text), so the arrow always starts where they end
 document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => drawPointer(false));
@@ -1054,6 +1242,8 @@ function show(k, trackId) {
   openSheet();
   if (m.isComp) { if (yearOf(m.from) !== shownYear) showYear(yearOf(m.from)); } else showYear(yearOf(k), k); // the deck follows what you open
   sheet.scrollTop = 0; markNow(); paintSheet();
+  // the first month page on a phone shifts sideways once, to show it can be swiped to the next one
+  if (!fine && !reduce && !swNudged && !store.get('rot-swiped') && i >= 0 && shBody.animate) { swNudged = true; shBody.animate([{transform: 'none'}, {transform: 'translateX(-26px)', offset: .4}, {transform: 'none'}], {duration: 760, delay: 900, easing: 'cubic-bezier(.3,.7,.3,1)'}); }
   const img = sheet.querySelector('.sh-art img');
   if (img) { const on = () => setTimeout(() => img.classList.add('on'), reduce ? 0 : 700); img.addEventListener('load', on, {once: true}); img.addEventListener('error', () => img.remove(), {once: true}); if (img.complete && img.naturalWidth) on(); }
   const yb = sheet.querySelector('[data-act=play][data-src=yt]');
@@ -1077,6 +1267,7 @@ function openFromUI(k, t, from) {
       a.style.viewTransitionName = 'sleeve'; a.classList.add('still');
       const img = a.querySelector('img'); if (img && img.complete && img.naturalWidth) img.classList.add('on');
     });
+    vt.ready.catch(() => {}); // a morph the browser has to skip (the window changed size, say) just opens the page
     vt.finished.finally(() => { const a = sheet.querySelector('.sh-art'); if (a) a.style.viewTransitionName = ''; });
   } else show(k, t);
   if (!RICH) return; // the artifact host manages its own address bar
@@ -1114,7 +1305,32 @@ addEventListener('keydown', e => {
   if (e.target.closest('input') || !sheet.contains(e.target)) return;
   if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1);
 });
-function step(d) { const i = months.findIndex(x => x.key === current); const n = months[i + d]; if (i >= 0 && n) openFromUI(n.key); }
+const shBody = $('#sh-body');
+function step(d) { // flip to the month before or after, sliding the page the way it went
+  const i = months.findIndex(x => x.key === current), n = months[i + d]; if (i < 0 || !n) return;
+  openFromUI(n.key);
+  if (!reduce && shBody.animate) shBody.animate([{transform: `translateX(${d * 56}px)`, opacity: 0}, {transform: 'none', opacity: 1}], {duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)'});
+}
+// on touch screens a month page flips with a sideways swipe, like flicking through a crate
+let sw = null, swEnd = 0, swNudged = false;
+sheet.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && e.isPrimary && !e.target.closest('input')) sw = {id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, live: false}; });
+sheet.addEventListener('pointermove', e => {
+  if (!sw || e.pointerId !== sw.id) return;
+  const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+  if (!sw.live) { if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5) sw.live = true; else { if (Math.abs(dy) > 12) sw = null; return; } }
+  sw.dx = dx; const can = !$(dx < 0 ? '#sh-next' : '#sh-prev').disabled;
+  shBody.style.transform = `translateX(${(dx * (can ? .55 : .2)).toFixed(1)}px)`; shBody.style.opacity = can ? (1 - Math.min(.5, Math.abs(dx) / 640)).toFixed(3) : '';
+});
+function swipeEnd(e) {
+  if (!sw || e.pointerId !== sw.id) return;
+  const {dx, live} = sw; sw = null; if (!live) return;
+  swEnd = Date.now(); const d = dx < 0 ? 1 : -1, can = !$(d > 0 ? '#sh-next' : '#sh-prev').disabled, from = shBody.style.transform, op = shBody.style.opacity || 1;
+  shBody.style.transform = shBody.style.opacity = '';
+  if (e.type === 'pointerup' && Math.abs(dx) > 64 && can) { store.set('rot-swiped', '1'); buzz(8); step(d); return; }
+  if (!reduce && shBody.animate) shBody.animate([{transform: from, opacity: op}, {transform: 'none', opacity: 1}], {duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)'});
+}
+sheet.addEventListener('pointerup', swipeEnd); sheet.addEventListener('pointercancel', swipeEnd);
+sheet.addEventListener('click', e => { if (Date.now() - swEnd < 400) { e.preventDefault(); e.stopPropagation(); } }, true); // a swipe isn't a tap on whatever it started on
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -1126,6 +1342,7 @@ document.addEventListener('click', e => {
   else if (act === 'q') { $('#q').value = b.dataset.q; search(); }
   else if (act === 'stop') stopDock();
   else if (act === 'year') showYear(+b.dataset.y);
+  else if (act === 'surprise') surprise();
   else if (act === 'cue-play') { const c = byKey.get(cueKey); if (c && RICH) playOrToggle(c); else if (c) window.open(spList(c.spotify), '_blank', 'noopener'); }
   else if (act === 'cue-open') { if (cueKey) openFromUI(cueKey); }
   else if (act === 'sh-play' && m) playOrToggle(m);
@@ -1144,8 +1361,10 @@ document.addEventListener('click', e => {
     if (navigator.share) navigator.share({title, url}).catch(() => {});
     else Promise.resolve().then(() => navigator.clipboard.writeText(url)).then(() => done('Link copied'), () => done('Copy failed: the link is in the address bar'));
   }
+  else if (b.dataset.k && b.classList.contains('tile') && e.detail > 0 && lastPtr !== 'mouse' && !reduce) { b.classList.add('press'); setTimeout(() => { b.classList.remove('press'); openFromUI(b.dataset.k, undefined, b.querySelector('.mos')); }, 170); } // on a phone the record slides out of the sleeve first
   else if (b.dataset.k && (b.classList.contains('tile') || b.classList.contains('bar') || b.classList.contains('comp'))) openFromUI(b.dataset.k, undefined, b.querySelector('.mos, .cv, .strip'));
 });
+let lastPtr = 'mouse'; document.addEventListener('pointerdown', e => { lastPtr = e.pointerType; }, {capture: true, passive: true});
 
 const UA = navigator.userAgent;
 const onIOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

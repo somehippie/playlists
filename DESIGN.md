@@ -10,14 +10,17 @@ Each year is pressed as one record. It has twelve grooves, one per month, with J
 
 The year-end playlist is the record's centre label. A year that's still going gets a plain label with the year and "so far" until its year-end playlist exists. The month that's coming next is a dashed ring, the same dashed line the calendar uses for "Up next".
 
-Below the record, the calendar shows every month as a sleeve: newest year first, then its seasons and months, newest first. The record is for browsing and playing; the calendar is the precise view.
+Below the record, the calendar shows every month as a sleeve: newest year first, then its seasons and months, newest first. The record is for browsing and playing; the calendar is the precise view. Each sleeve holds its month's record, cut from the same cover colours: point at a sleeve (or tap it, a beat before its page opens) and the record slides out, and the record of whatever is playing stays half out on the wall, turning while it plays. The right-hand sleeve of each season lets its record out to the left, so the edge of a phone screen never cuts it off. Each season's name carries a small sun, leaf, snowflake or sprout, and Up next counts the days until the next month starts.
 
 ## Using the turntable
 
 | You do | What happens |
 |---|---|
-| Drag the arm | It follows your pointer around its pivot and settles on the nearest month. The month under the needle shows next to the record |
-| Tap a groove | The needle moves there and that month plays. Tap the groove that's playing to pause it, and again to carry on |
+| Touch or point at the record | The groove under your finger or pointer lights up in its own colours, and the record's label turns into that month: its cover, its name and how many songs it has. Next month's dashed groove says it's coming soon |
+| Slide a finger across the record | The label flips through the months' covers as you cross each groove, with a small tick on Android phones; lift to preview the month you stop on. A swipe up or down still scrolls the page |
+| Drag the arm | It follows your pointer around its pivot and settles on the nearest month. The month under the needle shows next to the record and on its label |
+| Tap a groove | The needle moves there, the groove flashes, and that month plays. Tap the groove that's playing to pause it, and again to carry on |
+| Surprise me | The record spins up, the arm sweeps across the grooves naming each month it passes, and the needle drops on a random month and plays it, switching records if it has to |
 | Tap the label | That year's year-end playlist plays |
 | Tap the arm | The month it's on plays |
 | Arrow keys on the arm | Move one month at a time. Home and End jump to the first and last month. Enter plays the month |
@@ -27,16 +30,19 @@ Below the record, the calendar shows every month as a sleeve: newest year first,
 
 ## Pointing at the record, and saying what's on it
 
-A record isn't an obvious button, so the line above the catalogue number does two jobs. While nothing is playing it says "Click a groove to play it" ("Tap" on touch screens), and on a laptop a hand-drawn arrow runs from those words through the empty space to the record. Once something plays, the same line says what's on the record: three small bars that move while music plays and stand still when it's paused, then "Now playing" or "Paused", naming the playlist when it isn't the month under the needle. Pointing at a groove changes the line to what a click will do: play that month, or pause or resume the one that's playing. On phones and small tablets the year switch sits above the record, like tabs, so the hint is right under the record and its arrow points into the grooves rather than at the year chips.
+A record isn't an obvious button, so the line above the catalogue number does two jobs. While nothing is playing it says "Click a groove to play that month" ("Tap a groove to preview that month" on touch screens), and on a laptop a hand-drawn arrow runs from those words through the empty space to the record, then nudges at it twice. On phones a smaller hand-drawn arrow under the record bobs three times. Once something plays, the same line says what's on the record: three small bars that move while music plays and stand still when it's paused, then "Now playing" or "Paused", naming the playlist when it isn't the month under the needle. Pointing at a groove changes the line to what a click will do: play that month, or pause or resume the one that's playing. On phones and small tablets the year switch sits above the record, like tabs, so the hint is right under the record and its arrow points into the grooves rather than at the year chips.
+
+The record also asks for itself. When it lands, a light runs through its grooves from the rim inward, a month at a time, ending where the needle drops, so the rings read as separate months before anyone reads a word. A record nobody has played with on that device wears a round sticker in the sticker yellow, like the hype stickers on shrink-wrapped records: "tap a groove" ("click a groove" on laptops). It peels off the first time the record is used (a groove, the arm, its keys or Surprise me) and stays off on that device; if music starts from somewhere else first, it steps aside for that visit only. The month you're pointing at shows on the record's own label, its cover with its name and size, so nothing has to cover the grooves while you look through them.
 
 | Principle | Where it comes from | What it changed here |
 |---|---|---|
-| Interactive things need visible signifiers; weak ones make people hunt | Don Norman; Nielsen Norman Group's eye-tracking studies of flat design | The arrow and the instruction, plus the ring that lights up under the pointer |
+| Interactive things need visible signifiers; weak ones make people hunt | Don Norman; Nielsen Norman Group's eye-tracking studies of flat design | The arrow and the instruction, the sticker on the record itself, and the groove that lights up under the pointer or finger |
+| Direct manipulation: show the object, answer every movement at once, keep actions easy to take back | Ben Shneiderman, 1983 | The lit groove and the label follow a finger or pointer across the record; nothing plays until you lift or click |
 | A hand-drawn arrow pointing at a target holds attention on it longest | CXL's eye-tracking study of visual cues | The arrow is hand-drawn and points straight at the grooves |
-| Instructional overlays get dismissed and cover what they explain | Nielsen Norman Group on coach marks and instructional overlays | No overlay, no dimming, nothing to close; the hint sits in the page and steps aside once you're on the record or music is playing |
+| Instructional overlays get dismissed and cover what they explain | Nielsen Norman Group on coach marks and instructional overlays | No overlay, no dimming, nothing to close; the hint sits in the page and steps aside once you're on the record or music is playing, and the sticker comes off by itself once the record has been used |
 | Feedforward: show what an action will do before you do it | Djajadiningrat and colleagues, 2002; Vermeulen and colleagues, CHI 2013 | "Click to play Oct'26", "Click to pause", and the Play button turning into Pause |
 | Visibility of system status | Jakob Nielsen's first usability heuristic | The now-playing line, a record that turns only while its own music plays, and the needle following what's playing |
-| Moving parts that start on their own stop within five seconds; motion a person starts can run while it's useful | WCAG 2.2.2 Pause, Stop, Hide | The arrow draws once in under a second; the bars and the record move only after you press play and stop when you pause |
+| Moving parts that start on their own stop within five seconds; motion a person starts can run while it's useful | WCAG 2.2.2 Pause, Stop, Hide | The arrow draws once in under a second and nudges twice, the light runs through the grooves once, the sticker lands once and the phone arrow bobs three times, all within about four seconds of the record landing; the bars and the record move only after you press play and stop when you pause |
 | Status changes are announced without moving focus | WCAG 4.1.3 Status Messages | "Now playing Nov'26" and "Paused Nov'26" are read out politely by screen readers; hover text isn't |
 | Instructions name the control instead of relying on shape or position | WCAG 1.3.3 Sensory Characteristics | The words say "groove", so they work without seeing the arrow |
 | Follow the conventions people already know | Music apps' moving bars for what's playing | The bars, which stand still when paused, as in phone music players |
@@ -45,13 +51,15 @@ Each month's page (and each year-end playlist's) has the same pair without the r
 
 On phones and tablets Spotify's player only plays 30-second previews (full songs in an embed need a desktop browser signed in to Spotify), and YouTube's player is small and full of ads, while most visitors arrive from Instagram on a phone. So touch screens get the apps first: each month's page leads with "Open in Spotify" and "Open in YouTube", and the on-site player becomes a smaller "Preview here", with "Previewing" in the line under it. On the record, the yellow button reads Preview and the hint says "Tap a groove to preview it". Laptops and desktops keep Play, with full songs on the page.
 
-On phones Spotify's player also waits for a tap inside it before it plays anything, so after three seconds the line under Preview here says "Tap play in the player below" instead of a spinner that never ends.
+On phones Spotify's player also waits for a tap inside it before it plays anything, so after three seconds the line under Preview here says "Tap play in the player below ↓" instead of a spinner that never ends, and the player bar hops twice with a yellow ring so the eye goes straight to it.
 
 Under the buttons, one row holds the same month a year earlier (and later) and Share, so they take a single line. The month still being built adds Last month first in that row, pointing to the month just finished, so there's a full playlist to listen to while this one fills up (on a phone that row wraps to two lines). Share opens the phone's or computer's own share sheet (which has Copy in it); where a browser has no share sheet, the button reads Copy link, copies it and says "Link copied". The link is the plain address of the month (…/playlists/#nov-26), so it opens the same page on any phone or computer.
 
 Tapping a song's title plays that song in the player bar, the same as its number (full songs on laptops, previews on phones). Leaving for an app is always a separate, labelled choice: Open in Spotify for the month, or the song's YouTube and song.link icons.
 
 On phones the month's cover sits beside its title instead of above it, so Open in Spotify and Open in YouTube are on screen as soon as the page opens, even with the player bar up.
+
+Month pages flip like records in a crate. On touch screens a sideways swipe goes to the month before or after (the first month page you open shifts once to show it can), and on laptops the arrow keys and the arrows in the bar do the same; either way the page slides the way it went.
 
 ## Every song, on any app
 
@@ -126,13 +134,13 @@ One family, Archivo, self-hosted in `fonts/` under the SIL Open Font License. It
 
 ## Motion
 
-There's one moment on load: the record settles, the arm swings from its rest onto the latest month, and the arrow draws itself toward the record. After that the arm moves quickly when you pick a month. The record only turns while music is playing, at 33⅓ rpm, and the light on it stays still the way it would on a real deck. Where the browser supports it, a month page grows out of the sleeve you tapped.
+There's one moment on load: the record settles, the arm swings from its rest onto the latest month, a light runs through the grooves from the rim to that month, the sticker lands on a record nobody has played yet, and the arrow draws itself toward the record (laptops) or bobs under it (phones). It's all over in about four seconds. After that, motion answers what you do: the groove under a finger or pointer lights up and the label turns into that month, the arm moves quickly when you pick a month, the groove flashes where the needle drops, the sticker peels off, Surprise me spins the record and sweeps the arm, records slide out of their sleeves, month pages slide when they flip, and on phones the player bar hops when Spotify needs a tap. The record only turns while music is playing, at 33⅓ rpm, and the light on it stays still the way it would on a real deck; the playing month's record on the wall turns with it. Where the browser supports it, a month page grows out of the sleeve you tapped.
 
-With reduced motion turned on, the record doesn't turn, the arm doesn't swing, the arrow is simply there, the playing bars stand still at different heights, and pages open without the morph.
+With reduced motion turned on, the record doesn't turn, the arm doesn't swing, no light runs through the grooves, the sticker and the arrows are simply there, Surprise me lands without spinning, records come out of their sleeves without sliding, month pages change without sliding, the player bar rings without hopping, the playing bars stand still at different heights, and pages open without the morph.
 
 ## Accessibility
 
-The arm is a slider for screen readers and keyboards, with month names as its values and a description of its keys; using the keys swaps the line above the catalogue number for a reminder of them. What's playing is announced as a status message. Focus shows as a yellow ring with a dark edge, so it's visible on the record and on the page. Everything the record does is also available from the calendar, the buttons and the links, so nothing depends on dragging.
+The arm is a slider for screen readers and keyboards, with month names as its values and a description of its keys; using the keys swaps the line above the catalogue number for a reminder of them. What's playing is announced as a status message. Focus shows as a yellow ring with a dark edge, so it's visible on the record and on the page. Everything the record does is also available from the calendar, the buttons and the links, so nothing depends on dragging. Surprise me is an ordinary button. The sticker and the month on the label are hidden from screen readers, since the instruction line and the arm's values already say the same things.
 
 ## Files
 
