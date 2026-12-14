@@ -69,7 +69,7 @@ Below the turntable, every month's sleeve stands in a black bin, newest first, w
 |---|---|
 | Scroll (laptops) | The front record tips forward out of the way and the next one comes up to the front, lifted a little, the way you'd pull a record up to look at it. One click of the mouse wheel is one record, and records settle at the front when you stop |
 | Swipe down on the records (phones) | The front record tips toward you, following your finger, and the next one comes up; a flick riffles through several. Swipe up and they stand back up. On the first record a swipe up just carries on down the page, and on the last a swipe down carries on up it. On the way down the page settles on the crate when you stop near it, and the first time it does, the front record tips toward you twice to show it can be pulled. Swipes on the crate only flip records when it's all on screen on the way down; on the way back up they scroll the page, so nobody gets stuck in it. On Android each record gives a small tick |
-| Skip the crate | Takes you straight past it to Find a song. On laptops the crate holds still while the page moves on |
+| Skip the crate | Takes you straight past it to the liner notes. On laptops the crate holds still while the page moves on |
 | Tap or click a record further back | It comes to the front. A divider's tab brings its record to the front |
 | Point at a record further back (laptops) | It lifts out of the stack and shows its name |
 | Tap or click the front record, or See the playlist | Its page opens, growing out of the sleeve where the browser can. Flip to another month on that page, close it, and the crate is on that month |
@@ -86,6 +86,10 @@ Divider cards in the record label's off-white stand behind the first record of e
 | Direct manipulation, easy to take back | Ben Shneiderman, 1983 | Scroll back and the records stand back up; nothing plays until you put one on |
 | Show where something goes | Feedforward, as above | "Put it on" says where the record is going, and the record goes there |
 | Motion from interaction can be turned off | WCAG 2.3.3 Animation from Interactions | With reduced motion the page starts on the wall; in the crate, records change without tipping and Put it on goes straight to the turntable |
+
+## Liner notes
+
+Search, songs per month and the artists on repeat fold away under one row below the crate, named for the notes on the back of a record sleeve: the page is the record player and the crate, and the facts are there for whoever wants them. It's a plain details element, so it opens with a tap, Enter or Space and tells screen readers whether it's open; the arrow on its right turns over when it opens, and the sections settle in with a short drop (not with reduced motion). Pressing / anywhere opens it and puts you in search. It starts closed on every visit.
 
 ## Every song, on any app
 
