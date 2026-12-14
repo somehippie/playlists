@@ -129,20 +129,21 @@ The note uses the app's own icon, so people see what will land on their home scr
 
 ## Colour
 
-The page stays neutral so the covers supply the colour. Vinyl is black in both themes, and so is the crate; the only colour that isn't from a cover is sticker yellow, used for the latest month and the Play and Put it on buttons. Divider cards and the price sticker on the crate are the record label's off-white.
+The page stays neutral so the covers supply the colour. There are three themes, picked with the sun, sunset and moon next to the profile links: Dusk, the violet, is where everyone starts, because it's the site's own look and covers glow on it; Light is plain white for bright rooms and people who read better on light; Dark is near black for phones with OLED screens and late nights. The pick is remembered on that device. On Dark the records and the front of the crate get a fine light rim, so black vinyl doesn't melt into a black page. Vinyl is black in every theme, and so is the crate; the only colour that isn't from a cover is sticker yellow, used for the latest month and the Play and Put it on buttons. Divider cards and the price sticker on the crate are the record label's off-white.
 
-| Token | Light | Dark | Used for |
-|---|---|---|---|
-| `--bg` | `#f5f5f2` | `#16121f` | Page: sleeve paper by day, violet at night |
-| `--ink` | `#000000` | `#f5f2fb` | Text and heavy rules |
-| `--mute` | `#5a5a60` | `#aba4bc` | Secondary text |
-| `--line` | `#d8d8d2` | `#2e2840` | Hairlines and outlines |
-| `--soft` | `#ebebe5` | `#1f1a2b` | Panels and the player bar |
-| `--chip` | `#e2e2db` | `#2a2338` | Chips and hover fills |
-| `--vinyl` | `#080808` | `#050407` | The record |
-| `--arm` | `#9d9da3` | `#8e889e` | The tonearm |
-| `--stk` | `#ffe14d` | `#ffe14d` | The sticker: latest month, Play |
-| `--label` | `#f4f3ef` | `#efedf4` | Record labels, the crate's divider cards and price sticker |
+| Token | Light | Dusk | Dark | Used for |
+|---|---|---|---|---|
+| `--bg` | `#ffffff` | `#16121f` | `#09090a` | Page: white, violet, near black |
+| `--ink` | `#000000` | `#f5f2fb` | `#f4f4f5` | Text and heavy rules |
+| `--mute` | `#5a5a60` | `#aba4bc` | `#a1a1a9` | Secondary text |
+| `--line` | `#dcdcd6` | `#2e2840` | `#26262a` | Hairlines and outlines |
+| `--soft` | `#f2f2ee` | `#1f1a2b` | `#121214` | Panels and the player bar |
+| `--chip` | `#e9e9e3` | `#2a2338` | `#1c1c1f` | Chips and hover fills |
+| `--vinyl` | `#080808` | `#050407` | `#000000` | The record and the crate |
+| `--arm` | `#9d9da3` | `#8e889e` | `#8b8b93` | The tonearm |
+| `--rim` | none | none | white at 10% | The edge of records and the crate on Dark |
+| `--stk` | `#ffe14d` | `#ffe14d` | `#ffe14d` | The sticker: latest month, Play |
+| `--label` | `#f4f3ef` | `#efedf4` | `#eeeeef` | Record labels, the crate's divider cards and price sticker |
 
 ## Type
 
