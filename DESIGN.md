@@ -63,11 +63,13 @@ Month pages flip like records in a crate. On touch screens a sideways swipe goes
 
 ## The crate
 
-Below the turntable, every month's sleeve stands in a black bin, newest first, with each year's year-end playlist at the front of that year, the way records stand in a record shop. It's drawn with CSS 3D transforms: each sleeve is a square standing on the floor of the bin, the ones further back stand a little higher and sit in a little more shadow, and each leans its own small way, so the stack looks handled rather than stamped out. The section stays on screen while you flip and lets go at either end, so the rest of the page carries on as normal.
+Below the turntable, every month's sleeve stands in a black bin, newest first, with each year's year-end playlist at the front of that year, the way records stand in a record shop. It's drawn with CSS 3D transforms: each sleeve is a square standing on the floor of the bin, the ones further back stand a little higher and sit in a little more shadow, and each leans its own small way, so the stack looks handled rather than stamped out. On laptops the section stays on screen while you scroll through it and lets go at either end. On phones the crate is one screen tall and the records follow your finger: swipe down and the front record tips toward you, the way you'd pull a record forward in a shop, and swipe up and it stands back up.
 
 | You do | What happens |
 |---|---|
-| Scroll, or swipe up | The front record tips forward out of the way and the next one comes up to the front, lifted a little, the way you'd pull a record up to look at it. Records settle at the front when you stop. On a laptop one click of the mouse wheel is one record; on Android each record gives a small tick |
+| Scroll (laptops) | The front record tips forward out of the way and the next one comes up to the front, lifted a little, the way you'd pull a record up to look at it. One click of the mouse wheel is one record, and records settle at the front when you stop |
+| Swipe down on the records (phones) | The front record tips toward you, following your finger, and the next one comes up; a flick riffles through several. Swipe up and they stand back up. On the first record a swipe up just carries on down the page, and on the last a swipe down carries on up it. On the way down the page settles on the crate when you stop near it, and the first time it does, the front record tips toward you twice to show it can be pulled. Swipes on the crate only flip records when it's all on screen on the way down; on the way back up they scroll the page, so nobody gets stuck in it. On Android each record gives a small tick |
+| Skip the crate | Takes you straight past it to Find a song. On laptops the crate holds still while the page moves on |
 | Tap or click a record further back | It comes to the front. A divider's tab brings its record to the front |
 | Point at a record further back (laptops) | It lifts out of the stack and shows its name |
 | Tap or click the front record, or See the playlist | Its page opens, growing out of the sleeve where the browser can. Flip to another month on that page, close it, and the crate is on that month |
@@ -79,7 +81,7 @@ Divider cards in the record label's off-white stand behind the first record of e
 
 | Principle | Where it comes from | What it changed here |
 |---|---|---|
-| Use the gesture people already make | Scrolling is what every visitor already does on a phone | Scrolling is flipping, so there's nothing new to learn |
+| Use the gesture people already make | Scrolling with a wheel; pulling things toward you on a touch screen | On laptops scrolling is flipping; on phones you pull the front record down toward you, and it moves with your finger rather than against it |
 | Settle on whole things | Scroll snapping, as in photo carousels | Records come to rest at the front, so there's always one record to act on |
 | Direct manipulation, easy to take back | Ben Shneiderman, 1983 | Scroll back and the records stand back up; nothing plays until you put one on |
 | Show where something goes | Feedforward, as above | "Put it on" says where the record is going, and the record goes there |
