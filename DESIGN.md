@@ -92,6 +92,17 @@ Divider cards in the record label's off-white stand behind the first record of e
 
 Search, songs per month and the artists on repeat fold away below the crate, named for the notes on the back of a record sleeve: the page is the record player and the crate, and the facts are there for whoever wants them. Closed, they're a divider card with a folder tab, like the crate's dividers, that shows a little of what's inside: a question from the data whose answer is inside ("Which artist turned up in 6 of 19 months?"), a small bar chart of every month striped with its cover colours, the totals, and Read the liner notes. The first time the card comes into view its bars bounce once like a level meter, and on laptops they bounce while you point at it. It's a plain details element, so it opens with a tap, Enter or Space and tells screen readers whether it's open; the button's arrow turns over and its label becomes Close the liner notes, and the sections settle in with a short drop. With reduced motion nothing bounces or drops. Pressing / anywhere opens it and puts you in search. It starts closed on every visit.
 
+## Around the music
+
+| Where | What it does |
+|---|---|
+| The first screen on laptops | The turntable fills it, centred, and the crate is the next screen, so each is a scene of its own |
+| Before the records arrive | The turntable shows a bare platter with its spindle and the arm at rest; the buttons and the hint wait until there's a record to play. The records start downloading while the rest of the page is still arriving |
+| The player bar | Its top edge wears the colours of what's playing, the same stripes as that month's bar in the liner notes, so the bar says which record is on |
+| The browser tab | Reads ▶ and the month (or song) while it plays, so it's easy to find among other tabs, and goes back to the site's name when it stops |
+| Under Play and See the playlist | Dig through the crate takes you down to it; once you've put a record on, it reads Back to the crate and takes you back to that record |
+| The end of the page | Asks "Got a song for next month?" in the heading type, with a button that goes to Instagram, then the credits and the date the playlists were last updated |
+
 ## Every song, on any app
 
 Spotify and YouTube stay the two playlist buttons, because they cover most listeners. Each song row then ends with two small links after its length:
@@ -149,7 +160,7 @@ The page stays neutral so the covers supply the colour. There are three themes, 
 | `--vinyl` | `#080808` | `#050407` | `#000000` | The record and the crate |
 | `--arm` | `#9d9da3` | `#8e889e` | `#8b8b93` | The tonearm |
 | `--rim` | none | none | white at 10% | The edge of records and the crate on Dark |
-| `--stk` | `#ffe14d` | `#ffe14d` | `#ffe14d` | The sticker: latest month, Play |
+| `--stk` | `#ffe14d` | `#ffe14d` | `#ffe14d` | The sticker: latest month, Play, selected text |
 | `--label` | `#f4f3ef` | `#efedf4` | `#eeeeef` | Record labels, the crate's divider cards and price sticker |
 
 ## Type
@@ -158,7 +169,7 @@ One family, Archivo, self-hosted in `fonts/` under the SIL Open Font License. It
 
 | Role | Weight | Width | Size |
 |---|---|---|---|
-| Site title | 850 | 68% | 46 to 94px |
+| Site title | 850 | 68% | 46 to 86px, so it stays on two lines on big screens |
 | Year numbers | 900 | 66% | 60 to 124px |
 | Month page titles | 900 | 66% | 64 to 132px |
 | Section headings | 850 | 70% | 34 to 60px |
@@ -168,9 +179,9 @@ One family, Archivo, self-hosted in `fonts/` under the SIL Open Font License. It
 
 ## Motion
 
-There's one moment on load: the record settles, the arm swings from its rest onto the latest month, a light runs through the grooves from the rim to that month, the sticker lands on a record nobody has played yet, and the arrow draws itself toward the record (laptops) or bobs under it (phones). It's all over in about four seconds. After that, motion answers what you do: the groove under a finger or pointer lights up and the label turns into that month, the arm moves quickly when you pick a month, the groove flashes where the needle drops, the sticker peels off, Surprise me spins the record and sweeps the arm, records slide out of their sleeves, records in the crate tip forward as you scroll and lift when you point at them, Put it on flies a record up to the turntable, month pages slide when they flip, and on phones the player bar hops when Spotify needs a tap. The record only turns while music is playing, at 33⅓ rpm, and the light on it stays still the way it would on a real deck; the playing month's record on the wall turns with it. Where the browser supports it, a month page grows out of the sleeve you tapped.
+There's one moment on load: the record settles, the arm swings from its rest onto the latest month, a light runs through the grooves from the rim to that month, the sticker lands on a record nobody has played yet, and the arrow draws itself toward the record (laptops) or bobs under it (phones). It's all over in about four seconds. After that, motion answers what you do: the groove under a finger or pointer lights up and the label turns into that month, the arm moves quickly when you pick a month, the groove flashes where the needle drops, the sticker peels off, Surprise me spins the record and sweeps the arm, records slide out of their sleeves, records in the crate tip forward as you scroll and lift when you point at them, Put it on flies a record up to the turntable, a theme you pick spreads out from its sun, sunset or moon like the light changing, buttons give a little under a finger or a click, month pages slide when they flip, and on phones the player bar hops when Spotify needs a tap. The record only turns while music is playing, at 33⅓ rpm, and the light on it stays still the way it would on a real deck; the playing month's record on the wall turns with it. Where the browser supports it, a month page grows out of the sleeve you tapped.
 
-With reduced motion turned on, the page starts on the wall rather than the crate (in the crate, records change without tipping and Put it on goes straight to the turntable), the record doesn't turn, the arm doesn't swing, no light runs through the grooves, the sticker and the arrows are simply there, Surprise me lands without spinning, records come out of their sleeves without sliding, month pages change without sliding, the player bar rings without hopping, the playing bars stand still at different heights, and pages open without the morph.
+With reduced motion turned on, the page starts on the wall rather than the crate (in the crate, records change without tipping and Put it on goes straight to the turntable), the record doesn't turn, the arm doesn't swing, no light runs through the grooves, the sticker and the arrows are simply there, Surprise me lands without spinning, records come out of their sleeves without sliding, month pages change without sliding, themes change at once, pressed buttons darken instead of giving, the player bar rings without hopping, the playing bars stand still at different heights, and pages open without the morph.
 
 ## Accessibility
 
