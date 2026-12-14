@@ -75,7 +75,7 @@ Fork the repo, replace the months in `data/playlists.json` with your playlists (
 
 ## Stats
 
-Visits are counted with GoatCounter (no cookies, nothing that identifies a visitor), using its own count.js served from this repo rather than loaded from GoatCounter. It counts page views, month pages opened, plays per month and per song, which app people leave for, how often Surprise me is used and which month it lands on, which records get put on from the crate, how often people switch to the full calendar, skip the crate or open the liner notes, app installs per platform (Android when Chrome installs it, iPhone the first time it's opened from the home screen), whether the app note was shown, tapped or dismissed, and which colours people pick. It only runs on somehippie.github.io; a copy of this repo counts nothing until you set your own account in the stats lines at the top of index.html. To leave your own visits out, open the site once with #toggle-goatcounter at the end of the address on each of your browsers.
+Visits are counted with GoatCounter (no cookies, nothing that identifies a visitor), using its own count.js served from this repo rather than loaded from GoatCounter. It counts page views, month pages opened, plays per month and per song, which app people leave for, how often Surprise me is used and which month it lands on, which records get put on from the crate, how often people switch to the full calendar, skip the crate, go back to the crate after putting a record on, or open the liner notes, app installs per platform (Android when Chrome installs it, iPhone the first time it's opened from the home screen), whether the app note was shown, tapped or dismissed, and which colours people pick. It only runs on somehippie.github.io; a copy of this repo counts nothing until you set your own account in the stats lines at the top of index.html. To leave your own visits out, open the site once with #toggle-goatcounter at the end of the address on each of your browsers.
 
 ## Versions
 
@@ -85,7 +85,7 @@ Visits are counted with GoatCounter (no cookies, nothing that identifies a visit
 | v2 | Nov 27, 2026 | Each year pressed as a record you play by its grooves |
 | v3 | Dec 6, 2026 | The app note for regulars, in place of Chrome's install pop-up |
 | v4 | Dec 13, 2026 | A record that asks to be played: the sticker, grooves that light up while the label shows each month's cover, Surprise me, records that slide out of their sleeves, and swiping between months |
-| v5 | Dec 13, 2026 | The record crate: every month standing in a bin that you flip through by scrolling, and Put it on, which flies a record up onto the turntable. Then three themes: Light, Dusk (the purple, where everyone starts) and Dark; swiping down to pull records toward you on phones, Skip the crate, and the liner notes folded into a drop-down |
+| v5 | Dec 13, 2026 | The record crate: every month standing in a bin that you flip through by scrolling, and Put it on, which flies a record up onto the turntable. Then three themes: Light, Dusk (the purple, where everyone starts) and Dark; swiping down to pull records toward you on phones, Skip the crate, the liner notes folded into a drop-down, a crate that catches a flick on the way down, and Back to the crate after Put it on |
 
 ## Notes
 
