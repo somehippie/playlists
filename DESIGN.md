@@ -10,7 +10,7 @@ Each year is pressed as one record. It has twelve grooves, one per month, with J
 
 The year-end playlist is the record's centre label. A year that's still going gets a plain label with the year and "so far" until its year-end playlist exists. The month that's coming next is a dashed ring, the same dashed line the calendar uses for "Up next".
 
-Below the record, the calendar shows every month as a sleeve: newest year first, then its seasons and months, newest first. The record is for browsing and playing; the calendar is the precise view. Each sleeve holds its month's record, cut from the same cover colours: point at a sleeve (or tap it, a beat before its page opens) and the record slides out, and the record of whatever is playing stays half out on the wall, turning while it plays. The right-hand sleeve of each season lets its record out to the left, so the edge of a phone screen never cuts it off. Each season's name carries a small sun, leaf, snowflake or sprout, and Up next counts the days until the next month starts.
+Below the record, every month stands in a crate, newest first, the way records stand in a shop's bin, and scrolling flips through them (see The crate, below). "See them all" swaps the crate for the wall: every month as a sleeve, newest year first, then its seasons and months, newest first. The record and the crate are for browsing and playing; the wall is the precise view. On the wall, each sleeve holds its month's record, cut from the same cover colours: point at a sleeve (or tap it, a beat before its page opens) and the record slides out, and the record of whatever is playing stays half out on the wall, turning while it plays. The right-hand sleeve of each season lets its record out to the left, so the edge of a phone screen never cuts it off. Each season's name carries a small sun, leaf, snowflake or sprout, and Up next counts the days until the next month starts.
 
 ## Using the turntable
 
@@ -61,6 +61,30 @@ On phones the month's cover sits beside its title instead of above it, so Open i
 
 Month pages flip like records in a crate. On touch screens a sideways swipe goes to the month before or after (the first month page you open shifts once to show it can), and on laptops the arrow keys and the arrows in the bar do the same; either way the page slides the way it went.
 
+## The crate
+
+Below the turntable, every month's sleeve stands in a black bin, newest first, with each year's year-end playlist at the front of that year, the way records stand in a record shop. It's drawn with CSS 3D transforms: each sleeve is a square standing on the floor of the bin, the ones further back stand a little higher and sit in a little more shadow, and each leans its own small way, so the stack looks handled rather than stamped out. The section stays on screen while you flip and lets go at either end, so the rest of the page carries on as normal.
+
+| You do | What happens |
+|---|---|
+| Scroll, or swipe up | The front record tips forward out of the way and the next one comes up to the front, lifted a little, the way you'd pull a record up to look at it. Records settle at the front when you stop. On a laptop one click of the mouse wheel is one record; on Android each record gives a small tick |
+| Tap or click a record further back | It comes to the front. A divider's tab brings its record to the front |
+| Point at a record further back (laptops) | It lifts out of the stack and shows its name |
+| Tap or click the front record, or See the playlist | Its page opens, growing out of the sleeve where the browser can. Flip to another month on that page, close it, and the crate is on that month |
+| Put it on | The record slides out of its sleeve and flies up onto the turntable as the page scrolls up to it; the needle drops on its groove and it plays (previews on phones). A year-end playlist lands on its year's record and plays from the label. While the front record is the one playing, the button reads Pause |
+| Arrow keys on the front record | One record at a time; Page Up and Page Down move five, Home and End go to either end. Enter opens it |
+| see them all | Swaps the crate for the wall; "go back to the crate" swaps it back. The choice is remembered on that device |
+
+Divider cards in the record label's off-white stand behind the first record of each season, their tabs above the stack with the season's icon, and the first record of each year carries a tab with the year in the big condensed numerals. The newest month wears the yellow "latest" sticker, the front of the bin carries Up next on a white price sticker, and the record that's playing peeks out of the top of its sleeve, turning while it plays, so it's easy to find in the stack. Covers load as records come near the front; until then each sleeve shows its cover's 8 by 8 colours. Long names such as Midyears 25'26 set a little smaller under the crate, so the title always fits one line and the crate never changes size as you flip.
+
+| Principle | Where it comes from | What it changed here |
+|---|---|---|
+| Use the gesture people already make | Scrolling is what every visitor already does on a phone | Scrolling is flipping, so there's nothing new to learn |
+| Settle on whole things | Scroll snapping, as in photo carousels | Records come to rest at the front, so there's always one record to act on |
+| Direct manipulation, easy to take back | Ben Shneiderman, 1983 | Scroll back and the records stand back up; nothing plays until you put one on |
+| Show where something goes | Feedforward, as above | "Put it on" says where the record is going, and the record goes there |
+| Motion from interaction can be turned off | WCAG 2.3.3 Animation from Interactions | With reduced motion the page starts on the wall; in the crate, records change without tipping and Put it on goes straight to the turntable |
+
 ## Every song, on any app
 
 Spotify and YouTube stay the two playlist buttons, because they cover most listeners. Each song row then ends with two small links after its length:
@@ -97,14 +121,15 @@ The note uses the app's own icon, so people see what will land on their home scr
 | Bandcamp | A page for every album | Every month and year-end playlist has its own link, like `#nov-26` |
 | Massimo Vignelli's Stendig calendar (1966) | A calendar as a graphic object, with huge numerals | The huge condensed year numbers |
 | Factory Records catalogue numbers | Numbers as identity | Each month's catalogue number, No. 1 onward |
-| White-label test pressings and price stickers | Record-shop vernacular | The plain label for an unfinished year, the yellow "latest" sticker |
+| White-label test pressings and price stickers | Record-shop vernacular | The plain label for an unfinished year, the yellow "latest" sticker, Up next on the crate |
+| Record shop bins | Records stand in bins, divider cards with tabs mark the sections, and you flip records toward you to see the next | The crate, flipped by scrolling, with tabs for seasons and years |
 | Radial timeline studies | Circles suit things that repeat yearly but are harder to read precisely than a line | The record is for browsing; exact comparisons stay in the grid and the bar chart |
 | Teenage Engineering hardware | Monochrome instruments with one accent colour | A black and grey deck with one yellow accent |
 | Monthly playlist culture | People treat monthly playlists as a diary and revisit the same month years later | The year-earlier and year-later links on every month |
 
 ## Colour
 
-The page stays neutral so the covers supply the colour. Vinyl is black in both themes; the only colour that isn't from a cover is sticker yellow, used for the latest month and the Play button.
+The page stays neutral so the covers supply the colour. Vinyl is black in both themes, and so is the crate; the only colour that isn't from a cover is sticker yellow, used for the latest month and the Play and Put it on buttons. Divider cards and the price sticker on the crate are the record label's off-white.
 
 | Token | Light | Dark | Used for |
 |---|---|---|---|
@@ -117,6 +142,7 @@ The page stays neutral so the covers supply the colour. Vinyl is black in both t
 | `--vinyl` | `#080808` | `#050407` | The record |
 | `--arm` | `#9d9da3` | `#8e889e` | The tonearm |
 | `--stk` | `#ffe14d` | `#ffe14d` | The sticker: latest month, Play |
+| `--label` | `#f4f3ef` | `#efedf4` | Record labels, the crate's divider cards and price sticker |
 
 ## Type
 
@@ -134,13 +160,13 @@ One family, Archivo, self-hosted in `fonts/` under the SIL Open Font License. It
 
 ## Motion
 
-There's one moment on load: the record settles, the arm swings from its rest onto the latest month, a light runs through the grooves from the rim to that month, the sticker lands on a record nobody has played yet, and the arrow draws itself toward the record (laptops) or bobs under it (phones). It's all over in about four seconds. After that, motion answers what you do: the groove under a finger or pointer lights up and the label turns into that month, the arm moves quickly when you pick a month, the groove flashes where the needle drops, the sticker peels off, Surprise me spins the record and sweeps the arm, records slide out of their sleeves, month pages slide when they flip, and on phones the player bar hops when Spotify needs a tap. The record only turns while music is playing, at 33⅓ rpm, and the light on it stays still the way it would on a real deck; the playing month's record on the wall turns with it. Where the browser supports it, a month page grows out of the sleeve you tapped.
+There's one moment on load: the record settles, the arm swings from its rest onto the latest month, a light runs through the grooves from the rim to that month, the sticker lands on a record nobody has played yet, and the arrow draws itself toward the record (laptops) or bobs under it (phones). It's all over in about four seconds. After that, motion answers what you do: the groove under a finger or pointer lights up and the label turns into that month, the arm moves quickly when you pick a month, the groove flashes where the needle drops, the sticker peels off, Surprise me spins the record and sweeps the arm, records slide out of their sleeves, records in the crate tip forward as you scroll and lift when you point at them, Put it on flies a record up to the turntable, month pages slide when they flip, and on phones the player bar hops when Spotify needs a tap. The record only turns while music is playing, at 33⅓ rpm, and the light on it stays still the way it would on a real deck; the playing month's record on the wall turns with it. Where the browser supports it, a month page grows out of the sleeve you tapped.
 
-With reduced motion turned on, the record doesn't turn, the arm doesn't swing, no light runs through the grooves, the sticker and the arrows are simply there, Surprise me lands without spinning, records come out of their sleeves without sliding, month pages change without sliding, the player bar rings without hopping, the playing bars stand still at different heights, and pages open without the morph.
+With reduced motion turned on, the page starts on the wall rather than the crate (in the crate, records change without tipping and Put it on goes straight to the turntable), the record doesn't turn, the arm doesn't swing, no light runs through the grooves, the sticker and the arrows are simply there, Surprise me lands without spinning, records come out of their sleeves without sliding, month pages change without sliding, the player bar rings without hopping, the playing bars stand still at different heights, and pages open without the morph.
 
 ## Accessibility
 
-The arm is a slider for screen readers and keyboards, with month names as its values and a description of its keys; using the keys swaps the line above the catalogue number for a reminder of them. What's playing is announced as a status message. Focus shows as a yellow ring with a dark edge, so it's visible on the record and on the page. Everything the record does is also available from the calendar, the buttons and the links, so nothing depends on dragging. Surprise me is an ordinary button. The sticker and the month on the label are hidden from screen readers, since the instruction line and the arm's values already say the same things.
+The arm is a slider for screen readers and keyboards, with month names as its values and a description of its keys; using the keys swaps the line above the catalogue number for a reminder of them. What's playing is announced as a status message. Focus shows as a yellow ring with a dark edge, so it's visible on the record and on the page. Everything the record does is also available from the calendar, the buttons and the links, so nothing depends on dragging. In the crate only the front record is in the tab order, a button named for its month and size; the arrow keys flip through the crate and each new front record is read out. The wall lists every month as a button, for anyone who'd rather see them all. Surprise me is an ordinary button. The sticker and the month on the label are hidden from screen readers, since the instruction line and the arm's values already say the same things.
 
 ## Files
 
