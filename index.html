@@ -449,6 +449,9 @@ footer{border-top:3px solid var(--ink)}
 .btn.off{border-style:dashed;border-color:var(--line);color:var(--mute);cursor:default}
 .shprev{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:12px}
 .shprev .shline{margin:0}
+/* Put it on the record: a cousin of the yellow buttons, outlined and tinted in the sticker yellow */
+.shgo.quiet.put,.btn.put{border-color:var(--stk);background:color-mix(in srgb,var(--stk) 18%,transparent)}
+:root[data-theme=light] :is(.shgo.quiet.put,.btn.put){border-color:#e8c400;background:color-mix(in srgb,var(--stk) 40%,transparent)}
 .shgo.quiet{min-height:44px;padding:0 16px 0 12px;border:1.5px solid var(--line);background:none;color:var(--ink);font-weight:650}
 .opens{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0;font-size:14px}
 .opens a{color:var(--mute);text-underline-offset:3px}
@@ -1684,9 +1687,9 @@ function buttonsFor(m) {
     (m.youtube ? `<a class="btn" href="${ytList(m.youtube)}" target="_blank" rel="noopener">${icon('yt')}Open in YouTube</a>` : `<span class="btn off">${icon('yt')}Not on YouTube yet</span>`) + `</div>`;
   if (!fine) return `<div class="btns"><a class="btn sp" href="${spList(m.spotify)}" target="_blank" rel="noopener" data-out="Spotify">${icon('sp')}Open in Spotify</a>` +
     (m.youtube ? `<a class="btn" href="${ytList(m.youtube)}" target="_blank" rel="noopener" data-out="YouTube">${icon('yt')}Open in YouTube</a>` : `<span class="btn off">${icon('yt')}Not on YouTube yet</span>`) + `</div>` +
-    `<div class="shprev"><button class="shgo quiet" type="button" data-act="sh-put">${icon('rec')}Put it on the record</button><button class="shgo quiet" type="button" data-act="sh-play" data-mode="play" aria-label="Preview ${esc(m.label)}">${icon('play')}Preview here</button>` +
+    `<div class="shprev"><button class="shgo quiet put" type="button" data-act="sh-put">${icon('rec')}Put it on the record</button><button class="shgo quiet" type="button" data-act="sh-play" data-mode="play" aria-label="Preview ${esc(m.label)}">${icon('play')}Preview here</button>` +
     `<p class="shline" data-state="idle" aria-hidden="true"><span class="eq"><i></i><i></i><i></i></span><span></span></p></div>`;
-  return `<div class="btns"><button class="shgo" type="button" data-act="sh-play" data-mode="play" aria-label="Play ${esc(m.label)}">${icon('play')}Play</button><button class="btn" type="button" data-act="sh-put">${icon('rec')}Put it on the record</button>` +
+  return `<div class="btns"><button class="shgo" type="button" data-act="sh-play" data-mode="play" aria-label="Play ${esc(m.label)}">${icon('play')}Play</button><button class="btn put" type="button" data-act="sh-put">${icon('rec')}Put it on the record</button>` +
     (m.youtube ? `<button class="btn" type="button" data-act="play" data-src="yt">${icon('yt')}Play on YouTube</button>` : `<span class="btn off">${icon('yt')}Not on YouTube yet</span>`) + `</div>` +
     `<p class="shline" data-state="idle" aria-hidden="true"><span class="eq"><i></i><i></i><i></i></span><span></span></p>` +
     `<p class="opens"><a href="${spList(m.spotify)}" target="_blank" rel="noopener" data-out="Spotify">Open in Spotify</a>${m.youtube ? `<a href="${ytList(m.youtube)}" target="_blank" rel="noopener" data-out="YouTube">Open in YouTube</a>` : ''}</p>`;
