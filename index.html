@@ -74,6 +74,7 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
+html{scrollbar-gutter:stable} /* holding the scroll for a moment never moves the page sideways */
 ::selection{background:var(--stk);color:#000}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -256,33 +257,17 @@ h1{font:850 clamp(46px,6.4vw,86px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 .cn{display:block;font:850 clamp(24px,2.4vw,32px)/1.02 var(--f);font-stretch:72%;letter-spacing:-.015em}
 .cs{display:block;margin-top:4px;color:var(--mute);font-size:14px}
 
-/* ---------- the crate: every month's sleeve standing in a bin, newest first; scrolling flips them forward ---------- */
+/* ---------- the crate: every month's sleeve standing in a bin, newest at the front; scrolling down stands them up one by one, oldest first ---------- */
 .dg{position:relative}
 .dg[hidden],.wall[hidden]{display:none}
 .dg-stage{position:sticky;top:0;height:100svh;max-width:calc(1240px + 10vw);margin:0 auto;padding:clamp(18px,3vw,40px) max(5vw,16px) var(--dock);display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 .dg-head .sub,.wall-head .sub{margin-top:8px;font-size:15px;line-height:1.4}
-/* while the crate is showing you how, "Swipe down" wears the sticker's yellow */
-.mark{margin:0 -.1em 0 -.16em;padding:.05em .1em .05em .16em;border-radius:3px;transition:background-color .3s,color .3s} /* padding and margins cancel, so the words never move */
-.mark.on{background:var(--stk);color:var(--stk-ink)}
-/* the coach: a finger presses on the front record and pulls it toward you, leaving a short trail */
-.dg-coach{position:absolute;left:calc(50% + var(--s,280px) * .12);bottom:calc(2px + var(--s,280px) * .8);z-index:3;width:46px;height:46px;margin:0 0 -23px -23px;opacity:0;pointer-events:none;will-change:transform,opacity}
-.dg-coach::before{content:"";position:absolute;left:50%;bottom:50%;width:16px;height:var(--tr,0px);margin-left:-8px;border-radius:8px 8px 0 0;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.55))}
-.dg-coach::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 0 7px rgba(255,255,255,.24),0 8px 22px rgba(0,0,0,.42)}
 .lnk{padding:0;border:0;background:none;color:var(--ink);font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .dg-scene{position:relative;overflow:hidden}
 .dg-view{position:relative;height:100%;perspective:var(--p,900px);perspective-origin:50% -10%}
-.dg-run{display:none}
 .dg-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .dg-acts .chip{gap:6px;margin:0}
 .dg-acts .chip svg{width:15px;height:15px}
-/* on phones the crate is its own scroller turned upside down: swiping down pulls the front record toward you, and at either end the swipe carries on to the page. It only takes swipes once the page has settled on it */
-.dg.touch .dg-stage{position:relative;scroll-snap-align:start}
-.dg.touch .dg-scene{overflow-x:hidden;overflow-y:hidden;overscroll-behavior-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
-.dg.touch .dg-scene::-webkit-scrollbar{display:none}
-.dg.touch .dg-scene.live{overflow-y:auto}
-.dg.touch .dg-view{position:sticky;top:0}
-.dg.touch .dg-run{display:block}
-.dg-run i{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
 .dg-bin{position:absolute;left:50%;bottom:2px;pointer-events:none;width:var(--s,280px);height:var(--s,280px);margin-left:calc(var(--s,280px) / -2);transform-style:preserve-3d}
 .dg-recs{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
 .dg-rec{position:absolute;inset:0;padding:0;border:0;background:none;pointer-events:auto;transform-origin:50% 100%;transform-style:preserve-3d;visibility:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -323,8 +308,8 @@ h1{font:850 clamp(46px,6.4vw,86px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 .dg-logo svg{display:block;width:44cqw;height:44cqw;overflow:visible}
 .dg-logo em{font:850 17cqw/.9 var(--f);font-style:normal;font-stretch:72%;letter-spacing:-.01em;white-space:nowrap}
 .lg-f{transform-box:fill-box;transform-origin:50% 100%}
-.dg-logo.on .lg-f{animation:lg-tip 2.4s cubic-bezier(.4,0,.2,1) infinite}
-@keyframes lg-tip{0%,44%,100%{transform:none}56%{transform:scale(1.1,.42)}64%{transform:scale(1.12,.36)}78%{transform:scale(.97,1.05)}88%{transform:none}}
+.dg-logo.on .lg-f{animation:lg-rise 2.4s cubic-bezier(.3,.7,.3,1) infinite}
+@keyframes lg-rise{0%,100%{transform:scale(1.12,.34)}28%{transform:scale(.97,1.06)}38%,76%{transform:none}88%{transform:scale(1.12,.34)}}
 
 .dg-info{padding:14px 0 18px;container-type:inline-size}
 .dg-crumb{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;color:var(--mute);font:600 13px/1.2 var(--f);font-stretch:118%}
@@ -622,7 +607,7 @@ footer{border-top:3px solid var(--ink)}
       <div class="dg-stage">
         <div class="dg-head">
           <h2 class="h" id="cal-h">Dig through the crate</h2>
-          <p class="sub" id="dg-tip">Scroll to flip through every month.</p>
+          <p class="sub" id="dg-tip">Scroll to flip through every month, oldest to newest.</p>
           <div class="dg-acts"><button class="chip" type="button" data-act="wall">See them all</button><button class="chip" type="button" data-act="skip"><svg aria-hidden="true"><use href="#i-down"/></svg>Skip the crate</button></div>
         </div>
         <div class="dg-scene" id="dg-scene">
@@ -633,9 +618,7 @@ footer{border-top:3px solid var(--ink)}
               <span class="dg-front"><span class="dg-note" id="dg-note" hidden></span></span>
             </div>
             <span class="dg-logo" id="dg-logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="12" y="4" width="21" height="24" rx="2" fill="currentColor" opacity=".45"/><g class="lg-f"><rect x="8" y="9" width="24" height="25" rx="2" fill="currentColor" stroke="var(--stk)" stroke-width="1.6"/><circle cx="20" cy="19.5" r="5.6" fill="var(--stk)"/><circle cx="20" cy="19.5" r="1.4" fill="currentColor"/></g><rect x="4" y="26" width="32" height="10" rx="1.6" fill="var(--stk)" stroke="currentColor" stroke-width="1.8"/></svg><em>flip through</em></span>
-            <span class="dg-coach" id="dg-coach" aria-hidden="true"></span>
           </div>
-          <div class="dg-run" id="dg-run" aria-hidden="true"></div>
         </div>
         <div class="dg-info">
           <p class="dg-crumb"><span id="dg-crumb"></span><span id="dg-count"></span></p>
@@ -1120,8 +1103,8 @@ knob.addEventListener('blur', () => { keyHint = ''; paintLine(); });
 
 // ---------- the calendar ----------
 // ---------- the crate: every month's sleeve standing in a bin, newest first; scrolling flips the front one forward ----------
-const cal = $('#cal'), dgEl = $('#dg'), dgScene = $('#dg-scene'), dgRecs = $('#dg-recs'), dgRun = $('#dg-run'), wallEl = $('#wall');
-const dg = {vt: 0, vtop: 0, coast: false, coastAt: 0, finger: false, catching: false, lockT: 0, held: false, heldAt: 0, flipped: false, coaching: false, R: [], n: 0, S: 0, step: 130, gap: 0, rise: 0, top: 0, f: 0, cur: -1, aim: null, wall: false, flying: false, from: false, seen: null, tick: 0, raf: 0, touch: false, tug: 0, tugged: false, dug: store.get('rot-dig') === '1' && !/[?&]crate-tip\b/.test(location.search), magnet: true, docked: false, dir: 0, lastY: 0};
+const cal = $('#cal'), dgEl = $('#dg'), dgScene = $('#dg-scene'), dgRecs = $('#dg-recs'), wallEl = $('#wall');
+const dg = {vt: 0, vy: 0, v: 0, y0: 0, coast: false, coastAt: 0, wheelAt: 0, catching: false, lockT: 0, flipped: false, R: [], n: 0, S: 0, step: 130, gap: 0, rise: 0, top: 0, f: 0, cur: -1, aim: null, wall: false, flying: false, from: false, seen: null, tick: 0, raf: 0, touch: false};
 dg.wall = reduce; store.del('rot-wall'); // every visit starts at the crate; See them all lasts for that visit. Reduced motion starts on the wall, where nothing moves
 function mosaicURL(m) { const c = document.createElement('canvas'); c.width = c.height = 8; const x = c.getContext('2d'); if (!x) return ''; colorsOf(m).forEach((col, i) => { x.fillStyle = col; x.fillRect(i % 8, i >> 3, 1, 1); }); try { return c.toDataURL(); } catch (e) { return ''; } }
 const jit = (s, k) => { let h = 2166136261; for (const ch of s + k) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return (h >>> 0) % 1000 / 1000 - .5; }; // each sleeve leans its own way, the same way every visit
@@ -1134,13 +1117,14 @@ function upNextText() {
   return `Up next: ${labelFor(next)}${days > 1 ? ` in ${days} days` : days === 1 ? ' tomorrow' : ''}${due.map(d => ' and ' + d).join('')}`;
 }
 function buildCrate() {
-  const R = [], last = months.at(-1).key; let ly = null, ls = null;
-  for (const m of [...months].reverse()) { // newest first; a year's year-end playlist stands at the front of that year
+  const J = [], last = months.at(-1).key; let ly = null, ls = null;
+  for (const m of months) { // the way you meet them, oldest first: each year opens with its year-end playlist, then its months in order
     const y = yearOf(m.key), c = y !== ly && comps.find(c => yearOf(c.from) === y), s = seasonName(m.key);
-    if (c) R.push({k: c.key, m: c, yr: yearLabel(y), sn: '', tab: false});
-    R.push({k: m.key, m, yr: y !== ly && !c ? yearLabel(y) : '', sn: s.split(' ')[0], tab: s !== ls, latest: m.key === last});
+    if (c) J.push({k: c.key, m: c, yr: yearLabel(y), sn: '', tab: false});
+    J.push({k: m.key, m, yr: y !== ly && !c ? yearLabel(y) : '', sn: s.split(' ')[0], tab: s !== ls, latest: m.key === last}); // a divider opens each season
     ly = y; ls = s;
   }
+  const R = J.reverse(); // index 0 stands at the front of the crate: the newest month, met last
   dg.R = R; dg.n = R.length; dg.cur = -1;
   dgRecs.innerHTML = R.map((r, i) => {
     const m = r.m, tx = r.sn === 'Fall' || r.sn === 'Spring' ? 'max(38%, calc(5% + 96px))' : '5%', u = mosaicURL(m); // alternate seasons' tabs sit clear of each other
@@ -1149,13 +1133,11 @@ function buildCrate() {
       `<span class="dg-rl">${div}<span class="dg-vin" style="--g:${m.isComp ? compGroove(m) : groove(m)};--acc:${m.tint}"><i></i></span><span class="dg-face"></span>${r.latest ? '<span class="dg-stk">latest</span>' : ''}<span class="dg-tag">${esc(m.label)}</span></span></button>`;
   }).join('');
   R.forEach((r, i) => { r.el = dgRecs.children[i]; });
-  dg.touch = !fine; dgEl.classList.toggle('touch', dg.touch); // phones: swipe down to flip; laptops: scroll the page
-  $('#dg-tip').innerHTML = dg.touch ? DG_TIP : 'Scroll to flip through every month.';
-  (dg.touch ? dgRun : $('#dg-snaps')).innerHTML = R.map(() => '<i></i>').join('');
+  dg.touch = !fine; dgEl.classList.toggle('touch', dg.touch); // phones and laptops alike: the page scroll flips the records
+  $('#dg-snaps').innerHTML = R.map(() => '<i></i>').join('');
   const note = $('#dg-note'); note.textContent = upNextText(); note.hidden = false;
-  dgSize(); dgHome(); dgLayout();
+  dgSize(); dgLayout();
 }
-const DG_TIP = '<span class="mark" id="dg-mark">Swipe down</span> on the records to flip them.';
 // the crate's sticker, every visit: it slaps on the first time it comes into view, its little record keeps tipping while it's on screen,
 // and it peels off once a record has been flipped
 const dgLogo = $('#dg-logo'), LG = 'translate(-50%,50%) '; let logoSeen = false, logoIn = false;
@@ -1170,17 +1152,14 @@ function dgLogoPeel() {
   if (reduce || !logoSeen || !dgLogo.animate) { dgLogo.classList.add('gone'); return; }
   dgLogo.animate([{transform: LG + 'rotate(10deg)', opacity: 1}, {transform: 'translate(-20%,-20%) rotate(-26deg) scale(.55)', opacity: 0}], {duration: 440, easing: 'cubic-bezier(.5,0,.75,0)'}).finished.then(() => dgLogo.classList.add('gone'), () => dgLogo.classList.add('gone'));
 }
-const dgTip = html => { $('#dg-tip').innerHTML = html; };
-function dgHome() { if (dg.touch && dg.n) dgScene.scrollTop = (dg.n - 1 - Math.max(0, dg.cur)) * dg.step; } // the crate's own scroller runs upside down: its bottom is the front of the crate
 function dgSize() {
   if (dg.wall || !dg.n) return;
   const W = dgScene.clientWidth, H = dgScene.clientHeight, wide = innerWidth > 900;
   const S = Math.max(120, Math.round(Math.min(W * (wide ? .66 : .8), wide ? 440 : 340, H * .6)));
   dg.S = S; dg.gap = S * .085; dg.rise = S * .05; dg.step = dg.touch ? 150 : 100; // a notch of the mouse wheel, or a short swipe, is one record
   dgScene.style.cssText = `--s:${S}px;--p:${Math.round(S * 3.2)}px;--fz:${Math.round(dg.gap * 1.2)}px;--depth:${Math.round(dg.gap * 11)}px`;
-  if (dg.touch) { dgEl.style.height = ''; dgRun.style.height = (dg.n - 1) * dg.step + 'px'; }
-  else dgEl.style.height = `calc(${(dg.n - 1) * dg.step}px + 100svh)`;
-  (dg.touch ? dgRun : $('#dg-snaps')).querySelectorAll('i').forEach((el, i) => { el.style.top = i * dg.step + 'px'; });
+  dgEl.style.height = `calc(${(dg.n - 1) * dg.step}px + 100svh)`; // the crate stays put while the page runs past it, one step a record
+  $('#dg-snaps').querySelectorAll('i').forEach((el, i) => { el.style.top = i * dg.step + 'px'; });
 }
 function dgCover(r) { // the real cover, once a sleeve comes near the front; the cover's colours stand in until it loads
   if (r.cv) return; r.cv = true;
@@ -1192,25 +1171,13 @@ function dgCover(r) { // the real cover, once a sleeve comes near the front; the
 function dgLayout() {
   if (dg.wall || !dg.n || dg.flying) return; // the crate holds still while a record is in the air
   const top = dgEl.getBoundingClientRect().top; dg.top = top + scrollY;
-  let raw;
-  if (dg.touch) { // on the way down the page settles on the crate when you stop near it; once you swipe off it, it lets go
-    const h = innerHeight, sr = dgScene.getBoundingClientRect();
-    if (scrollY !== dg.lastY) { dg.dir = Math.sign(scrollY - dg.lastY); dg.lastY = scrollY; }
-    if (Math.abs(top) < 3) { if (!dg.docked && dg.held && performance.now() - dg.heldAt > 1500) dgTip(DG_TIP); dg.docked = true; } // back on it after it let you go: the usual words
-    else if (dg.docked) { dg.docked = false; dg.magnet = false; if (top < 0) dgHold(); }
-    if (top > h * .6) dg.magnet = true; // above it again, so it can catch the page next time on the way down
-    else if (top < -h * .45) dg.magnet = false; // below it, it never catches the page on the way back up
-    root.classList.toggle('digging', dg.n > 1 && dg.magnet && !dg.catching && Math.abs(top) < h * .45); // snapping waits while the catch steers
-    const now = performance.now(), v = now - dg.vt < 100 ? (dg.vtop - top) / Math.max(8, now - dg.vt) : 0; dg.vtop = top; dg.vt = now; // how fast the page is moving down
-    if (dg.coast && now - dg.coastAt < 3000 && dg.magnet && !dg.catching && !reduce && top > 0 && v > .3 && top < v * 300) dgCatch(v); // coasting toward the crate, near enough to land on it
-    // swipes on the records flip them when the crate fills the screen, or is all in view on the way down; on the way back up they scroll the page
-    const live = dg.n > 1 && (dg.docked || (dg.dir >= 0 && sr.top > -2 && sr.bottom < h + 2));
-    dgScene.classList.toggle('live', live);
-    raw = dg.n - 1 - dgScene.scrollTop / dg.step;
-    if (live && !dg.tugged && !dg.dug && !reduce && dg.cur <= 0) { dg.tugged = true; setTimeout(() => dgCoach(2), 450); }
-  } else {
-    raw = (scrollY - dg.top) / dg.step;
-    root.classList.toggle('digging', dg.n > 1 && raw > -.02 && raw < dg.n - .98); // records snap to the front while you're in the crate
+  const y = scrollY, p = (y - dg.top) / dg.step, raw = dg.n - 1 - p; // scrolling down stands the next record up in front: oldest first, the newest last
+  root.classList.toggle('digging', dg.n > 1 && !dg.catching && p > -.02 && p < dg.n - .98); // records snap to the front while you're in the crate
+  const now = performance.now(), v = now - dg.vt < 100 ? (y - dg.vy) / Math.max(8, now - dg.vt) : 0; dg.v = v; dg.vy = y; dg.vt = now; // how fast the page is moving down
+  const flung = dg.touch ? dg.coast && now - dg.coastAt < 3000 : now - dg.wheelAt < 150 && v > 1.2; // a flick coasting, or a fast wheel
+  if (flung && v > .3 && !dg.catching && !reduce) { // heading for one of the crate's ends, near enough to land on it
+    const stop = [Math.round(dg.top), Math.round(dg.top + (dg.n - 1) * dg.step)].find(st => st > y + 2 && st - y < v * 300);
+    if (stop != null) dgCatch(v, stop);
   }
   const f = Math.max(0, Math.min(dg.n - 1, raw)), S = dg.S, fall = dg.touch ? 1.35 : 1.7; dg.f = f;
   for (let i = 0; i < dg.n; i++) {
@@ -1222,7 +1189,6 @@ function dgLayout() {
     let ty, tz, rx;
     if (d >= 0) { ty = -dg.rise * d - lift; tz = -dg.gap * d; rx = 1.5 + 4 * Math.min(1, d); }
     else { const t = -d; rx = 1.5 - 90 * t ** fall; tz = dg.gap * .5 * t; ty = -lift; } // tipping forward, out of the way
-    if (dg.tug && Math.abs(d) < .5) rx -= dg.tug;
     el.style.transform = `translate3d(var(--dx),${ty.toFixed(1)}px,${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateZ(calc(var(--tilt) * ${Math.min(1, Math.abs(d)).toFixed(2)}))`;
     el.style.setProperty('--shade', d > 0 ? Math.min(.6, d * .07).toFixed(3) : '0');
     const bk = d > .5; if (bk !== r.bk) { r.bk = bk; el.classList.toggle('bk', bk); }
@@ -1239,18 +1205,14 @@ function dgPick(i) {
   el.tabIndex = 0; el.removeAttribute('aria-hidden'); el.classList.add('fr');
   el.setAttribute('aria-label', `${m.label}, ${sub}. Opens its playlist; arrow keys flip through the crate`);
   $('#dg-crumb').innerHTML = m.isComp ? 'Year-end playlist' : `<span class="sn">${icon(SEASON_ICON[r.sn] || 'sun')}${esc(seasonName(m.key))}</span>`;
-  $('#dg-count').textContent = `${i + 1} of ${dg.n}`;
+  $('#dg-count').textContent = `${dg.n - i} of ${dg.n}`;
   const t = $('#dg-t'); t.textContent = m.label; t.style.setProperty('--n', Math.max(7, m.label.length)); $('#dg-s').textContent = sub; // long names get smaller so the title stays on one line and the crate keeps its size
   dgPaint();
   if (prev < 0) return;
   if (!reduce && t.animate) t.animate([{transform: 'translateY(.1em)', opacity: .3}, {transform: 'none', opacity: 1}], {duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)'});
   const now = performance.now(); if (!dg.flying && now - dg.tick > 45) { dg.tick = now; buzz(3); } // a small tick per record on phones that can
-  if (!dg.flipped) { dg.flipped = true; dgLogoPeel(); } // dug in: the sticker peels off, and on phones the coach and the hold are done with
-  if (dg.touch) {
-    if (!dg.dug) { dg.dug = true; store.set('rot-dig', '1'); }
-    if ($('#dg-mark.on')) dgTip(DG_TIP);
-  }
-  if (had) { el.focus({preventScroll: true}); $('#dg-sr').textContent = `${m.label}, ${sub}, ${i + 1} of ${dg.n}`; }
+  if (!dg.flipped) { dg.flipped = true; dgLogoPeel(); } // dug in: the sticker peels off
+  if (had) { el.focus({preventScroll: true}); $('#dg-sr').textContent = `${m.label}, ${sub}, ${dg.n - i} of ${dg.n}`; }
 }
 function dgPaint() { // Put it on turns into Pause while the record at the front is the one playing
   const r = dg.R[dg.cur], b = $('.dg-put'); if (!r || !b) return;
@@ -1260,20 +1222,21 @@ function dgPaint() { // Put it on turns into Pause while the record at the front
 }
 function dgGo(i, instant) {
   if (!dg.n) return; i = Math.max(0, Math.min(dg.n - 1, i)); const how = instant || reduce ? 'auto' : 'smooth';
-  if (!dg.touch) { scrollTo({top: dg.top + i * dg.step, behavior: how}); return; }
-  dgScene.scrollTo({top: (dg.n - 1 - i) * dg.step, behavior: how});
-  if (Math.abs(dgEl.getBoundingClientRect().top) > 3) dgEl.scrollIntoView({block: 'start', behavior: how}); // and settle the page on the crate
+  scrollTo({top: dgAt(i), behavior: how});
 }
-// Phones: on the way down a flick lands on the crate. Once the page is coasting toward it and near enough, the coasting is taken over:
-// the page carries on at the speed it was going and slows to a stop exactly on the crate. Dragging past with a finger down, or coming back up, it lets you by.
-function dgCatch(v) {
-  dg.catching = true; root.classList.remove('digging'); dgLock(2600); // the browser's own snap would jump the page there
-  const y0 = scrollY, dist = Math.round(dg.top) - y0, T = Math.min(900, Math.max(160, 2 * dist / v)), t0 = performance.now(); // starts at the speed it was going
+const dgAt = i => Math.round(dg.top + (dg.n - 1 - i) * dg.step); // where the page shows record i at the front
+// The crate can't be scrolled past by accident. A flick (or a fast wheel) heading down lands at the crate's start, its first record, and the
+// next one lands at its end, the newest; the one after that carries on. The page carries on at the speed it was going and slows to a stop
+// exactly there, then stays still until a finger lands (or the wheel goes quiet), so a long fling can't carry on afterwards.
+// Dragging, slow scrolling and coming back up go straight through, flipping records as they go.
+function dgCatch(v, stop) {
+  dg.catching = true; root.classList.remove('digging'); dgLock(dg.touch ? 2600 : 400); // the browser's own snap would jump the page there
+  const y0 = scrollY, dist = stop - y0, T = Math.min(900, Math.max(160, 2 * dist / v)), t0 = performance.now(); // starts at the speed it was going
   const step = () => {
     if (!dg.catching) return;
-    const now = performance.now(), t = Math.min(1, (now - t0) / T), stop = Math.round(dg.top);
+    const now = performance.now(), t = Math.min(1, (now - t0) / T);
     if (scrollY > stop + 2 && now - t0 > 260) { dg.catching = false; dgUnlock(); return; } // still coasting on past it (some phones): let it go
-    // the browser keeps coasting for a few frames after the lock; that only helps it along, never past the crate
+    // the browser keeps coasting for a few frames after the lock; that only helps it along, never past the stop
     const y = Math.min(stop, Math.max(Math.round(scrollY), Math.round(y0 + dist * (1 - (1 - t) ** 2)))); if (Math.abs(scrollY - y) > .5) scrollTo(0, y);
     if (t < 1) dg.catchRaf = requestAnimationFrame(step); else { if (Math.abs(scrollY - stop) > .5) scrollTo(0, stop); dg.catching = false; } // and the page stays still until a finger lands
   };
@@ -1281,48 +1244,39 @@ function dgCatch(v) {
 }
 function dgLock(ms) { root.style.overflow = 'hidden'; clearTimeout(dg.lockT); dg.lockT = setTimeout(dgUnlock, ms); } // takes the momentum out of the page
 function dgUnlock() { clearTimeout(dg.lockT); if (root.style.overflow) root.style.overflow = ''; }
-function dgCatchEnd() { dg.catching = false; cancelAnimationFrame(dg.catchRaf); cancelAnimationFrame(dg.holdRaf); dgUnlock(); }
-addEventListener('touchstart', () => { dg.finger = true; dg.coast = dg.moved = false; dgCatchEnd(); dgCoachStop(); }, {passive: true}); // a finger on the glass takes over
-addEventListener('touchmove', () => { dg.moved = true; }, {passive: true});
-['touchend', 'touchcancel'].forEach(t => addEventListener(t, e => { if (!e.touches.length) { dg.finger = false; dg.coast = dg.moved; dg.coastAt = performance.now(); dg.moved = false; } }, {passive: true})); // a tap is not a flick
-// Heading on down past the crate without having flipped a record, the first time in a visit: it holds you once. The page stops under the
-// finger and settles back on the crate, the records hop in the bin, the coach shows the swipe again, and the next swipe goes on by.
-function dgHold() {
-  if (dg.held || dg.flipped || dg.flying || dg.catching || reduce || !(dg.finger || dg.coast) || dgEl.getBoundingClientRect().top < -innerHeight * .4) return;
-  dg.held = true; dg.heldAt = performance.now(); dgLock(1800); stat('crate hold', 'Held at the crate on the way past');
-  const y1 = Math.round(dg.top), t0 = performance.now(); let tl = t0;
-  const step = now => { // eases back from wherever the page is, so the last frames of the swipe still in flight don't fight it
-    const k = 1 - Math.exp(-(now - tl) / 55); tl = now; const d = scrollY - y1;
-    if (Math.abs(d) < .8 || now - t0 > 900) { scrollTo(0, y1); return; }
-    scrollTo(0, y1 + d * (1 - k)); dg.holdRaf = requestAnimationFrame(step);
+// A flick that the finger itself carried over one of the crate's ends (just over its start, or past its last record) lands on that end too:
+// the page eases back to it from wherever the coasting takes it, the way a list bounces back at its end.
+function dgSettle(stop) {
+  dg.catching = true; root.classList.remove('digging'); dgLock(2600);
+  const t0 = performance.now(); let tl = t0;
+  const step = now => {
+    if (!dg.catching) return;
+    const k = 1 - Math.exp(-(now - tl) / 70), d = scrollY - stop; tl = now;
+    if (Math.abs(d) < .8 || now - t0 > 900) { scrollTo(0, stop); dg.catching = false; return; }
+    scrollTo(0, stop + d * (1 - k)); dg.catchRaf = requestAnimationFrame(step);
   };
-  dg.holdRaf = requestAnimationFrame(step);
-  dgTip('<span class="mark on" id="dg-mark">Swipe down</span> to dig, or up again to move on.');
-  dgRecs.animate?.([{transform: 'none'}, {transform: 'translateY(-6%)', offset: .32}, {transform: 'translateY(1.5%)', offset: .68}, {transform: 'none'}], {duration: 520, easing: 'ease-out'}); // the records hop in the bin
-  buzz([10, 60, 10]); setTimeout(() => dgCoach(1), 420);
+  dg.catchRaf = requestAnimationFrame(step);
 }
-function dgCoach(pulls) { // a finger presses on the front record and pulls it toward you; it gives way the moment you touch or start flipping
-  if (reduce || !dg.touch || dg.wall || dg.f > .02 || dg.coaching) return;
-  const c = $('#dg-coach'), D = dg.S * .3, ease = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
-  $('#dg-mark')?.classList.add('on'); dg.coaching = true;
-  tween(1300 * pulls, t => {
-    if (!dg.coaching) return;
-    if (dg.f > .02) { dgCoachStop(); return; }
-    const k = Math.min(pulls - 1, Math.floor(t * pulls)), u = t * pulls - k, amp = k ? .75 : 1;
-    let y = 0, o = 0, sc = 1, tug = 0;
-    if (u < .12) { o = u / .12; sc = 1.25 - .25 * o; } // presses down
-    else if (u < .66) { const p = ease((u - .12) / .54); y = D * p * amp; o = 1; tug = 24 * p * amp; } // pulls the record toward you
-    else if (u < .82) { const q = (u - .66) / .16; y = D * amp; o = 1 - q; tug = amp * (24 * (1 - q) - 5 * Math.sin(Math.PI * q)); } // lets go; it springs back past upright
-    c.style.opacity = o.toFixed(3); c.style.transform = `translateY(${y.toFixed(1)}px) scale(${sc.toFixed(3)})`; c.style.setProperty('--tr', `${y.toFixed(1)}px`);
-    dg.tug = tug; dgLayout();
-  }, () => { if (dg.coaching) dgCoachStop(); });
-}
-function dgCoachStop() { if (!dg.coaching) return; dg.coaching = false; dg.tug = 0; const c = $('#dg-coach'); if (c) c.style.opacity = 0; dgLayout(); }
+function dgCatchEnd() { dg.catching = false; cancelAnimationFrame(dg.catchRaf); dgUnlock(); }
+addEventListener('touchstart', () => { dg.coast = dg.moved = false; dg.y0 = scrollY; dgCatchEnd(); }, {passive: true}); // a finger on the glass takes over
+addEventListener('touchmove', () => { dg.moved = true; }, {passive: true});
+['touchend', 'touchcancel'].forEach(t => addEventListener(t, e => {
+  if (e.touches.length) return;
+  const now = performance.now(), v = now - dg.vt < 100 ? dg.v : 0; dg.coast = dg.moved; dg.coastAt = now; // a tap is not a flick
+  if (dg.moved && v > .3 && dg.n && !dg.wall && !dg.flying && !dg.catching && !reduce) {
+    const y = scrollY, s = Math.round(dg.top), e = Math.round(dg.top + (dg.n - 1) * dg.step);
+    const end = [[e, dg.step * 1.5], [s, dg.step * .6]].find(([st, most]) => dg.y0 < st - 2 && y > st + 2 && y - st <= most);
+    if (end) dgSettle(end[0]);
+  }
+  dg.moved = false;
+}, {passive: true}));
+addEventListener('wheel', () => { dg.wheelAt = performance.now(); if (root.style.overflow && !dg.touch) { clearTimeout(dg.lockT); dg.lockT = setTimeout(dgUnlock, 220); } }, {passive: true}); // a laptop's catch lets go once the wheel (and a trackpad's glide) goes quiet
+['mousedown', 'keydown'].forEach(t => addEventListener(t, () => { if (!dg.touch && root.style.overflow) dgCatchEnd(); }, {passive: true}));
 function dgSkip() { // past the crate to what's below it
   const next = cal.nextElementSibling; if (!next) return;
   stat('skip the crate', 'Skipped the crate');
   const how = reduce ? 'auto' : 'smooth', go = () => scrollTo({top: Math.round(next.getBoundingClientRect().top + scrollY), behavior: how});
-  if (!dg.touch && !dg.wall && dg.n) { // the crate holds still: inside its run the page jumps to where the crate lets go, which looks the same, then glides on
+  if (!dg.wall && dg.n) { // the crate holds still: inside its run the page jumps to where the crate lets go, which looks the same, then glides on
     dg.flying = true; root.classList.remove('digging');
     if (scrollY >= dg.top) scrollTo(0, dg.top + (dg.n - 1) * dg.step);
     let done = false; const end = () => { if (done) return; done = true; dg.flying = false; dgLayout(); };
@@ -1334,8 +1288,8 @@ function dgOpen(i) { const r = dg.R[i]; if (!r) return; dg.from = true; openFrom
 function dgTap(i) { if (i === dg.cur) dgOpen(i); else dgGo(i); } // the front record opens; one further back comes to the front
 dgRecs.addEventListener('keydown', e => {
   if (!e.target.closest('.dg-rec')) return;
-  const by = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1, PageDown: 5, PageUp: -5}[e.key];
-  if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); dgGo(e.key === 'Home' ? 0 : dg.n - 1); return; }
+  const by = {ArrowDown: -1, ArrowRight: -1, ArrowUp: 1, ArrowLeft: 1, PageDown: -5, PageUp: 5}[e.key]; // the same way as the scroll: on toward the newest
+  if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); dgGo(e.key === 'Home' ? dg.n - 1 : 0); return; }
   if (by === undefined) return;
   e.preventDefault(); dg.aim = Math.max(0, Math.min(dg.n - 1, (dg.aim ?? dg.cur) + by)); dgGo(dg.aim); // quick presses add up
 });
@@ -1360,7 +1314,7 @@ function dgPut() { // the record slides out of its sleeve and flies up onto the 
   const vin = r.el.querySelector('.dg-vin'); vin.classList.add('out');
   setTimeout(() => {
     const a = vin.getBoundingClientRect(), disc = $('#disc'), w = disc.getBoundingClientRect().width;
-    if (!dg.touch && scrollY > dg.top) scrollTo(0, dg.top); // the crate looks the same anywhere along its run, so the trip up starts from its top
+    if (scrollY > dg.top) scrollTo(0, dg.top); // the crate looks the same anywhere along its run, so the trip up starts from its top
     const y0 = scrollY, y1 = target();
     vin.style.transition = 'none'; vin.classList.remove('out'); void vin.offsetWidth; vin.style.transition = '';
     const fly = document.createElement('div'); fly.className = 'dg-fly'; fly.setAttribute('aria-hidden', 'true');
@@ -1387,9 +1341,8 @@ function showBack() { $('#back-t').textContent = 'Back to the crate'; } // under
 function dgBack() { // back down to the record that was put on
   if (!dg.n) return; stat(dg.back == null ? 'dig through the crate' : 'back to the crate', dg.back == null ? 'Went down to the crate' : 'Went back to the crate');
   if (dg.wall) setWall(false); // from the wall, the crate comes back first
-  const i = dg.back ?? Math.max(0, dg.cur), how = reduce ? 'auto' : 'smooth';
-  if (dg.touch) { dgScene.scrollTo({top: (dg.n - 1 - i) * dg.step, behavior: 'auto'}); dgEl.scrollIntoView({block: 'start', behavior: how}); }
-  else scrollTo({top: dg.top + i * dg.step, behavior: how}); // on a laptop the crate riffles back to it
+  const i = dg.back ?? dg.n - 1, how = reduce ? 'auto' : 'smooth';
+  scrollTo({top: dgAt(i), behavior: how}); // the crate riffles up to it
   let done = false; const end = () => { if (done) return; done = true; const fr = dg.R[dg.cur]; if (fr) fr.el.focus({preventScroll: true}); }; // keys pick up where they left off
   if (how === 'auto') requestAnimationFrame(end); else { setTimeout(() => addEventListener('scrollend', end, {once: true}), 80); setTimeout(end, 1600); }
 }
@@ -1398,13 +1351,13 @@ function setWall(on, user) {
   cal.setAttribute('aria-labelledby', on ? 'wall-h' : 'cal-h');
   if (on) root.classList.remove('digging');
   if (user) stat('see them all', on ? 'Switched to the wall' : 'Back to the crate');
-  if (!on && dg.n) { dgSize(); dgHome(); dgLayout(); }
+  if (!on && dg.n) { dgSize(); dgLayout(); }
   if (user) { cal.scrollIntoView({block: 'start'}); (on ? $('#wall-h') : $('#cal-h')).focus({preventScroll: true}); }
 }
 $('#cal-h').tabIndex = -1; $('#wall-h').tabIndex = -1;
 setWall(dg.wall);
 const dgSoon = () => { if (!dg.raf) dg.raf = requestAnimationFrame(() => { dg.raf = 0; dgLayout(); }); };
-addEventListener('scroll', dgSoon, {passive: true}); dgScene.addEventListener('scroll', dgSoon, {passive: true});
+addEventListener('scroll', dgSoon, {passive: true});
 new ResizeObserver(() => { if (!dg.wall && dg.n) { dgSize(); dgLayout(); } }).observe(dgScene); // the crate fits its space; a record is always the same distance down the page
 
 function tileHTML(k, last) {
