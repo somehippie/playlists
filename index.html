@@ -288,12 +288,13 @@ h1{font:850 clamp(46px,6.4vw,86px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 /* each sleeve holds its record, cut from the cover's colours: it peeks out and turns while it plays, and slides out when it's put on */
 .dg-vin{position:absolute;left:6.5%;top:6.5%;width:87%;aspect-ratio:1;border-radius:50%;transform:translateZ(-1px);visibility:hidden;transition:transform .32s cubic-bezier(.3,.7,.3,1)}
 .dg-rec.on-air .dg-vin{visibility:inherit} /* inherit, never visible: a record the crate has hidden hides its disc too. Behind the front it stays in its sleeve */
-.dg-rec.on-air.fr .dg-vin{transform:translateZ(-1px) translateY(-10%)} /* at the front it peeks out just a little, low enough to leave the records behind it and their titles in view */
+.dg-rec.on-air.fr .dg-vin{transform:translateZ(-1px) translateY(-13%)} /* at the front it peeks out just a little, low enough to leave the records behind it and their titles in view */
 .dg-rec.on-air.whirl .dg-vin i{animation:turn 1.8s linear infinite}
 .dg-vin.out,.dg-rec.on-air.fr .dg-vin.out{visibility:inherit;transform:translateZ(-1px) translateY(-64%)}
 /* every record you've flipped past shows its title along its top edge, in the label off-white of the season tabs; the front record's title is the big one below */
-.dg-lbl{position:absolute;bottom:100%;left:41%;display:flex;align-items:center;height:max(14px,calc(var(--s) * .054));padding:1px .55em 0;border-radius:5px 5px 0 0;background:var(--label);color:#000;font:800 max(10px,calc(var(--s) * .039))/1 var(--f);font-stretch:80%;letter-spacing:.01em;white-space:nowrap;transform:translateZ(-1px);opacity:0;transition:opacity .2s;pointer-events:none} /* an index tab above the sleeve; dgTabs() places it clear of the tabs that could cover it */
-.dg-rec.bk .dg-lbl{opacity:1}
+.dg-lbl{position:absolute;bottom:100%;left:41%;display:flex;align-items:center;height:max(14px,calc(var(--s) * .054));padding:1px .55em 0;border-radius:5px 5px 0 0;background:var(--label);color:#000;font:800 max(10px,calc(var(--s) * .037))/1 var(--f);font-stretch:78%;letter-spacing:.01em;white-space:nowrap;transform:translateZ(-.5px);opacity:0;transition:opacity .2s,transform .32s cubic-bezier(.3,.7,.3,1);pointer-events:none} /* an index tab above the sleeve, in front of its spinning record; dgTabs() places it clear of the tabs that could cover it */
+.dg-rec.fr.on-air+.dg-rec .dg-lbl{transform:translateY(calc(var(--s) * -.048)) translateZ(-.5px)} /* the title just behind a playing front record steps up, clear of its record */
+.dg-rec:is(.fr,.bk) .dg-lbl{opacity:1}
 .dg-tag{position:absolute;left:50%;bottom:100%;margin-bottom:8px;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--bg);font:700 13px/1.2 var(--f);font-stretch:90%;white-space:nowrap;transform:translateX(-50%) translateZ(4px);opacity:0;transition:opacity .15s;pointer-events:none}
 @media (hover:hover){.dg-rec.bk:hover .dg-rl{transform:translateY(-11%)}.dg-rec.bk:hover .dg-tag{opacity:1}.dg-rec.fr:hover .dg-rl{transform:translateY(-3%)}}
 /* the bin is black like the deck */
@@ -537,6 +538,7 @@ footer{border-top:3px solid var(--ink)}
   <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
   <symbol id="i-apps" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></g></symbol>
+  <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 6.4A5.6 5.6 0 0 1 17.6 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".55"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.4" cy="8.4" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="15.6" cy="15.6" r="1.6" fill="currentColor"/></symbol>
@@ -1169,18 +1171,28 @@ function dgSize() {
   $('#dg-snaps').querySelectorAll('i').forEach((el, i) => { el.style.top = i * dg.step + 'px'; });
   dgTabs();
 }
-// Each title tab goes where nothing in front of it covers it: the records stand far enough apart that neighbouring titles never overlap,
-// so only the season and year tabs on the two records in front can reach it. Titles step left and right of the middle as the crate goes back.
+// Each title tab goes where nothing covers it: clear of the season and year tabs on its own record (at the front its divider stays down
+// beside it) and on the two in front, and of the title just in front, which shares its row while that record is lifted at the front.
+// Only neighbours constrain each other, so one pass down the crate finds the arrangement with no collisions, keeping the titles
+// stepping left and right of the middle where there's room.
 function dgTabs() {
-  const W = dg.S; if (!W || !dg.R.length) return;
-  const dx = dg.R.map(r => jit(r.m.key, 'x') * .03 * W), gap = Math.max(6, W * .03); // each sleeve sits a little off centre; perspective shifts tabs a few pixels more
+  const W = dg.S, n = dg.R.length; if (!W || !n) return;
+  const dx = dg.R.map(r => jit(r.m.key, 'x') * .03 * W), gap = Math.max(4, W * .015); // each sleeve sits a little off centre
   const tabs = dg.R.map((r, j) => [...r.el.querySelectorAll('.dg-div b')].map(b => [b.offsetLeft + dx[j], b.offsetLeft + b.offsetWidth + dx[j]]));
-  dg.R.forEach((r, i) => {
-    const t = r.el.querySelector('.dg-lbl'); if (!t) return;
-    const w = t.offsetWidth, near = [1, 2].flatMap(k => tabs[i - k] || []);
-    const spots = (i % 2 ? [.59, .41, .77, .23] : [.41, .59, .23, .77]).concat([.5, .68, .32, .86, .14]).map(f => Math.round(Math.max(2, Math.min(W - w - 2, W * f - w / 2))));
-    t.style.left = (spots.find(L => near.every(([a, b]) => L + dx[i] + w + gap <= a || L + dx[i] >= b + gap)) ?? spots[0]) + 'px';
+  const lbl = dg.R.map(r => r.el.querySelector('.dg-lbl')), w = lbl.map(t => t ? t.offsetWidth : 0);
+  const apart = ([a, b], [c, d]) => b + gap <= c || a >= d + gap, span = (i, L) => [L + dx[i], L + dx[i] + w[i]];
+  const spots = w.map(wi => { const o = []; for (let f = .02; f < .99; f += .02) { const L = Math.round(Math.max(2, Math.min(W - wi - 2, W * f - wi / 2))); if (!o.some(s => s.L === L)) o.push({L, f}); } return o; });
+  const cost = [], from = [];
+  spots.forEach((o, i) => {
+    cost[i] = o.map(s => { let c = Math.abs(s.f - (i % 2 ? .59 : .41)); for (const k of [0, 1, 2]) for (const t of tabs[i - k] || []) if (!apart(span(i, s.L), t)) c += 100; return c; });
+    from[i] = o.map(() => -1);
+    if (i) o.forEach((s, j) => {
+      let best = Infinity;
+      spots[i - 1].forEach((p, q) => { const c = cost[i - 1][q] + (apart(span(i, s.L), span(i - 1, p.L)) ? 0 : 100); if (c < best) { best = c; from[i][j] = q; } });
+      cost[i][j] += best;
+    });
   });
+  for (let i = n - 1, j = cost[n - 1].indexOf(Math.min(...cost[n - 1])); i >= 0 && j >= 0; j = from[i][j], i--) if (lbl[i]) lbl[i].style.left = spots[i][j].L + 'px';
 }
 document.fonts?.ready.then(() => dgTabs()); // titles measure true once Archivo is in
 function dgCover(r) { // the real cover, once a sleeve comes near the front; the cover's colours stand in until it loads
@@ -1322,45 +1334,59 @@ function dgPut() { // the record slides out of its sleeve and flies up onto the 
   if (dg.flying || dg.cur < 0) return;
   const r = dg.R[dg.cur], m = r.m;
   if (toggleable(m.key) && playState === 'playing') { playOrToggle(m); return; }
+  if (reduce || !document.body.animate) { putOn(m, null, dg.cur); return; }
+  dg.flying = true; root.classList.remove('digging');
+  const vin = r.el.querySelector('.dg-vin'); vin.classList.add('out');
+  setTimeout(() => {
+    const a = vin.getBoundingClientRect();
+    if (scrollY > dg.top) scrollTo(0, dg.top); // the crate looks the same anywhere along its run, so the trip up starts from its top
+    vin.style.transition = 'none'; vin.classList.remove('out'); void vin.offsetWidth; vin.style.transition = '';
+    putOn(m, a, dg.cur);
+  }, 320);
+}
+// "Put it on the record" on a month's page: the page closes and the record flies from its cover up onto the turntable
+function shPut() {
+  const m = find(current); if (!m || dg.flying) return;
+  const art = sheet.querySelector('.sh-art'), a = art && art.getBoundingClientRect(), i = dg.R.findIndex(r => r.k === m.key);
+  const pops = RICH && pushed && bySlug.has(decodeURIComponent(location.hash.slice(1)).toLowerCase());
+  dg.from = false; // the trip goes up to the turntable, not back into the crate
+  const go = () => toggleable(m.key) && playState === 'playing' ? (scrollTo({top: deckTop(), behavior: reduce ? 'auto' : 'smooth'}), i >= 0 && (dg.back = i), showBack()) : putOn(m, a, i);
+  closeSheet();
+  pops ? addEventListener('popstate', () => setTimeout(go, 0), {once: true}) : go(); // going back in history restores the scroll first
+}
+const deckTop = () => { // the turntable and what's playing, with its buttons, above the player, which appears as it plays
+  const rs = [plat, $('#crate'), $('.cue')].map(e => e.getBoundingClientRect()), a = Math.min(...rs.map(r => r.top)) + scrollY, b = Math.max(...rs.map(r => r.bottom)) + scrollY;
+  const h = innerHeight - (dock.hidden ? 130 : dock.offsetHeight + (innerWidth < 600 ? 0 : 24));
+  return Math.max(0, Math.round(b - a + 32 <= h ? a - (h - (b - a)) / 2 : b + 16 - h));
+};
+function putOn(m, a, i) { // a record flies from the box a (a sleeve, or a page's cover) up onto the turntable, which plays it; i is its place in the crate
   touched(); stat('put it on', `Put ${m.label} on the turntable`);
-  const y = m.isComp ? yearOf(m.from) : yearOf(m.key); dg.back = dg.cur; showBack();
+  const y = m.isComp ? yearOf(m.from) : yearOf(m.key); if (i >= 0) dg.back = i; showBack();
   const land = () => {
     const go = () => { if (!m.isComp) { cue(m.key); flash(m.key); } buzz([10, 40, 16]); readShow(m.key); readOff(1600); RICH ? playOrToggle(m) : openFromUI(m.key); };
     if (y !== shownYear) { showYear(y, m.isComp ? undefined : m.key); setTimeout(go, 240); } else go();
   };
-  const target = () => { // the turntable and what's playing, with its buttons, above the player, which appears as it plays
-    const rs = [plat, $('#crate'), $('.cue')].map(e => e.getBoundingClientRect()), a = Math.min(...rs.map(r => r.top)) + scrollY, b = Math.max(...rs.map(r => r.bottom)) + scrollY;
-    const h = innerHeight - (dock.hidden ? 130 : dock.offsetHeight + (innerWidth < 600 ? 0 : 24));
-    return Math.max(0, Math.round(b - a + 32 <= h ? a - (h - (b - a)) / 2 : b + 16 - h));
-  };
-  if (reduce || !document.body.animate) { scrollTo({top: target(), behavior: 'auto'}); land(); return; }
+  if (reduce || !document.body.animate || !a) { dg.flying = false; scrollTo({top: deckTop(), behavior: 'auto'}); dgLayout(); land(); return; }
   dg.flying = true; root.classList.remove('digging');
-  const vin = r.el.querySelector('.dg-vin'); vin.classList.add('out');
-  setTimeout(() => {
-    const a = vin.getBoundingClientRect(), disc = $('#disc'), w = disc.getBoundingClientRect().width;
-    if (scrollY > dg.top) scrollTo(0, dg.top); // the crate looks the same anywhere along its run, so the trip up starts from its top
-    const y0 = scrollY, y1 = target();
-    vin.style.transition = 'none'; vin.classList.remove('out'); void vin.offsetWidth; vin.style.transition = '';
-    const fly = document.createElement('div'); fly.className = 'dg-fly'; fly.setAttribute('aria-hidden', 'true');
-    fly.innerHTML = `<i style="--g:${m.isComp ? compGroove(m) : groove(m)};--acc:${m.tint}"></i>`;
-    fly.style.width = fly.style.height = w + 'px'; document.body.append(fly);
-    let stop = false; const halt = () => { stop = true; };
-    addEventListener('wheel', halt, {passive: true}); addEventListener('touchstart', halt, {passive: true});
-    const ax = a.left + a.width / 2, ay = a.top + a.height / 2, s0 = a.width / w;
-    tween(1050, t => {
-      const e = easeIO(t);
-      if (!stop) scrollTo(0, y0 + (y1 - y0) * e);
-      const b = disc.getBoundingClientRect(), bx = b.left + b.width / 2, by = b.top + b.height / 2; // aim at the platter wherever it is now
-      const x = ax + (bx - ax) * e, yv = ay + (by - ay) * e - Math.sin(Math.PI * t) * innerHeight * .1, sc = s0 + (1 - s0) * e;
-      fly.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${(yv - w / 2).toFixed(1)}px) scale(${sc.toFixed(4)}) rotate(${(-320 * (1 - e)).toFixed(1)}deg)`;
-    }, () => {
-      removeEventListener('wheel', halt); removeEventListener('touchstart', halt);
-      dg.flying = false; dgLayout(); land();
-      fly.animate([{opacity: 1, transform: fly.style.transform}, {opacity: 0, transform: fly.style.transform + ' scale(.985)'}], {duration: 280, delay: 140, easing: 'ease-out', fill: 'forwards'}).finished.then(() => fly.remove(), () => fly.remove());
-    });
-  }, 320);
+  const disc = $('#disc'), w = disc.getBoundingClientRect().width, y0 = scrollY, y1 = deckTop();
+  const fly = document.createElement('div'); fly.className = 'dg-fly'; fly.setAttribute('aria-hidden', 'true');
+  fly.innerHTML = `<i style="--g:${m.isComp ? compGroove(m) : groove(m)};--acc:${m.tint}"></i>`;
+  fly.style.width = fly.style.height = w + 'px'; document.body.append(fly);
+  let stop = false; const halt = () => { stop = true; };
+  addEventListener('wheel', halt, {passive: true}); addEventListener('touchstart', halt, {passive: true});
+  const ax = a.left + a.width / 2, ay = a.top + a.height / 2, s0 = a.width / w;
+  tween(1050, t => {
+    const e = easeIO(t);
+    if (!stop) scrollTo(0, y0 + (y1 - y0) * e);
+    const b = disc.getBoundingClientRect(), bx = b.left + b.width / 2, by = b.top + b.height / 2; // aim at the platter wherever it is now
+    const x = ax + (bx - ax) * e, yv = ay + (by - ay) * e - Math.sin(Math.PI * t) * innerHeight * .1, sc = s0 + (1 - s0) * e;
+    fly.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${(yv - w / 2).toFixed(1)}px) scale(${sc.toFixed(4)}) rotate(${(-320 * (1 - e)).toFixed(1)}deg)`;
+  }, () => {
+    removeEventListener('wheel', halt); removeEventListener('touchstart', halt);
+    dg.flying = false; dgLayout(); land();
+    fly.animate([{opacity: 1, transform: fly.style.transform}, {opacity: 0, transform: fly.style.transform + ' scale(.985)'}], {duration: 280, delay: 140, easing: 'ease-out', fill: 'forwards'}).finished.then(() => fly.remove(), () => fly.remove());
+  });
 }
-const backEl = $('#back-crate');
 function showBack() { $('#back-t').textContent = 'Back to the crate'; } // under what's playing: down to the crate, and once you've put a record on, back to it
 function dgBack() { // back down to the record that was put on
   if (!dg.n) return; stat(dg.back == null ? 'dig through the crate' : 'back to the crate', dg.back == null ? 'Went down to the crate' : 'Went back to the crate');
@@ -1589,7 +1615,7 @@ function paintLine() {
 }
 // the month page's own Play/Pause and now-playing line, for whatever month or year-end playlist is open
 function paintSheet() {
-  const b = sheet.querySelector('.shgo'), line = sheet.querySelector('.shline'); if (!b || !line) return;
+  const b = sheet.querySelector('[data-act=sh-play]'), line = sheet.querySelector('.shline'); if (!b || !line) return;
   const here = !!playing && playState !== 'idle' && playing.k === current, pause = here && toggleable(current) && playState === 'playing';
   const word = pause ? 'Pause' : fine ? 'Play' : 'Preview here';
   if (b.textContent !== word) { b.dataset.mode = pause ? 'pause' : 'play'; b.innerHTML = `${icon(pause ? 'pause' : 'play')}${word}`; }
@@ -1658,9 +1684,9 @@ function buttonsFor(m) {
     (m.youtube ? `<a class="btn" href="${ytList(m.youtube)}" target="_blank" rel="noopener">${icon('yt')}Open in YouTube</a>` : `<span class="btn off">${icon('yt')}Not on YouTube yet</span>`) + `</div>`;
   if (!fine) return `<div class="btns"><a class="btn sp" href="${spList(m.spotify)}" target="_blank" rel="noopener" data-out="Spotify">${icon('sp')}Open in Spotify</a>` +
     (m.youtube ? `<a class="btn" href="${ytList(m.youtube)}" target="_blank" rel="noopener" data-out="YouTube">${icon('yt')}Open in YouTube</a>` : `<span class="btn off">${icon('yt')}Not on YouTube yet</span>`) + `</div>` +
-    `<div class="shprev"><button class="shgo quiet" type="button" data-act="sh-play" data-mode="play" aria-label="Preview ${esc(m.label)}">${icon('play')}Preview here</button>` +
+    `<div class="shprev"><button class="shgo quiet" type="button" data-act="sh-put">${icon('rec')}Put it on the record</button><button class="shgo quiet" type="button" data-act="sh-play" data-mode="play" aria-label="Preview ${esc(m.label)}">${icon('play')}Preview here</button>` +
     `<p class="shline" data-state="idle" aria-hidden="true"><span class="eq"><i></i><i></i><i></i></span><span></span></p></div>`;
-  return `<div class="btns"><button class="shgo" type="button" data-act="sh-play" data-mode="play" aria-label="Play ${esc(m.label)}">${icon('play')}Play</button>` +
+  return `<div class="btns"><button class="shgo" type="button" data-act="sh-play" data-mode="play" aria-label="Play ${esc(m.label)}">${icon('play')}Play</button><button class="btn" type="button" data-act="sh-put">${icon('rec')}Put it on the record</button>` +
     (m.youtube ? `<button class="btn" type="button" data-act="play" data-src="yt">${icon('yt')}Play on YouTube</button>` : `<span class="btn off">${icon('yt')}Not on YouTube yet</span>`) + `</div>` +
     `<p class="shline" data-state="idle" aria-hidden="true"><span class="eq"><i></i><i></i><i></i></span><span></span></p>` +
     `<p class="opens"><a href="${spList(m.spotify)}" target="_blank" rel="noopener" data-out="Spotify">Open in Spotify</a>${m.youtube ? `<a href="${ytList(m.youtube)}" target="_blank" rel="noopener" data-out="YouTube">Open in YouTube</a>` : ''}</p>`;
@@ -1823,6 +1849,7 @@ document.addEventListener('click', e => {
   else if (act === 'year') showYear(+b.dataset.y);
   else if (act === 'surprise') surprise();
   else if (act === 'put') dgPut();
+  else if (act === 'sh-put') shPut();
   else if (act === 'dg-open') dgOpen(dg.cur);
   else if (act === 'wall') setWall(!dg.wall, true);
   else if (act === 'skip') dgSkip();
