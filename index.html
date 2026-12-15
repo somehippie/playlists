@@ -280,16 +280,20 @@ h1{font:850 clamp(46px,6.4vw,86px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 .dg-face::before{content:"";position:absolute;inset:7%;z-index:1;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.1),0 0 0 1px rgba(0,0,0,.07)}
 .dg-face::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(162deg,rgba(255,255,255,.24),rgba(255,255,255,.04) 30%,rgba(255,255,255,0) 46%),rgba(0,0,0,var(--shade,0))}
 /* a divider card stands behind the first record of each season, its tab above the sleeves; years get their own tab */
-.dg-div{position:absolute;left:0;right:0;bottom:0;height:106%;transform:translateZ(-2px);border-radius:2px;background:var(--label)}
+.dg-div{position:absolute;left:0;right:0;bottom:0;height:106%;transform:translateY(var(--lift,0px)) translateZ(-2px);border-radius:2px;background:var(--label)}
 .dg-div b{position:absolute;bottom:100%;left:var(--tx,5%);display:flex;align-items:center;gap:5px;height:max(24px,calc(var(--s) * .095));padding:1px 10px 0;border-radius:7px 7px 0 0;background:var(--label);color:#000;font:800 13px/1 var(--f);font-stretch:82%;white-space:nowrap}
 .dg-div b svg{width:14px;height:14px;flex:none}
 .dg-div b.y{left:auto;right:5%;padding:2px 9px 0;font:900 max(19px,calc(var(--s) * .08))/1 var(--f);font-stretch:66%;letter-spacing:-.01em}
 .dg-stk{position:absolute;right:-4%;top:-5%;display:grid;place-items:center;width:27%;aspect-ratio:1;border-radius:50%;background:var(--stk);color:var(--stk-ink);font:800 max(13px,calc(var(--s) * .055))/1 var(--f);font-stretch:85%;transform:translateZ(1px) rotate(12deg)}
 /* each sleeve holds its record, cut from the cover's colours: it peeks out and turns while it plays, and slides out when it's put on */
 .dg-vin{position:absolute;left:6.5%;top:6.5%;width:87%;aspect-ratio:1;border-radius:50%;transform:translateZ(-1px);visibility:hidden;transition:transform .32s cubic-bezier(.3,.7,.3,1)}
-.dg-rec.on-air .dg-vin{visibility:visible;transform:translateZ(-1px) translateY(-30%)}
+.dg-rec.on-air .dg-vin{visibility:inherit} /* inherit, never visible: a record the crate has hidden hides its disc too. Behind the front it stays in its sleeve */
+.dg-rec.on-air.fr .dg-vin{transform:translateZ(-1px) translateY(-10%)} /* at the front it peeks out just a little, low enough to leave the records behind it and their titles in view */
 .dg-rec.on-air.whirl .dg-vin i{animation:turn 1.8s linear infinite}
-.dg-vin.out{visibility:visible;transform:translateZ(-1px) translateY(-64%)}
+.dg-vin.out,.dg-rec.on-air.fr .dg-vin.out{visibility:inherit;transform:translateZ(-1px) translateY(-64%)}
+/* every record you've flipped past shows its title along its top edge, in the label off-white of the season tabs; the front record's title is the big one below */
+.dg-lbl{position:absolute;bottom:100%;left:41%;display:flex;align-items:center;height:max(14px,calc(var(--s) * .054));padding:1px .55em 0;border-radius:5px 5px 0 0;background:var(--label);color:#000;font:800 max(10px,calc(var(--s) * .039))/1 var(--f);font-stretch:80%;letter-spacing:.01em;white-space:nowrap;transform:translateZ(-1px);opacity:0;transition:opacity .2s;pointer-events:none} /* an index tab above the sleeve; dgTabs() places it clear of the tabs that could cover it */
+.dg-rec.bk .dg-lbl{opacity:1}
 .dg-tag{position:absolute;left:50%;bottom:100%;margin-bottom:8px;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--bg);font:700 13px/1.2 var(--f);font-stretch:90%;white-space:nowrap;transform:translateX(-50%) translateZ(4px);opacity:0;transition:opacity .15s;pointer-events:none}
 @media (hover:hover){.dg-rec.bk:hover .dg-rl{transform:translateY(-11%)}.dg-rec.bk:hover .dg-tag{opacity:1}.dg-rec.fr:hover .dg-rl{transform:translateY(-3%)}}
 /* the bin is black like the deck */
@@ -303,7 +307,9 @@ h1{font:850 clamp(46px,6.4vw,86px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 .dg-note{position:absolute;left:6%;top:28%;max-width:88%;padding:4px 9px 5px;border-radius:2px;background:var(--label);color:#000;font:700 max(11px,calc(var(--s) * .042))/1.15 var(--f);font-stretch:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:rotate(-2deg)}
 .dg-fly{position:fixed;left:0;top:0;z-index:44;border-radius:50%;pointer-events:none;will-change:transform}
 /* the crate's own sticker, slapped across its lip like the one on the record: a little crate whose front record tips toward you, again and again, until you flip one yourself */
-.dg-logo{position:absolute;left:calc(50% + var(--s,280px) * .39);bottom:calc(var(--s,280px) * .16 + 2px);z-index:2;display:grid;place-content:center;justify-items:center;gap:3cqw;width:clamp(70px,calc(var(--s,280px) * .26),112px);aspect-ratio:1;border-radius:50%;background:var(--stk);color:var(--stk-ink);container-type:inline-size;transform:translate(-50%,50%) rotate(10deg);box-shadow:0 2px 0 rgba(0,0,0,.22);pointer-events:none} /* above the 3D bin, not in it, so no record can cover it */
+.dg-logo{position:absolute;left:calc(50% + var(--s,280px) * .39);bottom:calc(var(--s,280px) * .16 + 2px);z-index:2;display:grid;place-content:center;justify-items:center;gap:3cqw;width:clamp(70px,calc(var(--s,280px) * .26),112px);aspect-ratio:1;border-radius:50%;background:var(--stk);color:var(--stk-ink);container-type:inline-size;transform:translate(-50%,50%) rotate(10deg);box-shadow:0 2px 0 rgba(0,0,0,.22);border:0;padding:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent} /* above the 3D bin, not in it, so no record can cover it; a button that does what it says */
+.dg-logo:active{transform:translate(-50%,50%) rotate(10deg) scale(.93)}
+.dg-logo:focus-visible{border-radius:50%}
 .dg-logo.gone{visibility:hidden}
 .dg-logo svg{display:block;width:44cqw;height:44cqw;overflow:visible}
 .dg-logo em{font:850 17cqw/.9 var(--f);font-style:normal;font-stretch:72%;letter-spacing:-.01em;white-space:nowrap}
@@ -617,7 +623,7 @@ footer{border-top:3px solid var(--ink)}
               <div class="dg-recs" id="dg-recs"></div>
               <span class="dg-front"><span class="dg-note" id="dg-note" hidden></span></span>
             </div>
-            <span class="dg-logo" id="dg-logo" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="12" y="4" width="21" height="24" rx="2" fill="currentColor" opacity=".45"/><g class="lg-f"><rect x="8" y="9" width="24" height="25" rx="2" fill="currentColor" stroke="var(--stk)" stroke-width="1.6"/><circle cx="20" cy="19.5" r="5.6" fill="var(--stk)"/><circle cx="20" cy="19.5" r="1.4" fill="currentColor"/></g><rect x="4" y="26" width="32" height="10" rx="1.6" fill="var(--stk)" stroke="currentColor" stroke-width="1.8"/></svg><em>flip through</em></span>
+            <button class="dg-logo" id="dg-logo" type="button" aria-label="Flip through: stand up the next month"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="4" width="21" height="24" rx="2" fill="currentColor" opacity=".45"/><g class="lg-f"><rect x="8" y="9" width="24" height="25" rx="2" fill="currentColor" stroke="var(--stk)" stroke-width="1.6"/><circle cx="20" cy="19.5" r="5.6" fill="var(--stk)"/><circle cx="20" cy="19.5" r="1.4" fill="currentColor"/></g><rect x="4" y="26" width="32" height="10" rx="1.6" fill="var(--stk)" stroke="currentColor" stroke-width="1.8"/></svg><em>flip through</em></button>
           </div>
         </div>
         <div class="dg-info">
@@ -1130,7 +1136,7 @@ function buildCrate() {
     const m = r.m, tx = r.sn === 'Fall' || r.sn === 'Spring' ? 'max(38%, calc(5% + 96px))' : '5%', u = mosaicURL(m); // alternate seasons' tabs sit clear of each other
     const div = r.tab || r.yr ? `<span class="dg-div" style="--tx:${tx}">${r.tab ? `<b>${icon(SEASON_ICON[r.sn] || 'sun')}${r.sn}</b>` : ''}${r.yr ? `<b class="y">${r.yr}</b>` : ''}</span>` : '';
     return `<button class="dg-rec" type="button" data-i="${i}" data-k="${m.key}" tabindex="-1" aria-hidden="true" style="${u ? `--mos:url('${u}');` : ''}--dx:${(jit(m.key, 'x') * 3).toFixed(2)}%;--tilt:${(jit(m.key, 't') * 1.4).toFixed(2)}deg">` +
-      `<span class="dg-rl">${div}<span class="dg-vin" style="--g:${m.isComp ? compGroove(m) : groove(m)};--acc:${m.tint}"><i></i></span><span class="dg-face"></span>${r.latest ? '<span class="dg-stk">latest</span>' : ''}<span class="dg-tag">${esc(m.label)}</span></span></button>`;
+      `<span class="dg-rl">${div}<span class="dg-vin" style="--g:${m.isComp ? compGroove(m) : groove(m)};--acc:${m.tint}"><i></i></span><span class="dg-face"></span><span class="dg-lbl">${esc(m.label)}</span>${r.latest ? '<span class="dg-stk">latest</span>' : ''}<span class="dg-tag">${esc(m.label)}</span></span></button>`;
   }).join('');
   R.forEach((r, i) => { r.el = dgRecs.children[i]; });
   dg.touch = !fine; dgEl.classList.toggle('touch', dg.touch); // phones and laptops alike: the page scroll flips the records
@@ -1147,6 +1153,7 @@ if (window.IntersectionObserver) new IntersectionObserver(es => {
   if (logoSeen && !logoIn && !dg.flipped) { logoIn = true; if (!reduce && dgLogo.animate) dgLogo.animate([{transform: LG + 'rotate(38deg) scale(1.6)', opacity: 0}, {transform: LG + 'rotate(6deg) scale(.94)', opacity: 1, offset: .72}, {transform: LG + 'rotate(10deg)', opacity: 1}], {duration: 460, easing: 'cubic-bezier(.2,.8,.3,1)'}); }
   dgLogoPaint();
 }, {threshold: .6}).observe(dgLogo);
+dgLogo.addEventListener('click', () => { if (!dg.wall && dg.n) dgGo((dg.cur < 0 ? dg.n - 1 : dg.cur) - 1); }); // tapping the sticker stands up the next month, the way a scroll does
 function dgLogoPeel() {
   dgLogoPaint(); if (dgLogo.classList.contains('gone')) return;
   if (reduce || !logoSeen || !dgLogo.animate) { dgLogo.classList.add('gone'); return; }
@@ -1156,11 +1163,26 @@ function dgSize() {
   if (dg.wall || !dg.n) return;
   const W = dgScene.clientWidth, H = dgScene.clientHeight, wide = innerWidth > 900;
   const S = Math.max(120, Math.round(Math.min(W * (wide ? .66 : .8), wide ? 440 : 340, H * .6)));
-  dg.S = S; dg.gap = S * .085; dg.rise = S * .05; dg.step = dg.touch ? 150 : 100; // a notch of the mouse wheel, or a short swipe, is one record
+  dg.S = S; dg.gap = S * .085; dg.rise = S * .06; dg.step = dg.touch ? 150 : 100; // a notch of the mouse wheel, or a short swipe, is one record
   dgScene.style.cssText = `--s:${S}px;--p:${Math.round(S * 3.2)}px;--fz:${Math.round(dg.gap * 1.2)}px;--depth:${Math.round(dg.gap * 11)}px`;
   dgEl.style.height = `calc(${(dg.n - 1) * dg.step}px + 100svh)`; // the crate stays put while the page runs past it, one step a record
   $('#dg-snaps').querySelectorAll('i').forEach((el, i) => { el.style.top = i * dg.step + 'px'; });
+  dgTabs();
 }
+// Each title tab goes where nothing in front of it covers it: the records stand far enough apart that neighbouring titles never overlap,
+// so only the season and year tabs on the two records in front can reach it. Titles step left and right of the middle as the crate goes back.
+function dgTabs() {
+  const W = dg.S; if (!W || !dg.R.length) return;
+  const dx = dg.R.map(r => jit(r.m.key, 'x') * .03 * W), gap = Math.max(6, W * .03); // each sleeve sits a little off centre; perspective shifts tabs a few pixels more
+  const tabs = dg.R.map((r, j) => [...r.el.querySelectorAll('.dg-div b')].map(b => [b.offsetLeft + dx[j], b.offsetLeft + b.offsetWidth + dx[j]]));
+  dg.R.forEach((r, i) => {
+    const t = r.el.querySelector('.dg-lbl'); if (!t) return;
+    const w = t.offsetWidth, near = [1, 2].flatMap(k => tabs[i - k] || []);
+    const spots = (i % 2 ? [.59, .41, .77, .23] : [.41, .59, .23, .77]).concat([.5, .68, .32, .86, .14]).map(f => Math.round(Math.max(2, Math.min(W - w - 2, W * f - w / 2))));
+    t.style.left = (spots.find(L => near.every(([a, b]) => L + dx[i] + w + gap <= a || L + dx[i] >= b + gap)) ?? spots[0]) + 'px';
+  });
+}
+document.fonts?.ready.then(() => dgTabs()); // titles measure true once Archivo is in
 function dgCover(r) { // the real cover, once a sleeve comes near the front; the cover's colours stand in until it loads
   if (r.cv) return; r.cv = true;
   const u = r.m.isComp ? coverOf(r.m) : coverUrl(r.m); if (!u) return;
@@ -1173,19 +1195,21 @@ function dgLayout() {
   const top = dgEl.getBoundingClientRect().top; dg.top = top + scrollY;
   const y = scrollY, p = (y - dg.top) / dg.step, raw = dg.n - 1 - p; // scrolling down stands the next record up in front: oldest first, the newest last
   root.classList.toggle('digging', dg.n > 1 && !dg.catching && p > -.02 && p < dg.n - .98); // records snap to the front while you're in the crate
-  const now = performance.now(), v = now - dg.vt < 100 ? (y - dg.vy) / Math.max(8, now - dg.vt) : 0; dg.v = v; dg.vy = y; dg.vt = now; // how fast the page is moving down
+  const now = performance.now(), py = dg.vy, v = now - dg.vt < 100 ? (y - py) / Math.max(8, now - dg.vt) : 0; dg.v = v; dg.vy = y; dg.vt = now; // how fast the page is moving down
   const flung = dg.touch ? dg.coast && now - dg.coastAt < 3000 : now - dg.wheelAt < 150 && v > 1.2; // a flick coasting, or a fast wheel
   if (flung && v > .3 && !dg.catching && !reduce) { // heading for one of the crate's ends, near enough to land on it
-    const stop = [Math.round(dg.top), Math.round(dg.top + (dg.n - 1) * dg.step)].find(st => st > y + 2 && st - y < v * 300);
-    if (stop != null) dgCatch(v, stop);
+    const over = dgOver(y, dg.touch ? dg.y0 : py); // went over one since the finger landed (laptops: since the last frame): back onto it
+    if (over != null) dgSettle(over);
+    else { const stop = [Math.round(dg.top), Math.round(dg.top + (dg.n - 1) * dg.step)].find(st => st > y + 2 && st - y < v * 300); if (stop != null) dgCatch(v, stop); }
   }
   const f = Math.max(0, Math.min(dg.n - 1, raw)), S = dg.S, fall = dg.touch ? 1.35 : 1.7; dg.f = f;
   for (let i = 0; i < dg.n; i++) {
     const r = dg.R[i], el = r.el, d0 = i - f, d = reduce ? Math.round(d0) : d0;
-    const vis = d > -1 && d < 10.5;
+    const vis = d > -1 && d < 9.5;
     if (vis !== r.vis) { r.vis = vis; el.style.visibility = vis ? 'visible' : 'hidden'; }
     if (!vis) continue;
     const lift = S * .07 * Math.max(0, 1 - Math.abs(d)) ** 2; // the front record is pulled up a little, the way you'd look at it
+    if (Math.abs(lift - (r.lift || 0)) > .05) { r.lift = lift; el.style.setProperty('--lift', lift.toFixed(1) + 'px'); } // its divider stays down, so only the tab shows over the title behind
     let ty, tz, rx;
     if (d >= 0) { ty = -dg.rise * d - lift; tz = -dg.gap * d; rx = 1.5 + 4 * Math.min(1, d); }
     else { const t = -d; rx = 1.5 - 90 * t ** fall; tz = dg.gap * .5 * t; ty = -lift; } // tipping forward, out of the way
@@ -1244,30 +1268,30 @@ function dgCatch(v, stop) {
 }
 function dgLock(ms) { root.style.overflow = 'hidden'; clearTimeout(dg.lockT); dg.lockT = setTimeout(dgUnlock, ms); } // takes the momentum out of the page
 function dgUnlock() { clearTimeout(dg.lockT); if (root.style.overflow) root.style.overflow = ''; }
-// A flick that the finger itself carried over one of the crate's ends (just over its start, or past its last record) lands on that end too:
+// A flick that went over one of the crate's ends, carried by the finger (just over its start, or past its last record) or between two frames, lands on that end too:
 // the page eases back to it from wherever the coasting takes it, the way a list bounces back at its end.
 function dgSettle(stop) {
-  dg.catching = true; root.classList.remove('digging'); dgLock(2600);
+  dg.catching = true; root.classList.remove('digging'); dgLock(dg.touch ? 2600 : 400);
   const t0 = performance.now(); let tl = t0;
   const step = now => {
     if (!dg.catching) return;
     const k = 1 - Math.exp(-(now - tl) / 70), d = scrollY - stop; tl = now;
     if (Math.abs(d) < .8 || now - t0 > 900) { scrollTo(0, stop); dg.catching = false; return; }
-    scrollTo(0, stop + d * (1 - k)); dg.catchRaf = requestAnimationFrame(step);
+    scrollTo(0, stop + Math.trunc(d * (1 - k))); dg.catchRaf = requestAnimationFrame(step); // whole pixels toward the stop, so it can't hover a pixel short
   };
   dg.catchRaf = requestAnimationFrame(step);
 }
+const dgOver = (y, from) => { // the crate's end (or start) that the page went over on its way from `from` to y, if it's near enough to land back on
+  const s = Math.round(dg.top), e = Math.round(dg.top + (dg.n - 1) * dg.step);
+  return [[e, dg.step * 2.5], [s, dg.step]].find(([st, most]) => from < st - 2 && y > st + 2 && y - st <= most)?.[0];
+};
 function dgCatchEnd() { dg.catching = false; cancelAnimationFrame(dg.catchRaf); dgUnlock(); }
 addEventListener('touchstart', () => { dg.coast = dg.moved = false; dg.y0 = scrollY; dgCatchEnd(); }, {passive: true}); // a finger on the glass takes over
 addEventListener('touchmove', () => { dg.moved = true; }, {passive: true});
 ['touchend', 'touchcancel'].forEach(t => addEventListener(t, e => {
   if (e.touches.length) return;
   const now = performance.now(), v = now - dg.vt < 100 ? dg.v : 0; dg.coast = dg.moved; dg.coastAt = now; // a tap is not a flick
-  if (dg.moved && v > .3 && dg.n && !dg.wall && !dg.flying && !dg.catching && !reduce) {
-    const y = scrollY, s = Math.round(dg.top), e = Math.round(dg.top + (dg.n - 1) * dg.step);
-    const end = [[e, dg.step * 1.5], [s, dg.step * .6]].find(([st, most]) => dg.y0 < st - 2 && y > st + 2 && y - st <= most);
-    if (end) dgSettle(end[0]);
-  }
+  if (dg.moved && v > .3 && dg.n && !dg.wall && !dg.flying && !dg.catching && !reduce) { const over = dgOver(scrollY, dg.y0); if (over != null) dgSettle(over); }
   dg.moved = false;
 }, {passive: true}));
 addEventListener('wheel', () => { dg.wheelAt = performance.now(); if (root.style.overflow && !dg.touch) { clearTimeout(dg.lockT); dg.lockT = setTimeout(dgUnlock, 220); } }, {passive: true}); // a laptop's catch lets go once the wheel (and a trackpad's glide) goes quiet
