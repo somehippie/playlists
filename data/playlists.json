@@ -1,7 +1,7 @@
 {
   "title": "Monthly Rotation - Music Calendar",
   "owner": "somehippie",
-  "updated": "2026-12-15",
+  "updated": "2026-12-20",
   "yearStarts": 6,
   "links": {"spotify": "https://open.spotify.com/user/1256915147", "youtube": "https://www.youtube.com/@sk8rhippie/playlists", "instagram": "https://www.instagram.com/somehippie/"},
   "compilations": [
@@ -627,7 +627,7 @@
         ["4Cg7gdUrduGCuS0hyGe6m3", "when you tell me", ["trndytrndy"], 135],
         ["5hp9Guyy5ruomDkJymon5y", "Think Of Me", ["Mssingno"], 186],
         ["6nTbnNCUyS4oTMkk9yFiEN", "4EVA", ["LUV HRTS"], 141],
-        ["25qQsazVVtluBXKJd6jcRD", "WHAT I KNOW", ["tripperbeats"], 145],
+        ["25qQsazVVtluBXKJd6jcRD", "WHAT I KNOW", ["tripperbeats music"], 145],
         ["3nHjEuNtJ0fmAD2EljdKlz", "Dancing In The Leaves", ["What So Not", "Buunshin", "Lucy Lucy"], 123],
         ["7btM3tsClpCfKhOXjRqrXe", "Make It To Monday", ["Creach"], 171],
         ["10XP7lj2bTw1rUq3jD0Z3E", "Take a Look - Sxnctuary Remix", ["Uilou", "Sxnctuary"], 196],
@@ -1162,10 +1162,17 @@
       "name": "Dec'26",
       "spotify": "18GzHaIDmi6tnDBu1p4jQo",
       "youtube": "PLNS3aEIOwl3c",
-      "cover": "https://mosaic.scdn.co/640/ab67616d00001e02a03eda9a6bddcd74a605bfc4ab67616d00001e02e1108a4abb822c713fe13a51ab67616d00001e02e4deeb47789b1366a98ff9a4ab67616d00001e02f2395fbbb6115f69f67b6784",
-      "rgb": [109, 64, 130],
-      "pixels": "e3a6e3d99fe4ca9be2cc9be00f0e0e221e1b1513120d0c0ce6a9e5af7db6be98e1a995e21511105140384b3f392f2a26b698e49b87cc8970b39691e11712114b39322c211e2a23206d8ae16f8be19290e1938edf0e0d0d271c1814110f141313110c0a1817141b17140e0b0b5755666664767c798e615f71291911281a1321110f24150f716f857e7d937f7f977d7b914b301d4a2619572e1d1408067c7a92666577707086827f953524162e20173f2c1f17110d575463595560635f6b4a4750",
+      "cover": "https://mosaic.scdn.co/640/ab67616d00001e0208cdafd988bd04d9b14159d3ab67616d00001e022868c4713a3912fd476b42f1ab67616d00001e02656001849b39dfee31b8d855ab67616d00001e02c418220159462cdd7cfeb9a1",
+      "rgb": [0, 90, 105],
+      "pixels": "191f1f4452523f4d4e171d1e24202d7a766f5551566663683a45456483876f8b8e3b494a706d73908d897a787a817f83222d2f77989c7f9b9e2c3a3b9a989a9b999c878489939196131a1a5a7378677f831a22236460675f5c625b575d726e724a5a7256818f6a97925e8e8b6656564d454347413e655556215252518f7e699a835c9f835a4b4c52505646454a5749494f683e9ba771babb80aeaa59847065584e4e53494887756b7f7b41b2a76cdcd199dacb7c998c82a9978bad9b90c4b7a6",
       "tracks": [
+        ["2yXyz4NLTZx9CLdXfLTp5E", "I Will Not Bow", ["Breaking Benjamin"], 217],
+        ["2md2i5QvelRFnafpnd6LOg", "Meant to Live", ["Switchfoot"], 201],
+        ["4eAwB5pnKFTmsgc3zWoYO0", "Fake It", ["Seether"], 194],
+        ["6ZOBP3NvffbU4SZcrnt1k6", "Kryptonite", ["3 Doors Down"], 234],
+        ["1PJRDeZSoZk7gtisdTYfLi", "Crawling In The Dark", ["Hoobastank"], 175],
+        ["2TW7jZ2yL2e2obokNOc8Nq", "The Heart and the Shape", ["36 Crazyfists"], 191],
+        ["0faXHILILebCGnJBPU6KJJ", "The Diary of Jane - Single Version", ["Breaking Benjamin"], 201],
         ["0zpRVASJdPslaWjVB4JHmW", "Yeah Glo! x Charlie Brown Christmas", ["Drayyix"], 97],
         ["6FRta72jdYpBpLyyMyYYIN", "Peep Shit - Speed Up", ["Shiloh Dynasty", "Magic Music Record"], 101],
         ["4orH1YqyAjXBtBr0DfsqjV", "Swag Surfin'", ["Whethan"], 228],
@@ -1178,7 +1185,6 @@
         ["33046o9cYWcRMqxChpWrzZ", "BAD PR", ["Caskey"], 193],
         ["6fQZ9mfwNgwpr1RYdvcXcV", "Ovaries222", ["Jack Fro$t"], 186],
         ["4pIN42J4VyflAZkyRXrAk5", "Planting Seeds", ["BigXthaPlug"], 101],
-        ["3hIFL6RVGNWN8JfwMCawVF", "Move Around", ["Key Glock"], 169],
         ["35Q0PBQzul2S4eJdOSxMe7", "MONEY ON THE FLO", ["Caskey"], 215],
         ["1fKZ0qoWY4EfGFK4vsL3Lc", "Live Long", ["J. Cole"], 205]
       ]
