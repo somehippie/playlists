@@ -414,6 +414,10 @@ footer{border-top:3px solid var(--ink)}
 .ask{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding-bottom:clamp(8px,2vw,20px)}
 .ask-h{margin:0;color:var(--ink);font:850 clamp(30px,4vw,48px)/1 var(--f);font-stretch:70%;letter-spacing:-.025em;text-wrap:balance}
 .ask .pill{color:var(--ink);font-size:16px}
+.ask-go{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.ask-or{margin:0}
+.ask-or a{display:inline-block;padding:10px 2px;line-height:24px;color:inherit;font-weight:400} /* a quiet text link with a full-size tap target: Instagram is the way in, email the fallback */
+.ask-or[hidden]{display:none}
 .foot a{font-weight:600;color:var(--ink)}
 .err{padding:24px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mute)}
 
@@ -536,8 +540,7 @@ footer{border-top:3px solid var(--ink)}
   <symbol id="i-ig" viewBox="0 0 24 24"><defs><linearGradient id="ig-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#ig-g)"/><rect x="5.6" y="5.6" width="12.8" height="12.8" rx="3.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.2" cy="7.8" r="1.05" fill="#fff"/></symbol>
   <symbol id="i-yt" viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0033"/><path d="M10 9v6l5.2-3z" fill="#fff"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M7.8 7.7L12 3.5l4.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 10.5H7a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
@@ -704,7 +707,10 @@ footer{border-top:3px solid var(--ink)}
   <div class="wrap foot">
     <div class="ask">
       <h2 class="ask-h">Got a song for next month?</h2>
-      <a class="pill" id="l-ig" href="https://www.instagram.com/somehippie/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Send it to @somehippie<span class="vh"> on Instagram</span></a>
+      <div class="ask-go">
+        <a class="pill" id="l-ig" href="https://www.instagram.com/somehippie/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Send it to @somehippie<span class="vh"> on Instagram</span></a>
+        <p class="ask-or" id="mail-or" hidden>or <a id="l-mail" href="#">email it</a></p>
+      </div>
     </div>
     <p>Designed and built with Claude Opus 5.5. <a href="https://github.com/somehippie/playlists/blob/main/DESIGN.md" target="_blank" rel="noopener">Read the design notes</a>.</p>
     <p id="updated"></p>
@@ -1920,6 +1926,21 @@ addEventListener('appinstalled', () => { store.set('rot-app', 'installed'); note
 addEventListener('rot-installable', appNote);
 document.addEventListener('click', e => { const a = e.target.closest('a[data-out]'); if (a) stat('open ' + a.dataset.out, labelOf(current) || 'Calendar'); });
 appNote();
+
+// ---------- the end of the page: or email it ----------
+// Instagram is the way in; email is a quiet fallback. Every tap or click writes the email afresh: the subject names next month by the visitor's own calendar
+// (Song for Jan'27), so a mail filter can sort the songs and a page left open past the 1st still names the right month, and the body has blanks for the song,
+// the artist and a link. The address is put together here, so it never sits whole in the page or the repo for address harvesters to find.
+{
+  const a = $('#l-mail'), to = ['lompicolabs+songs', 'gmail.com'].join('@'), enc = encodeURIComponent;
+  const write = () => {
+    const t = new Date(), next = labelFor(addMonths(`${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}`, 1));
+    a.href = `mailto:${enc(to).replace('%40', '@')}?subject=${enc(`Song for ${next}`)}&body=${enc('Song: \r\nArtist: \r\nLink: ')}`; // + goes as %2B, which no mail app mistakes for a space
+  };
+  write(); $('#mail-or').hidden = false;
+  a.addEventListener('click', () => { write(); stat('send a song', 'By email'); }); // the default action reads the href after this, so it goes out with the new one
+  $('#l-ig').addEventListener('click', () => stat('send a song', 'On Instagram'));
+}
 
 (window.rotData || fetch('data/playlists.json', {cache: 'no-cache'}))
   .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })

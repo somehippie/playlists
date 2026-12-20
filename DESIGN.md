@@ -103,7 +103,7 @@ Search, songs per month and the artists on repeat fold away below the crate, nam
 | The player bar | Its top edge wears the colours of what's playing, the same stripes as that month's bar in the liner notes, so the bar says which record is on |
 | The browser tab | Reads ▶ and the month (or song) while it plays, so it's easy to find among other tabs, and goes back to the site's name when it stops |
 | Under Play and See the playlist | Dig through the crate takes you down to its first record; once you've put a record on, it reads Back to the crate and takes you back to that record. From the wall it brings the crate back first |
-| The end of the page | Asks "Got a song for next month?" in the heading type, with a button that goes to Instagram, then the credits and the date the playlists were last updated |
+| The end of the page | Asks "Got a song for next month?" in the heading type, with a button that goes to Instagram and a quiet "or email it" beside it, then the credits and the date the playlists were last updated. Instagram is the way in, so email is a plain text link in the footer's grey rather than a second button. It opens the visitor's mail app with "Song for" and next month as the subject (Song for Jan'27, worked out at each tap or click by the visitor's own calendar, so a page left open past the 1st still names the right month) and blanks for the song, the artist and a link, so the songs arrive in one shape and a mail filter can sort them. The address is put together in the script and never written whole in the page or the repo, which keeps it from address harvesters that read pages and code |
 
 ## Every song, on any app
 
