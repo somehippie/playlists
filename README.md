@@ -92,6 +92,7 @@ Visits are counted with GoatCounter (no cookies, nothing that identifies a visit
 | v6.3 | Dec 15, 2026 | Put it on the record on every month's page: the page closes and its record flies onto the turntable and plays. The front record shows its title too, the spinning record peeks out a little higher, and the titles are placed for the whole crate at once so none is covered |
 | v6.4 | Dec 19, 2026 | The crate starts close up on Midyears 25'26, filling the room its stack will take, and pulls back as the records behind fill in, so its start no longer opens on empty space |
 | v6.5 | Dec 20, 2026 | "or email it" beside Send it to @somehippie at the end of the page: the mail app opens with "Song for" next month as the subject and blanks for the song, the artist and a link. On phones the crate rises to meet its heading at the start instead of the heading coming down to it, so there's no gap above Dig through the crate |
+| v6.6 | Dec 22, 2026 | Calmer month pages: Share moves up into the top bar, where it stays while you scroll the songs, and on phones the four ways to listen make an even two by two block, so the songs start higher |
 
 ## Notes
 
