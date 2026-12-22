@@ -99,4 +99,4 @@ Song lists come from Spotify's public embed pages, which list the first 100 song
 
 Music, artwork and trademarks belong to their owners. This site links to and embeds Spotify and YouTube, and links each song to its song.link page for other apps; it doesn't host any audio.
 
-Code is MIT licensed. The photo in `covers/` is mine and isn't part of that license. Archivo is by Omnibus-Type and comes with its own license in `fonts/OFL.txt`.
+The code is under [Apache 2.0](LICENSE): use it, change it, share it or sell it. If you pass on your own version, include the [LICENSE](LICENSE) and the [NOTICE](NOTICE), which credits me, Paolo Bonaccorsi, and say in any file you changed that you changed it. The photo in `covers/` is mine and isn't part of that license. Archivo is by Omnibus-Type and comes with its own license in `fonts/OFL.txt`, and `count.js` is GoatCounter's, under the ISC license.

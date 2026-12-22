@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright 2026 Paolo Bonaccorsi (somehippie), https://github.com/somehippie/playlists
+# SPDX-License-Identifier: Apache-2.0
 """Refresh data/playlists.json from the public Spotify pages.
 
 Run from the repo root:
