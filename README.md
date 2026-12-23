@@ -93,6 +93,7 @@ Visits are counted with GoatCounter (no cookies, nothing that identifies a visit
 | v6.4 | Dec 19, 2026 | The crate starts close up on Midyears 25'26, filling the room its stack will take, and pulls back as the records behind fill in, so its start no longer opens on empty space |
 | v6.5 | Dec 20, 2026 | "or email it" beside Send it to @somehippie at the end of the page: the mail app opens with "Song for" next month as the subject and blanks for the song, the artist and a link. On phones the crate rises to meet its heading at the start instead of the heading coming down to it, so there's no gap above Dig through the crate |
 | v6.6 | Dec 22, 2026 | Calmer month pages: Share moves up into the top bar, where it stays while you scroll the songs, and on phones the four ways to listen make an even two by two block, so the songs start higher |
+| v6.7 | Dec 22, 2026 | The record for the year still going wears its newest month's cover on the label, and tapping the label plays that month, until the year-end playlist takes its place |
 
 ## Notes
 

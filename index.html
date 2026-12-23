@@ -123,7 +123,7 @@ h1{font:850 clamp(46px,6.4vw,86px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 .band-m{position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(closest-side,#0000 calc(var(--a) - .3%),#000 var(--a),#000 var(--b),#0000 calc(var(--b) + .3%));mask:radial-gradient(closest-side,#0000 calc(var(--a) - .3%),#000 var(--a),#000 var(--b),#0000 calc(var(--b) + .3%))}
 .grooves{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#0000 0 1.6px,rgba(0,0,0,.2) 1.6px 2.1px),repeating-radial-gradient(circle at 50% 50%,#0000 0 2.9px,rgba(255,255,255,.035) 2.9px 3.4px);pointer-events:none}
 .lbl{position:absolute;left:33.5%;top:33.5%;width:33%;height:33%;border-radius:50%;overflow:hidden;background:var(--label);color:#000;container-type:size;display:grid;place-content:center;text-align:center}
-.lbl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lbl img,.lbl .mos{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lbl b{position:absolute;left:0;right:0;bottom:56%;font:900 26cqw/1 var(--f);font-stretch:68%;letter-spacing:-.02em}
 .lbl small{position:absolute;left:0;right:0;top:59%;font:600 8cqw/1.1 var(--f);font-stretch:118%;letter-spacing:.01em}
 .lbl::after{content:"";position:absolute;left:46.5%;top:46.5%;width:7%;height:7%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e9e9ec,#8d8d94 70%)}
@@ -157,7 +157,7 @@ h1{font:850 clamp(46px,6.4vw,86px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 .read.on{opacity:1;visibility:visible;scale:1;transition:opacity .1s,scale .18s cubic-bezier(.2,.8,.3,1.4)}
 .read-m,.read-m img,.read .mos{position:absolute;inset:0;width:100%;height:100%}
 .read-m img{object-fit:cover}
-.read .mos{gap:0;border-radius:0;aspect-ratio:auto}
+:is(.lbl,.read) .mos{gap:0;border-radius:0;aspect-ratio:auto}
 .read.art .read-m::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#0000 36%,rgba(0,0,0,.76) 74%)}
 .read b,.read small{position:absolute;left:6%;right:6%;z-index:1;text-align:center;white-space:nowrap}
 .read b{bottom:56%;font:900 var(--fs,20cqw)/1 var(--f);font-stretch:68%;letter-spacing:-.02em}
@@ -909,8 +909,11 @@ function renderDeck(y, keep) {
   const keys = yearKeys(y), c = comps.find(c => yearOf(c.from) === y), cv = c && coverOf(c), next = addMonths(months.at(-1).key, 1);
   slots = keys.filter(k => byKey.has(k) || k === next); BAND = (R_OUT - R_IN) / Math.max(1, slots.length);
   const bands = slots.map((k, i) => { const m = byKey.get(k); return m ? `<i class="band-m" data-i="${i}" style="--i:${i};--a:${(R_OUT - (i + 1) * BAND + .45).toFixed(2)}%;--b:${(R_OUT - i * BAND - .45).toFixed(2)}%;background:${groove(m)}"></i>` : ''; }).join('');
+  // the label wears the year-end playlist's cover; until there is one, the newest month's, the innermost groove (its colours at once, the cover over them once it's loaded)
+  const lm = c ? null : byKey.get(onRecord().at(-1)), lc = coverUrl(lm);
   $('#spin').innerHTML = bands + '<span class="grooves"></span>' +
-    (cv ? `<span class="lbl"><img src="${esc(cv)}" alt="" decoding="async"></span>` : `<span class="lbl"><b>${yearLabel(y)}</b><small>${c ? esc(c.label) : 'so far'}</small></span>`);
+    (cv ? `<span class="lbl"><img src="${esc(cv)}" alt="" decoding="async"></span>` : lm ? `<span class="lbl">${mosaic(lm)}${lc ? `<img src="${esc(lc)}" alt="" decoding="async">` : ''}</span>` : `<span class="lbl"><b>${yearLabel(y)}</b><small>${esc(c.label)}</small></span>`);
+  if (lm) $('#spin .lbl img')?.addEventListener('error', e => e.target.remove(), {once: true});
   const ni = slots.indexOf(next), rn = $('#ring-next');
   rn.setAttribute('r', ni >= 0 ? bandMid(ni).toFixed(2) : 0); rn.setAttribute('stroke-width', Math.min(1.8, BAND / 2 * .5).toFixed(2)); rn.style.display = ni >= 0 ? '' : 'none';
   $('#ring-hov').setAttribute('stroke-width', (BAND / 2 * .86).toFixed(2));
@@ -962,7 +965,7 @@ function cue(k) {
 const unitsAt = e => { const r = plat.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 116, (e.clientY - r.top) / r.height * 100]; };
 function spotAt(x, y) { // which part of the record sits under a point: a month index, 'label', or null
   const r = Math.hypot(x - CX, y - CY) * 2;
-  if (r <= R_LBL) return 'label';
+  if (r <= R_LBL) return compHere() ? 'label' : slots.indexOf(onRecord().at(-1)); // with no year-end playlist yet the label is the newest month's, so it lights and plays that groove
   if (r > R_OUT + 1 || r < R_IN - 1) return null;
   return Math.max(0, Math.min(slots.length - 1, Math.floor((R_OUT - r) / BAND)));
 }

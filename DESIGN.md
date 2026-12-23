@@ -8,7 +8,7 @@ The current design went live in November 2026. It was designed and built with Cl
 
 Each year is pressed as one record. It has twelve grooves, one per month, with June at the rim and May by the label, the way a record plays from the edge inward. Each groove is coloured from that month's playlist cover: `tools/refresh.py` keeps an 8 by 8 grid of colours for every cover, and the page reads that grid around a circle to colour the groove. The record shows the year's music before you read a single title. While a year is still going, its months share the whole record, so each groove is wide and easy to tap; the grooves narrow as months are added, until all twelve are there.
 
-The year-end playlist is the record's centre label. A year that's still going gets a plain label with the year and "so far" until its year-end playlist exists. The month that's coming next is a dashed ring, the same dashed line the calendar uses for "Up next".
+The year-end playlist is the record's centre label. A year that's still going wears its newest month's cover until its year-end playlist exists: that month is the innermost groove, so the label carries on from it, and the first record anyone sees opens on the latest playlist. The label changes by itself when a new month arrives. The month that's coming next is a dashed ring, the same dashed line the calendar uses for "Up next".
 
 Below the record, every month stands in a crate, newest at the front, the way records stand in a shop's bin, and scrolling down stands them up one by one, oldest first (see The crate, below). "See them all" swaps the crate for the wall: every month as a sleeve, newest year first, then its seasons and months, newest first. The record and the crate are for browsing and playing; the wall is the precise view. On the wall, each sleeve holds its month's record, cut from the same cover colours: point at a sleeve (or tap it, a beat before its page opens) and the record slides out, and the record of whatever is playing stays half out on the wall, turning while it plays. The right-hand sleeve of each season lets its record out to the left, so the edge of a phone screen never cuts it off. Each season's name carries a small sun, leaf, snowflake or sprout, and Up next counts the days until the next month starts.
 
@@ -21,7 +21,7 @@ Below the record, every month stands in a crate, newest at the front, the way re
 | Drag the arm | It follows your pointer around its pivot and settles on the nearest month. The month under the needle shows next to the record and on its label |
 | Tap a groove | The needle moves there, the groove flashes, and that month plays. Tap the groove that's playing to pause it, and again to carry on |
 | Surprise me | The record spins up, the arm sweeps across the grooves naming each month it passes, and the needle drops on a random month and plays it, switching records if it has to |
-| Tap the label | That year's year-end playlist plays |
+| Tap the label | That year's year-end playlist plays, or the newest month on a year that's still going, whose groove lights up too |
 | Tap the arm | The month it's on plays |
 | Arrow keys on the arm | Move one month at a time. Home and End jump to the first and last month. Enter plays the month |
 | Play | Plays the month under the needle in the player bar, and turns into Pause while that month plays. See the playlist opens its page with every song. Drop the needle on another groove while it plays and that month starts |
