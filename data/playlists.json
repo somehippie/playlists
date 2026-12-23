@@ -1,7 +1,7 @@
 {
   "title": "Monthly Rotation - Music Calendar",
   "owner": "somehippie",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "yearStarts": 6,
   "links": {"spotify": "https://open.spotify.com/user/1256915147", "youtube": "https://www.youtube.com/@sk8rhippie/playlists", "instagram": "https://www.instagram.com/somehippie/"},
   "compilations": [
@@ -1173,13 +1173,11 @@
         ["1PJRDeZSoZk7gtisdTYfLi", "Crawling In The Dark", ["Hoobastank"], 175],
         ["2TW7jZ2yL2e2obokNOc8Nq", "The Heart and the Shape", ["36 Crazyfists"], 191],
         ["1K79j89l8KsybiTEIesvwt", "Labyrinth", ["Showing Teeth"], 161],
-        ["0zpRVASJdPslaWjVB4JHmW", "Yeah Glo! x Charlie Brown Christmas", ["Drayyix"], 97],
         ["6FRta72jdYpBpLyyMyYYIN", "Peep Shit - Speed Up", ["Shiloh Dynasty", "Magic Music Record"], 101],
-        ["4orH1YqyAjXBtBr0DfsqjV", "Swag Surfin'", ["Whethan"], 228],
         ["7IfEE6UBG6BUof5l4XgGyy", "DOUBTED ME", ["BigXthaPlug"], 102],
         ["1ZtVN326V42hioNyRjU4P2", "Colors", ["Crossfade"], 199],
         ["3nENfCHtFMlnKUMpCU3jUn", "FROM THE BOTTOM", ["BigXthaPlug", "600 Ent."], 122],
-        ["1yRr1dRsKgM3lMwlE0Fx5G", "Anomie", ["Ainonow"], 226],
+        ["0faXHILILebCGnJBPU6KJJ", "The Diary of Jane - Single Version", ["Breaking Benjamin"], 201],
         ["1u6C9Afnnc0KSrsIXKcRP3", "Law & Order", ["BigXthaPlug"], 161],
         ["6tsTH3fpf29Hk3psCrf0tT", "NO LIMIT (feat. Leon Thomas)", ["BigXthaPlug", "Leon Thomas"], 147],
         ["33046o9cYWcRMqxChpWrzZ", "BAD PR", ["Caskey"], 193],
@@ -1187,7 +1185,9 @@
         ["4pIN42J4VyflAZkyRXrAk5", "Planting Seeds", ["BigXthaPlug"], 101],
         ["35Q0PBQzul2S4eJdOSxMe7", "MONEY ON THE FLO", ["Caskey"], 215],
         ["1fKZ0qoWY4EfGFK4vsL3Lc", "Live Long", ["J. Cole"], 205],
-        ["0faXHILILebCGnJBPU6KJJ", "The Diary of Jane - Single Version", ["Breaking Benjamin"], 201]
+        ["0zpRVASJdPslaWjVB4JHmW", "Yeah Glo! x Charlie Brown Christmas", ["Drayyix"], 97],
+        ["4orH1YqyAjXBtBr0DfsqjV", "Swag Surfin'", ["Whethan"], 228],
+        ["1yRr1dRsKgM3lMwlE0Fx5G", "Anomie", ["Ainonow"], 226]
       ]
     }
   ]
