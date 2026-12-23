@@ -772,7 +772,7 @@ const slugOf = k => isKey(k) ? `${MON[+k.slice(5) - 1].toLowerCase()}-${yy(k.sli
 const addMonths = (k, n) => { const t = +k.slice(0, 4) * 12 + (+k.slice(5) - 1) + n; return `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, '0')}`; };
 const spList = id => `https://open.spotify.com/playlist/${sid(id)}`;
 const ytList = id => `https://www.youtube.com/playlist?list=${sid(id)}`;
-const clean = list => (Array.isArray(list) ? list : []).filter(Array.isArray).map(t => [String(t[0]), String(t[1] ?? ''), (Array.isArray(t[2]) ? t[2] : [t[2]]).map(String), Math.max(0, Number(t[3]) || 0)]);
+const clean = list => (Array.isArray(list) ? list : []).filter(Array.isArray).map(t => [String(t[0]), String(t[1] ?? ''), (Array.isArray(t[2]) ? t[2] : [t[2]]).map(String), Math.max(0, Number(t[3]) || 0), sid(t[4])]); // id, title, artists, seconds, its video in the YouTube playlist
 const secsOf = m => m.tracks.reduce((a, t) => a + t[3], 0);
 // the current month is still being built (songs get added all month), so its counts read "so far"
 const NOW = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; })();
@@ -1706,8 +1706,10 @@ function openSheet() {
 }
 function closeSheet() { if (sheet.open) sheet.close(); }
 
+// a song's YouTube link opens it inside the month's own YouTube playlist, which carries on from there; a song that isn't in it yet is searched for
+const ytSong = (m, t) => m.youtube && t[4] ? `https://www.youtube.com/watch?v=${sid(t[4])}&amp;list=${sid(m.youtube)}` : `https://www.youtube.com/results?search_query=${encodeURIComponent(`${t[1]} ${t[2].join(' ')}`)}`;
 function trackList(m, chips) {
-  return `<p class="key" aria-hidden="true">Tidal and more<span>${icon('apps')}</span></p><ol class="tracks">${m.tracks.map((t, i) => `<li id="t-${sid(t[0])}">${RICH ? `<button class="pl" type="button" data-act="track" data-t="${sid(t[0])}" aria-label="Play ${esc(t[1])}"><b>${i + 1}</b>${icon('play')}</button>` : `<span class="no">${i + 1}</span>`}<span class="tt">${RICH ? `<button class="ttb" type="button" data-act="track" data-t="${sid(t[0])}" tabindex="-1">${esc(t[1])}</button>` : `<a href="https://open.spotify.com/track/${sid(t[0])}" target="_blank" rel="noopener">${esc(t[1])}</a>`}<span class="ar">${esc(t[2].join(', '))}</span>${chips(t)}</span><span class="du">${mmss(t[3])}</span><span class="ext"><a class="yts" href="https://www.youtube.com/results?search_query=${encodeURIComponent(`${t[1]} ${t[2].join(' ')}`)}" target="_blank" rel="noopener" aria-label="Find ${esc(t[1])} on YouTube" title="YouTube">${icon('yt')}</a><a class="yts oth" href="https://song.link/s/${sid(t[0])}" target="_blank" rel="noopener" aria-label="Find ${esc(t[1])} on other apps" title="Tidal and more">${icon('apps')}</a></span></li>`).join('')}</ol>`;
+  return `<p class="key" aria-hidden="true">Tidal and more<span>${icon('apps')}</span></p><ol class="tracks">${m.tracks.map((t, i) => `<li id="t-${sid(t[0])}">${RICH ? `<button class="pl" type="button" data-act="track" data-t="${sid(t[0])}" aria-label="Play ${esc(t[1])}"><b>${i + 1}</b>${icon('play')}</button>` : `<span class="no">${i + 1}</span>`}<span class="tt">${RICH ? `<button class="ttb" type="button" data-act="track" data-t="${sid(t[0])}" tabindex="-1">${esc(t[1])}</button>` : `<a href="https://open.spotify.com/track/${sid(t[0])}" target="_blank" rel="noopener">${esc(t[1])}</a>`}<span class="ar">${esc(t[2].join(', '))}</span>${chips(t)}</span><span class="du">${mmss(t[3])}</span><span class="ext"><a class="yts" href="${ytSong(m, t)}" target="_blank" rel="noopener" aria-label="${m.youtube && t[4] ? 'Play' : 'Find'} ${esc(t[1])} on YouTube" title="YouTube">${icon('yt')}</a><a class="yts oth" href="https://song.link/s/${sid(t[0])}" target="_blank" rel="noopener" aria-label="Find ${esc(t[1])} on other apps" title="Tidal and more">${icon('apps')}</a></span></li>`).join('')}</ol>`;
 }
 
 function buttonsFor(m) {

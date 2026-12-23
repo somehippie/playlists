@@ -113,7 +113,7 @@ Spotify and YouTube stay the two playlist buttons, because they cover most liste
 
 | Mark | Opens |
 |---|---|
-| Red YouTube mark | A YouTube search for the song |
+| Red YouTube mark | The song inside that month's YouTube playlist, which carries on from there (in the YouTube app on phones that have it). A song that isn't in the YouTube playlist yet opens a YouTube search for it |
 | Four squares, in the muted text colour | The song's song.link page, which lists it on every other app that has it, such as Tidal, Amazon Music, Deezer and Pandora |
 
 Four squares are the usual mark for apps. They're drawn as outlines in the muted colour, so a row still reads title first, then YouTube, then everything else. Both links have a 44 pixel target, a screen reader label ("Find … on other apps") and a tooltip. Phones have no tooltips, so a key above the first song puts "Tidal and more" beside the same four squares, right over the column it explains; the tooltip says the same. The link is built from the Spotify song ID (song.link/s/ followed by the ID), so it needs no account or key, and nothing loads from song.link until someone taps it.
