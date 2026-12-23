@@ -137,7 +137,6 @@ h1{font:850 clamp(46px,6.4vw,86px)/.9 var(--f);font-stretch:68%;letter-spacing:-
 .knob{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;cursor:grab;touch-action:none}
 .knob:active{cursor:grabbing}
 .knob:focus-visible{outline:3px solid var(--stk);outline-offset:0;box-shadow:0 0 0 6px rgba(0,0,0,.85)}
-.ring-next{fill:none;stroke:rgba(255,255,255,.5);stroke-dasharray:1.1 1.5}
 .ring-hov{fill:none;stroke:rgba(255,255,255,.28);opacity:0;transition:opacity .15s}
 .ring-hov.on{opacity:1}
 /* the grooves light up in their own colours: under the pointer or finger, in one run from the rim when the record lands, and where the needle drops */
@@ -599,7 +598,6 @@ footer{border-top:3px solid var(--ink)}
         <div class="sheen" aria-hidden="true"></div>
         <span class="read" id="read" aria-hidden="true"><span class="read-m"></span><b id="read-t"></b><small id="read-s"></small></span>
         <svg class="arm" viewBox="0 0 116 100" aria-hidden="true">
-          <circle class="ring-next" id="ring-next" cx="50" cy="50" r="0" stroke-width="1"/>
           <circle class="ring-hov" id="ring-hov" cx="50" cy="50" r="0" stroke-width="2.3"/>
           <g class="tonearm" id="tonearm" style="transform:translate(106px,10px) rotate(86deg)">
             <rect x="-17" y="-3.6" width="9" height="7.2" rx="1.6" fill="var(--arm-dk)"/>
@@ -896,7 +894,7 @@ function init(d) {
 // ---------- the turntable: one record per year, the tonearm picks the month ----------
 // geometry in the arm's drawing units: the disc is 100 wide (centre 50,50, radius 50), the plinth 116 x 100
 const R_OUT = 95.5, R_IN = 40.5, R_LBL = 33.5;
-let BAND = (R_OUT - R_IN) / 12, slots = []; // grooves share the whole playing surface: the months pressed so far, plus next month's dashed groove   // percent of the disc's radius
+let BAND = (R_OUT - R_IN) / 12, slots = []; // grooves share the whole playing surface, one per month pressed so far; percent of the disc's radius
 const PX = 106, PY = 10, CX = 50, CY = 50, ARM = 72, AD = Math.hypot(PX - CX, PY - CY), ABASE = Math.atan2(PY - CY, PX - CX), REST = 86;
 const armDeg = r => (ABASE + Math.acos(Math.max(-1, Math.min(1, (r * r - AD * AD - ARM * ARM) / (2 * ARM * AD))))) * 180 / Math.PI; // r in drawing units
 const bandMid = i => (R_OUT - (i + .5) * BAND) / 2;
@@ -906,16 +904,14 @@ const onRecord = () => yearKeys(shownYear).filter(k => byKey.has(k));
 
 function renderDeck(y, keep) {
   shownYear = y;
-  const keys = yearKeys(y), c = comps.find(c => yearOf(c.from) === y), cv = c && coverOf(c), next = addMonths(months.at(-1).key, 1);
-  slots = keys.filter(k => byKey.has(k) || k === next); BAND = (R_OUT - R_IN) / Math.max(1, slots.length);
+  const keys = yearKeys(y), c = comps.find(c => yearOf(c.from) === y), cv = c && coverOf(c);
+  slots = keys.filter(k => byKey.has(k)); BAND = (R_OUT - R_IN) / Math.max(1, slots.length);
   const bands = slots.map((k, i) => { const m = byKey.get(k); return m ? `<i class="band-m" data-i="${i}" style="--i:${i};--a:${(R_OUT - (i + 1) * BAND + .45).toFixed(2)}%;--b:${(R_OUT - i * BAND - .45).toFixed(2)}%;background:${groove(m)}"></i>` : ''; }).join('');
   // the label wears the year-end playlist's cover; until there is one, the newest month's, the innermost groove (its colours at once, the cover over them once it's loaded)
   const lm = c ? null : byKey.get(onRecord().at(-1)), lc = coverUrl(lm);
   $('#spin').innerHTML = bands + '<span class="grooves"></span>' +
     (cv ? `<span class="lbl"><img src="${esc(cv)}" alt="" decoding="async"></span>` : lm ? `<span class="lbl">${mosaic(lm)}${lc ? `<img src="${esc(lc)}" alt="" decoding="async">` : ''}</span>` : `<span class="lbl"><b>${yearLabel(y)}</b><small>${esc(c.label)}</small></span>`);
   if (lm) $('#spin .lbl img')?.addEventListener('error', e => e.target.remove(), {once: true});
-  const ni = slots.indexOf(next), rn = $('#ring-next');
-  rn.setAttribute('r', ni >= 0 ? bandMid(ni).toFixed(2) : 0); rn.setAttribute('stroke-width', Math.min(1.8, BAND / 2 * .5).toFixed(2)); rn.style.display = ni >= 0 ? '' : 'none';
   $('#ring-hov').setAttribute('stroke-width', (BAND / 2 * .86).toFixed(2));
   const ys = [...new Set(months.map(m => yearOf(m.key)))].sort((a, b) => b - a);
   $('#crate').innerHTML = (ys.length > 1 ? 'Records' + ys.map(v => `<button class="chip${v === y ? ' on' : ''}" type="button" data-act="year" data-y="${v}" aria-pressed="${v === y}">${yearLabel(v)}</button>`).join('') : '') +
@@ -965,12 +961,12 @@ function cue(k) {
 const unitsAt = e => { const r = plat.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 116, (e.clientY - r.top) / r.height * 100]; };
 function spotAt(x, y) { // which part of the record sits under a point: a month index, 'label', or null
   const r = Math.hypot(x - CX, y - CY) * 2;
-  if (r <= R_LBL) return compHere() ? 'label' : slots.indexOf(onRecord().at(-1)); // with no year-end playlist yet the label is the newest month's, so it lights and plays that groove
+  if (r <= R_LBL) return compHere() ? 'label' : slots.length - 1; // with no year-end playlist yet the label is the newest month's, so it lights and plays that groove
   if (r > R_OUT + 1 || r < R_IN - 1) return null;
   return Math.max(0, Math.min(slots.length - 1, Math.floor((R_OUT - r) / BAND)));
 }
 function hover(i, label) { // the groove (or label) under the pointer: light it up, ring it, show its month, and say what a tap will do
-  const ring = $('#ring-hov'), ok = typeof i === 'number' && byKey.has(slots[i]);
+  const ring = $('#ring-hov'), ok = typeof i === 'number';
   ring.classList.toggle('on', ok);
   if (ok) ring.setAttribute('r', bandMid(i).toFixed(2));
   light(ok ? i : null);
@@ -1001,7 +997,7 @@ function readShow(k) {
     readEl.querySelector('img')?.addEventListener('error', e => e.target.remove(), {once: true});
     readEl.style.setProperty('--fs', Math.min(20, 84 / (name.length * .46)).toFixed(1) + 'cqw');
     $('#read-t').textContent = name;
-    $('#read-s').textContent = m ? (toggleable(k) && playState === 'playing' ? WORDS.playing : songsOf(m)) : c ? plural(c.songs, 'song') : 'coming soon';
+    $('#read-s').textContent = m ? (toggleable(k) && playState === 'playing' ? WORDS.playing : songsOf(m)) : c ? plural(c.songs, 'song') : '';
   }
   readEl.classList.add('on');
 }
@@ -1010,7 +1006,7 @@ const warm = new Set(); // load the covers of the record you're on once, so the 
 function warmCovers() { onRecord().forEach(k => { const u = coverUrl(byKey.get(k)); if (u && !warm.has(u)) { warm.add(u); const i = new Image(); i.decoding = 'async'; i.src = u; } }); }
 function nearest(r) { // the month on this record whose groove is closest to a radius in drawing units
   let best = null, bd = 1e9;
-  slots.forEach((k, i) => { if (!byKey.has(k)) return; const dd = Math.abs(bandMid(i) - r); if (dd < bd) { bd = dd; best = k; } });
+  slots.forEach((k, i) => { const dd = Math.abs(bandMid(i) - r); if (dd < bd) { bd = dd; best = k; } });
   return best;
 }
 const tipR = deg => { const t = deg * Math.PI / 180; return Math.hypot(PX + ARM * Math.cos(t) - CX, PY + ARM * Math.sin(t) - CY); };
@@ -1046,7 +1042,7 @@ plat.addEventListener('pointermove', e => {
     moved = true;
     const deg = aimAt(e), i = Math.max(0, Math.min(slots.length - 1, Math.floor((R_OUT - tipR(deg) * 2) / BAND)));
     if (i !== dragI) { if (dragI !== null) buzz(4); dragI = i; }
-    setArm(deg); hover(i); if (byKey.has(slots[i])) readShow(slots[i]);
+    setArm(deg); hover(i); readShow(slots[i]);
     return;
   }
   if (press && e.pointerId === press.id) {
@@ -1084,7 +1080,6 @@ function hit(s) { // a tap or click on the record
   if (s === 'label') { const c = compHere(); if (c) { touched(); RICH ? playOrToggle(c) : openFromUI(c.key); } return; }
   if (typeof s !== 'number') return;
   const k = slots[s];
-  if (!byKey.has(k)) { readShow(k); readOff(1100); return; } // next month's dashed groove just says it's coming
   touched(); cue(k); flash(k); buzz(12);
   readShow(k); if (lastTouch) { hover(null); readOff(900); }
   playCue();
@@ -1130,7 +1125,7 @@ function surprise() {
     tween(1500, t => { // out to the rim, then across the grooves to the pick, naming each month it passes
       const a = t < .28 ? from + (out - from) * ease(t / .28) : out + (to - out) * easeIO((t - .28) / .72);
       setArm(a);
-      if (t > .28) { const i = Math.max(0, Math.min(slots.length - 1, Math.floor((R_OUT - tipR(a) * 2) / BAND))); if (i !== lastI && byKey.has(slots[i])) { lastI = i; hover(i); readShow(slots[i]); buzz(3); } }
+      if (t > .28) { const i = Math.max(0, Math.min(slots.length - 1, Math.floor((R_OUT - tipR(a) * 2) / BAND))); if (i !== lastI) { lastI = i; hover(i); readShow(slots[i]); buzz(3); } }
     }, () => { deck.classList.remove('tween'); sweeping = false; hover(null); land(); });
   };
   if (yearOf(m.key) !== shownYear) { showYear(yearOf(m.key)); setTimeout(go, 240); } else go();
