@@ -143,19 +143,28 @@ def youtube_videos(yid):
     if not m:
         raise ValueError("no playlist data in the page")
     page = json.loads(m.group(1))
-    version = re.search(r'"INNERTUBE_CLIENT_VERSION":"([^"]+)"', html)
-    out, seen = [], set()
-    for _ in range(20):
-        for v in parse_videos(page, yid):
+    version = re.search(r'"(?:INNERTUBE_CLIENT_VERSION|INNERTUBE_CONTEXT_CLIENT_VERSION|clientVersion)":"([^"]+)"', html)
+    client = {"clientName": "WEB", "clientVersion": version.group(1) if version else "2.20261201.00.00", "hl": "en", "gl": "US"}
+    out, seen, tried, waiting = [], set(), set(), []
+    for _ in range(30):
+        new = [v for v in parse_videos(page, yid) if v[0] not in seen]
+        for v in new:
             if v[0] not in seen:
                 seen.add(v[0])
                 out.append(v)
-        token = next((w["continuationCommand"]["token"] for d in walk(page) if "continuationItemRenderer" in d
-                      for w in walk(d["continuationItemRenderer"]) if (w.get("continuationCommand") or {}).get("token")), None)
-        if not token or not version:
+        # a page can offer several "more" tokens (songs, suggestions); follow each once, the newest page's first
+        more = [t for t in ((d.get("continuationCommand") or {}).get("token") for d in walk(page) if isinstance(d.get("continuationCommand"), dict))
+                if t and t not in tried and t not in waiting]
+        waiting = more + waiting
+        if not waiting:
             break
-        body = {"context": {"client": {"clientName": "WEB", "clientVersion": version.group(1), "hl": "en", "gl": "US"}}, "continuation": token}
-        page = json.loads(get("https://www.youtube.com/youtubei/v1/browse?prettyPrint=false", data=json.dumps(body).encode()))
+        token = waiting.pop(0)
+        tried.add(token)
+        try:
+            page = json.loads(get("https://www.youtube.com/youtubei/v1/browse?prettyPrint=false", tries=2,
+                                  data=json.dumps({"context": {"client": client}, "continuation": token}).encode()))
+        except Exception:
+            page = {}  # that token led nowhere; the videos read so far still count
     return out
 
 
@@ -272,7 +281,8 @@ def refresh(data, log):
                     raise ValueError("it returned no videos")
                 known = match_videos(tracks, seen)
                 if len(known) < len(tracks):
-                    log(f"{label}: {len(known)} of {len(tracks)} songs found in the YouTube playlist ({len(seen)} videos)")
+                    log(f"{label}: {len(known)} of {len(tracks)} songs found in the YouTube playlist ({len(seen)} videos); not there: "
+                        + ", ".join(t[1] for t in tracks if t[0] not in known)[:400])
             except Exception as e:
                 log(f"{label}: couldn't read the YouTube playlist ({e}); kept the videos already known")
         return [t[:4] + ([known[t[0]]] if t[0] in known else []) for t in tracks]
