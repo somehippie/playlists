@@ -1,7 +1,7 @@
 {
   "title": "Monthly Rotation - Music Calendar",
   "owner": "somehippie",
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "yearStarts": 6,
   "links": {"spotify": "https://open.spotify.com/user/1256915147", "youtube": "https://www.youtube.com/@sk8rhippie/playlists", "instagram": "https://www.instagram.com/somehippie/"},
   "compilations": [
@@ -1162,13 +1162,12 @@
       "name": "Dec'26",
       "spotify": "18GzHaIDmi6tnDBu1p4jQo",
       "youtube": "PLNS3aEIOwl3c",
-      "cover": "https://mosaic.scdn.co/640/ab67616d00001e0208cdafd988bd04d9b14159d3ab67616d00001e022868c4713a3912fd476b42f1ab67616d00001e02656001849b39dfee31b8d855ab67616d00001e02c418220159462cdd7cfeb9a1",
+      "cover": "https://mosaic.scdn.co/640/ab67616d00001e0208cdafd988bd04d9b14159d3ab67616d00001e022868c4713a3912fd476b42f1ab67616d00001e02656001849b39dfee31b8d855ab67616d00001e028a48864289dc2588f13274ec",
       "rgb": [0, 90, 105],
-      "pixels": "191f1f4452523f4d4e171d1e24202d7a766f5551566663683a45456483876f8b8e3b494a706d73908d897a787a817f83222d2f77989c7f9b9e2c3a3b9a989a9b999c878489939196131a1a5a7378677f831a22236460675f5c625b575d726e724a5a7256818f6a97925e8e8b6656564d454347413e655556215252518f7e699a835c9f835a4b4c52505646454a5749494f683e9ba771babb80aeaa59847065584e4e53494887756b7f7b41b2a76cdcd199dacb7c998c82a9978bad9b90c4b7a6",
+      "pixels": "191f1f4452523f4d4e171d1e24202d7a766f5551566663683a45456483876f8b8e3b494a706d73908d897a787a817f83222d2f77989c7f9b9e2c3a3b9a989a9b999c878489939196131a1a5a7378677f831a2223625e655e5a605a565c706c704a5a7256818f6a97925d8c89999a81c9cbbac1c3b07f8169215252518f7e699a835b9d82afb4a1828b82889289a6aa954f683e9ba771babb80ada8586a6f63535c515962586e74687f7b41b2a76cdcd199d8c97b25241c3c43363f483a22221c",
       "tracks": [
         ["2yXyz4NLTZx9CLdXfLTp5E", "I Will Not Bow", ["Breaking Benjamin"], 217, "CUhxHfD1jiM"],
         ["2md2i5QvelRFnafpnd6LOg", "Meant to Live", ["Switchfoot"], 201, "OXcrEVFZOXs"],
-        ["4eAwB5pnKFTmsgc3zWoYO0", "Fake It", ["Seether"], 194, "Kho7UvF9eJA"],
         ["6ZOBP3NvffbU4SZcrnt1k6", "Kryptonite", ["3 Doors Down"], 234, "G9vlxepCpyE"],
         ["1PJRDeZSoZk7gtisdTYfLi", "Crawling In The Dark", ["Hoobastank"], 175, "bOHxtOLfvIo"],
         ["2TW7jZ2yL2e2obokNOc8Nq", "The Heart and the Shape", ["36 Crazyfists"], 191, "_DcZ1dwMAfk"],
