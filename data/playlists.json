@@ -1200,10 +1200,25 @@
       "name": "Jan'27",
       "spotify": "2SkgrYMRJ4KuOehysCg1Tj",
       "youtube": "PLIDklj9Fjou8",
-      "cover": "",
-      "rgb": [83, 83, 83],
-      "pixels": "",
+      "cover": "https://mosaic.scdn.co/640/ab67616d00001e02070cb0c8bdcafaff35355ae5ab67616d00001e023aeb02805fa9326660b03003ab67616d00001e024e1447045078d6ed4338ddfeab67616d00001e0297b9cfa8820e3acc8759e51b",
+      "rgb": [72, 48, 48],
+      "pixels": "181d181a1c181718161c211cdcdcdce5e5e5e5e5e5d3d3d31a1e194b372e63463a1d221de2e0dfcdc2b6b8b5b3d7d7d71518145e3c2c57392b2c2b25d2cfcea29790888483d3d3d33a2c21533f3143362a34261ed4d3d4d2d1d2dcdbdcd1cfcf7679765a5d5a7d817d696c69cf738e8742796e3641a64ba58587855d605d7175716a6d6bc76a9d773921a76042be64be515551585c586b706c818382b568967c39188a4637b172db5b605c494d494b4f4c636563d077928f5d4a63342ca76fb5",
       "tracks": [
+        ["47bCAucx1Btd09i7zS4XrY", "Bedlam - Halftime VIP", ["Ainonow", "Slaythoven"], 245, "XULsaRVTyAE"],
+        ["75LmR9ayEBiv7sFeaxRwVd", "Keemy Casanova", ["Akeem Ali"], 136, "vs2UBmyHHQA"],
+        ["7KLZOdEqC0A2U3UtMthTqK", "Take Care", ["BigXthaPlug"], 150, "RcTdPyjO8Xs"],
+        ["51UYl1VPdXUJlYliupMtWg", "Still I Ride", ["Berner"], 262],
+        ["74KI6d8jEM2zwOAo3luayU", "Shimmer", ["Fuel"], 214, "rZwSqX6J5hs"],
+        ["1zf1dbqgJUTRmHMadDr0vZ", "Catharsis", ["Jungle Rootz"], 251, "OF7hTu9XMB0"],
+        ["32TTewBmtmhUmYxS1ajqaJ", "hakuna matata", ["Gunna"], 128, "hP81eKTw8ZU"],
+        ["6lMCGsmrKgTFvzhfTtCNcM", "Lilt", ["Ainonow"], 247, "a3VZYiify_E"],
+        ["5Tm6WqsSuyYEdoSCgFHa1O", "T.K.I.L.", ["Berner", "Yung LB", "Joeski"], 246, "uupsXm0-OXM"],
+        ["5ieqvcZfycFIMJnF84D1Du", "still prevail", ["Gunna"], 192, "Ac6Q97a1kBg"],
+        ["6jar7eCthtNNa7rh0bw3FH", "Innocent", ["Fuel"], 220, "e-qEd9eatO8"],
+        ["4la6X8yDVwX0C6CrLLNnZz", "Can't Stop, Won't Stop", ["Young Gunz"], 224, "xkU9oVGr1KE"],
+        ["6SmPPtaMnfxgz5duA6t9Cu", "Throw Some D's", ["Rich Boy", "Polow Da Don"], 264, "6cvKRfG5J34"],
+        ["0UNTBB02C1aB55Fu4H63qd", "One Call Away", ["Chingy", "J/Weav"], 277],
+        ["0ptmBzEt6qslc4G5Iw0Y0E", "Luven Me", ["Nelly"], 247, "vi3BStCGXwk"]
       ]
     }
   ]
